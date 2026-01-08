@@ -1,0 +1,474 @@
+{
+  "Accelerated Partition Applications": [],
+  "VASP [#vasp]": [],
+  "Overview [#overview]": [
+    {
+      "p": [
+        "The Vienna Ab initio Simulation Package, better known as VASP, is a package written primarily in Fortran for performing ab initio quantum mechanical calculations using either Vanderbilt pseudopotentials, or the projector augmented wave method, and a plane wave basis set."
+      ]
+    }
+  ],
+  "Test Datasets [#test-datasets]": [
+    {
+      "p": [
+        "In our performance evaluation, we used the following input dataset:"
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "em": "Si256_VJT_HSE06"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "p": [
+        "Dataset characteristics:"
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "navstr": "Vacancy in Si ( 5200 3)"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "255 Si atoms (1020 e)"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "DFT/HF-hybrid functional"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "Conjugate gradient"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "Test Case: Si256_VJT_HSE06 [#test-case-si256_vjt_hse06]": [],
+  "Sample Job Script [#sample-job-script]": [
+    {
+      "p": [
+        "Below is a sample job script for running VASP with the Si256_VJT_HSE06 input file:"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "#!/bin/bash"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "#SBATCH --job-name=vasp_run"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "#SBATCH --nodes=1"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "#SBATCH --ntasks-per-node=4   # Number of MPI ranks per node"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "#SBATCH --cpus-per-task=20    # Number of OpenMP threads per MPI rank"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "#SBATCH --time=02:00:00"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "#SBATCH --output=vasp_out.out"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "#SBATCH --error=vasp_out.err"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "#SBATCH --gres=gpu:4          # Specify the number of GPUs to be used for each node"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "#SBATCH --account=xxxx        # Specify the account"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "#SBATCH --partition=acc       # Running on the ACC partition"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "#SBATCH --qos=xxxxx           # Define the appropriate QoS"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "# Load required modules"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "module purge"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "module load nccl/2.19.4 mkl/2024.0 nvidia-hpc-sdk/24.3 fftw/3.3.10-gcc-nvhpcx ucx cuda/12.3 vasp/6.4.2"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "# Set environment variables"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "export"
+        },
+        {
+          "span": " "
+        },
+        {
+          "span": "SLURM_CPU_BIND"
+        },
+        {
+          "span": "="
+        },
+        {
+          "span": "none"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "# Run CP2K simulation"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "mpirun --bind-to none -x "
+        },
+        {
+          "span": "OMP_NUM_THREADS"
+        },
+        {
+          "span": "="
+        },
+        {
+          "span": "$SLURM_CPUS_PER_TASK"
+        },
+        {
+          "span": " wrapper.sh vasp_std"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    }
+  ],
+  "Single Node Performance Results [#single-node-performance-results]": [
+    [
+      {
+        "navstr": "The table below shows performance results for different "
+      },
+      {
+        "em": "MPI rank  OpenMP thread"
+      },
+      {
+        "navstr": " configurations on a single ACC node (80 cores total and 4 GPUs). Lower values of WallTime(s) indicate better performance."
+      }
+    ],
+    {
+      "table": [
+        [
+          "Nodes",
+          "ntasks_per_node",
+          "cpus_per_task",
+          "WallTime_Result(s)"
+        ],
+        [
+          "1",
+          "1",
+          "80",
+          "796.779"
+        ],
+        [
+          "1",
+          "2",
+          "40",
+          "410.649"
+        ],
+        [
+          "\u00f0\u009f\u008f\u00861",
+          "4",
+          "20",
+          "220.729"
+        ]
+      ]
+    },
+    [
+      {
+        "em": "Optimal Configuration"
+      },
+      {
+        "navstr": ": 4 MPI ranks  20 OpenMP thread per rank And (NCORE = 16)"
+      }
+    ]
+  ],
+  "Performance Visualization [#performance-visualization]": [
+    {
+      "p": [
+        "The chart below illustrates the performance of VASP with different MPI and OpenMP configurations on a single node:"
+      ]
+    },
+    {
+      "p": [
+        ""
+      ]
+    }
+  ],
+  "Multi-Node Scaling Results [#multi-node-scaling-results]": [
+    {
+      "p": [
+        "Using the optimal configuration (16 MPI ranks  5 OpenMP thread), we tested strong scaling from 1 to 16 nodes:  "
+      ]
+    },
+    {
+      "table": [
+        [
+          "Nodes",
+          "ntasks",
+          "ntasks_per_node",
+          "cpus_per_task",
+          "WallTime_Result(s)",
+          "Speedup"
+        ],
+        [
+          "1",
+          "4",
+          "4",
+          "20",
+          "220.729",
+          "1.00"
+        ],
+        [
+          "2",
+          "8",
+          "4",
+          "20",
+          "120.35",
+          "1.83"
+        ],
+        [
+          "4",
+          "16",
+          "4",
+          "20",
+          "71.15",
+          "3.10"
+        ],
+        [
+          "8",
+          "32",
+          "4",
+          "20",
+          "47.176",
+          "4.68"
+        ],
+        [
+          "16",
+          "64",
+          "4",
+          "20",
+          "34.137",
+          "6.47"
+        ]
+      ]
+    }
+  ],
+  "Multi-Node Performance Visualization [#multi-node-performance-visualization]": [
+    {
+      "p": [
+        "The chart below shows the scaling performance across multiple nodes:"
+      ]
+    },
+    {
+      "p": [
+        ""
+      ]
+    },
+    {
+      "p": [
+        "The Si256_VJT_HSE06 test case scales fairly well up to 16 nodes, achieving a 6.47 speedup. While not perfectly linear, this scaling is solid for a hybrid-functional DFT workload, which is typically communication- and memory-intensive. The test case benefits from distributed resources, suggesting it's well-suited for medium to large HPC systems."
+      ]
+    }
+  ],
+  "page_text": "Accelerated Partition Applications\n\nVASP [#vasp]\n\nOverview [#overview]\n\nThe Vienna Ab initio Simulation Package, better known as VASP, is a package written primarily in Fortran for performing ab initio quantum mechanical calculations using either Vanderbilt pseudopotentials, or the projector augmented wave method, and a plane wave basis set.\n\nTest Datasets [#test-datasets]\n\nIn our performance evaluation, we used the following input dataset:\n\n\t*  Si256_VJT_HSE06\nDataset characteristics:\n\n\t*  Vacancy in Si ( 5200 3)\n\t*  255 Si atoms (1020 e)\n\t*  DFT/HF-hybrid functional\n\t*  Conjugate gradient\n\nTest Case: Si256_VJT_HSE06 [#test-case-si256_vjt_hse06]\n\nSample Job Script [#sample-job-script]\n\nBelow is a sample job script for running VASP with the Si256_VJT_HSE06 input file:\n\n```\n #!/bin/bash  \n  \n  #SBATCH --job-name=vasp_run  \n  #SBATCH --nodes=1  \n  #SBATCH --ntasks-per-node=4   # Number of MPI ranks per node  \n  #SBATCH --cpus-per-task=20    # Number of OpenMP threads per MPI rank  \n  #SBATCH --time=02:00:00  \n  #SBATCH --output=vasp_out.out  \n  #SBATCH --error=vasp_out.err  \n  #SBATCH --gres=gpu:4          # Specify the number of GPUs to be used for each node  \n  #SBATCH --account=xxxx        # Specify the account  \n  #SBATCH --partition=acc       # Running on the ACC partition  \n  #SBATCH --qos=xxxxx           # Define the appropriate QoS  \n  \n  # Load required modules  \n module purge \n module load nccl/2.19.4 mkl/2024.0 nvidia-hpc-sdk/24.3 fftw/3.3.10-gcc-nvhpcx ucx cuda/12.3 vasp/6.4.2 \n  \n  # Set environment variables  \n  export   SLURM_CPU_BIND = none \n  \n  # Run CP2K simulation  \n mpirun --bind-to none -x  OMP_NUM_THREADS = $SLURM_CPUS_PER_TASK  wrapper.sh vasp_std \n  \n\n```\n\nSingle Node Performance Results [#single-node-performance-results]\n\nThe table below shows performance results for different  MPI rank  OpenMP thread  configurations on a single ACC node (80 cores total and 4 GPUs). Lower values of WallTime(s) indicate better performance.\n\n<table>\n\tNodes | ntasks_per_node | cpus_per_task | WallTime_Result(s)\n\t1 | 1 | 80 | 796.779\n\t1 | 2 | 40 | 410.649\n\t\u00f0\u009f\u008f\u00861 | 4 | 20 | 220.729\n</table>\n\nOptimal Configuration : 4 MPI ranks  20 OpenMP thread per rank And (NCORE = 16)\n\nPerformance Visualization [#performance-visualization]\n\nThe chart below illustrates the performance of VASP with different MPI and OpenMP configurations on a single node:\n\nMulti-Node Scaling Results [#multi-node-scaling-results]\n\nUsing the optimal configuration (16 MPI ranks  5 OpenMP thread), we tested strong scaling from 1 to 16 nodes:  \n\n<table>\n\tNodes | ntasks | ntasks_per_node | cpus_per_task | WallTime_Result(s) | Speedup\n\t1 | 4 | 4 | 20 | 220.729 | 1.00\n\t2 | 8 | 4 | 20 | 120.35 | 1.83\n\t4 | 16 | 4 | 20 | 71.15 | 3.10\n\t8 | 32 | 4 | 20 | 47.176 | 4.68\n\t16 | 64 | 4 | 20 | 34.137 | 6.47\n</table>\n\nMulti-Node Performance Visualization [#multi-node-performance-visualization]\n\nThe chart below shows the scaling performance across multiple nodes:\n\nThe Si256_VJT_HSE06 test case scales fairly well up to 16 nodes, achieving a 6.47 speedup. While not perfectly linear, this scaling is solid for a hybrid-functional DFT workload, which is typically communication- and memory-intensive. The test case benefits from distributed resources, suggesting it's well-suited for medium to large HPC systems."
+}

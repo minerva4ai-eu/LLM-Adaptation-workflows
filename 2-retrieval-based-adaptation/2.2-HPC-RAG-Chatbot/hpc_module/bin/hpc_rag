@@ -1,0 +1,29 @@
+#!/bin/bash
+
+# This file is part of HPC-RAG software package
+# Copyright (C) by the BSC-Support Team, see www.bsc.es
+#
+# HPC-RAG is free software: you can redistribute it and/or
+# modify it under the terms of the GNU General Public License
+# as published by the Free Software Foundation; either version 3
+# of the License, or (at your option) any later version.
+#
+# HPC-RAG is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with HPC-RAG. If not, see <http://www.gnu.org/licenses/>.
+
+
+module purge > /dev/null 2>&1 && module load intel impi mkl hdf5 python > /dev/null 2>&1
+
+SCRIPTPATH="$( cd -- "$(dirname "$0")" >/dev/null 2>&1 ; pwd -P )"
+
+export BSC_CHAT_MODE="PRO"
+
+# Check if any arguments are provided
+$PYTHONHOME/bin/python3 $SCRIPTPATH/.hpc_rag.py
+
+

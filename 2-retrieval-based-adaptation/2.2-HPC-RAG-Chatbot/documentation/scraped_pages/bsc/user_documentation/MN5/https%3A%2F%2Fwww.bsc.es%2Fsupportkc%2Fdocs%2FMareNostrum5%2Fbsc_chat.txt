@@ -1,0 +1,83 @@
+MareNostrum 5 (mn5)
+
+BSC Chatbot on MN5 [#bsc-chatbot-on-mn5]
+
+Usage [#usage]
+
+A command line interface, developed and maintained by the  AI Support team , is available on  MareNostrum5  to interact with a selection of powerful generative AI models. The tool is called   ``` bsc_chat ```   and is part of the   ``` bsc ```   environment module.
+The   ``` bsc_chat ```   tool is  only available on the login nodes  of MN5. You must access one of the following nodes to use the chatbot:
+
+	*  GPP:
+		**  ``` glogin1 ``` 	 & 	 ``` glogin2 ```
+	*  ACC:
+		**  ``` alogin1 ``` 	 & 	 ``` alogin2 ```
+Note:    ``` bsc_chat ```   is not available on   ``` glogin4 ```   or   ``` alogin4 ```  .
+Make sure you are connected to one of these nodes before proceeding.
+
+Start a Chat Session [#start-a-chat-session]
+
+To launch the chatbot interface, simply run:
+
+```
+ module load bsc 
+ bsc_chat 
+
+```
+
+Once executed, the system will present you with a list of available and healthy models. Example:
+
+```
+ $bsc_chat  
+     Welcome to the interactive Chatbot !  Choose one of the available healthy models:  
+              0 : Knowledge-support  ( Text2Text )  
+              1 : Llama-3.3-70B-Instruct  ( Text2Text )  
+     Select a model by entering the number:  
+
+```
+
+After selecting a model, an interactive chat session will begin directly in your terminal.
+
+How to interact [#how-to-interact]
+
+Supported Models [#supported-models]
+
+<table>
+	Model Name | Parameters | Input Types | Description
+	Knowledge-Support | 70B | Text | RAG using the BSC Support Documentation.
+	Llama-70B-Instruct | 70B | Text | General-purpose language model for code, writing, and Q&A.
+</table>
+
+Getting help [#getting-help]
+
+If you would like to view the full manual page for   ``` bsc_chat ```  , including options and descriptions, run:
+
+```
+ man  bsc_chat 
+
+```
+
+This will display detailed information about the command and how it can be used within the MareNostrum 5 (mn5) environment.
+
+Limitations and Hallucinations [#limitations-and-hallucinations]
+
+While AI language models, like those available via   ``` bsc_chat ```  , are powerful tools, they are  not infallible . The AI may occasionally produce  incorrect, misleading, or nonsensical information , a phenomenon often referred to as "hallucination." This can happen in various forms, such as the AI generating responses that sound plausible but are factually incorrect, exhibiting logical inconsistencies, or providing answers that are overconfident yet wrong. In many cases, the AI may present information that appears convincing but requires further verification to ensure its accuracy.
+Recommendation:  Please  verify any important information the chatbot provides , especially when applying it in critical contexts such as research, production systems, or technical projects. Always cross-check any factual claims or suggestions with trusted sources before integrating them into your work or decision-making processes.
+
+Data Privacy and Usage [#data-privacy-and-usage]
+
+To ensure the chatbot evolves and becomes more effective,  all chat interactions are logged  for analysis. These logs are used exclusively to  understand usage patterns and improve the quality  of the service over time. This allows the AI Support Team to monitor the tool's performance and make necessary adjustments to its capabilities.
+Key Points about Data Privacy:
+
+	*  Chat logs are not used for training models: The logged data will not be fed back into the AI system for training or retraining purposes. The data is kept strictly for performance analysis and improving the user experience.
+	*  Sensitive or proprietary information: If youre working with sensitive, confidential, or proprietary data, we recommend that you avoid entering this information into the chatbot. While we take privacy seriously, storing any such information in logs may pose a security risk depending on your organization's policies.
+REMINDER While we strive to protect your data and maintain security, please use caution when inputting sensitive or confidential material. We strongly recommend that you refrain from sharing personal or highly sensitive information in the chatbot.
+
+Reporting Issues [#reporting-issues]
+
+If you experience bugs or unexpected behavior, or have suggestions for improvement, please contact:
+Barcelona Supercomputing Center (BSC) Support Team ( <link>support@bsc.es[mailto:support@bsc.es]</link> ).
+
+License [#license]
+
+This tool is developed and maintained by the Barcelona Supercomputing Center (BSC) and is intended for internal use within the MareNostrum 5 (mn5) HPC facilites.
+All rights reserved  Barcelona Supercomputing Center, 2025.

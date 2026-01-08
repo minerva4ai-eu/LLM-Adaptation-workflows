@@ -1,0 +1,15 @@
+Quantum chip
+
+Chip Overview [#chip-overview]
+
+The quantum computer is based on transmon qubits, superconducting technology.
+<link>Qibo[https://qibo.science/qibo/stable/]</link>  is the software used to work with this chip.
+Our chip has two native gates,  Drags  and  CZs . In addition, it supports all gates that have the  qasm_label  property in Qibo.
+
+Qblue [#qblue]
+
+This shows the calibrated 5-qubit configuration of the chip in the blue cryostat.
+
+Qred [#qred]
+
+The red chip is under calibration.

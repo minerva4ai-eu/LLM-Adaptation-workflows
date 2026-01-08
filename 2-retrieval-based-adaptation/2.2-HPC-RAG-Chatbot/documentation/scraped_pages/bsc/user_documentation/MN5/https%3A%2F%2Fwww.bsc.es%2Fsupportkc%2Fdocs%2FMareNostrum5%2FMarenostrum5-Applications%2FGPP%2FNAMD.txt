@@ -1,0 +1,82 @@
+General-Purpose Partition Applications
+
+NAMD [#namd]
+
+Overview [#overview]
+
+NAMD is a parallel molecular dynamics code designed for high-performance simulation of large biomolecular systems. Based on Charm++ parallel objects, NAMD scales to hundreds of cores for typical simulations and beyond 500,000 cores for the largest simulations.
+
+Test Datasets [#test-datasets]
+
+In our performance evaluation, we used the following input dataset:
+
+	*  20stmv2fs.namd
+Dataset characteristics:
+
+	*  522 replication of the original STMV dataset from the official NAMD site.
+	*  contains roughly 20 million atoms.
+
+Test Case: 20stmv2fs.namd [#test-case-20stmv2fsnamd]
+
+Sample Job Script [#sample-job-script]
+
+Below is a sample job script for running CP2K with the 20stmv2fs.namd input file:
+
+```
+ #!/bin/bash  
+  
+  #SBATCH --job-name=namd_run  
+  #SBATCH --nodes=1  
+  #SBATCH --ntasks-per-node=112  # Number of MPI ranks per node  
+  #SBATCH --cpus-per-task=1     # Number of OpenMP threads per MPI rank  
+  #SBATCH --time=04:00:00  
+  #SBATCH --output=namd_out.out  
+  #SBATCH --error=namd_out.err  
+  #SBATCH --account=xxxx        # Specify the account  
+  #SBATCH --partition=gpp       # Running on the GPP partition  
+  #SBATCH --qos=xxxxx           # Define the appropriate QoS  
+  
+  # Load required modules  
+ module purge 
+ module load intel mkl impi fftw tcl namd/3.0.1-memopt 
+  
+  # Set environment variables  
+  export   SRUN_CPUS_PER_TASK = $SLURM_CPUS_PER_TASK  
+  
+  # Run NAMD simulation  
+ srun namd3 20stmv2fs.namd 
+  
+
+```
+
+Single Node Performance Results [#single-node-performance-results]
+
+The table below shows performance results for different  MPI rank  OpenMP thread  configurations on a single GPP node (112 cores total). Lower values of WallTime(s) indicate better performance.
+
+<table>
+	Nodes | ntasks_per_node | cpus_per_task | WallTime_Result(s)
+	1 | 56 | 2 | 4085.434082
+	ð1 | 112 | 1 | 2157.27124
+</table>
+
+Optimal Configuration : 112 MPI ranks  1 OpenMP thread per rank
+Although other MPI  OpenMP combinations were initially explored, they showed significantly longer execution times compared to the 112 MPI  1 OpenMP configuration. As a result, those runs were cancelled early, and we selected the 112 MPI configuration as the most efficient option for this installation.
+
+Multi-Node Scaling Results [#multi-node-scaling-results]
+
+Using the optimal configuration (112 MPI ranks  1 OpenMP thread), we tested strong scaling from 1 to 16 nodes:
+
+<table>
+	Nodes | ntasks | ntasks_per_node | cpus_per_task | WallTime_Result(s) | Speedup
+	1 | 112 | 112 | 1 | 2157.27124 | 1.00
+	2 | 224 | 112 | 1 | 1058.40283 | 2.04
+	4 | 448 | 112 | 1 | 550.216614 | 3.92
+	8 | 896 | 112 | 1 | 280.939545 | 7.68
+	16 | 1792 | 112 | 1 | 107.996254 | 19.97
+</table>
+
+Multi-Node Performance Visualization [#multi-node-performance-visualization]
+
+The chart below shows the scaling performance across multiple nodes: 
+
+The NAMD benchmark exhibits strong scalability on the GPP partition, nearly achieving ideal speedup up to 8 nodes. At 16 nodes, it attains almost 20 speedup, indicating excellent parallel efficiency and communication handling. This suggests the application and hardware architecture are well-aligned for large-scale runs.

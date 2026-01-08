@@ -1,0 +1,2811 @@
+{
+  "Running Jobs": [
+    [
+      {
+        "em": "Slurm"
+      },
+      {
+        "navstr": " is the utility used for batch processing support,\nso all jobs must be run through it.\nThis section provides information for getting started with\njob execution at the cluster."
+      }
+    ],
+    [
+      {
+        "div": [
+          {
+            "span": ""
+          },
+          {
+            "navstr": "IMPORTANT"
+          }
+        ]
+      },
+      {
+        "div": [
+          {
+            "p": [
+              {
+                "em": "All jobs requesting 48 or more cores will automatically use all requested nodes in exclusive mode."
+              },
+              {
+                "navstr": "\nFor example, if you ask for 49 cores, you will receive two complete nodes (48 cores * 2 = 96 cores), and the consumed runtime of these 96 cores will be reflected in your budget."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  ],
+  "Queues [#queues]": [
+    {
+      "p": [
+        "Several queues are present in the machines,\nand users may access different queues.\nQueues have unlike limits regarding the number\nof cores and duration for the jobs."
+      ]
+    },
+    {
+      "p": [
+        "Anytime you can check all queues you have access to\nand their limits by using:"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "bsc_queues"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    [
+      {
+        "div": [
+          {
+            "span": ""
+          },
+          {
+            "navstr": "info"
+          }
+        ]
+      },
+      {
+        "div": [
+          {
+            "p": [
+              {
+                "navstr": "Besides, special queues are available upon request for\nlonger/bigger executions and will require proof of scalability\nand application performance. To apply for access to these special queues,\nplease "
+              },
+              {
+                "link": "get in touch with us[/supportkc/FAQ#howwhen-may-i-contact-support-team]"
+              },
+              {
+                "navstr": "."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  ],
+  "Submitting jobs [#submitting-jobs]": [
+    [
+      {
+        "navstr": "A "
+      },
+      {
+        "em": "job"
+      },
+      {
+        "navstr": " is the execution unit for Slurm. A job is defined by a text file containing\na set of directives describing the job's requirements and the commands to execute."
+      }
+    ],
+    [
+      {
+        "navstr": "The method for submitting jobs is to use the Slurm "
+      },
+      {
+        "em": "sbatch"
+      },
+      {
+        "navstr": " directives directly."
+      }
+    ],
+    [
+      {
+        "div": [
+          {
+            "span": ""
+          },
+          {
+            "navstr": "info"
+          }
+        ]
+      },
+      {
+        "div": [
+          {
+            "p": [
+              "For more information:"
+            ]
+          },
+          {
+            "code-block": [
+              {
+                "span": "man"
+              },
+              {
+                "span": " sbatch"
+              },
+              {
+                "br": "\n"
+              },
+              {
+                "span": ""
+              },
+              {
+                "span": "man"
+              },
+              {
+                "span": " srun"
+              },
+              {
+                "br": "\n"
+              },
+              {
+                "span": ""
+              },
+              {
+                "span": "man"
+              },
+              {
+                "span": " salloc"
+              },
+              {
+                "br": "\n"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "div": [
+          {
+            "span": ""
+          },
+          {
+            "navstr": "IMPORTANT"
+          }
+        ]
+      },
+      {
+        "div": [
+          {
+            "list": [
+              {
+                "li": [
+                  {
+                    "navstr": "The "
+                  },
+                  {
+                    "em": "maximum amount of queued jobs"
+                  },
+                  {
+                    "navstr": " (running or not) is "
+                  },
+                  {
+                    "em": "366"
+                  },
+                  {
+                    "navstr": "."
+                  }
+                ]
+              },
+              {
+                "li": [
+                  {
+                    "navstr": "Bear in mind there are execution limitations on the number of nodes and cores that can be used simultaneously by a group to ensure the proper scheduling of jobs."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  ],
+  "SBATCH commands [#sbatch-commands]": [
+    [
+      {
+        "navstr": "These are the primary directives to submit jobs with "
+      },
+      {
+        "em": "sbatch"
+      },
+      {
+        "navstr": ":"
+      }
+    ],
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "p": [
+                {
+                  "navstr": "Submit a job script to the queue system (see "
+                },
+                {
+                  "link": "Job directives[#job-directives]"
+                },
+                {
+                  "navstr": "):"
+                }
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "sbatch -A, --account"
+                },
+                {
+                  "span": "="
+                },
+                {
+                  "span": "{"
+                },
+                {
+                  "span": "account"
+                },
+                {
+                  "span": "}"
+                },
+                {
+                  "span": " -q, --qos"
+                },
+                {
+                  "span": "="
+                },
+                {
+                  "span": "{"
+                },
+                {
+                  "span": "qos"
+                },
+                {
+                  "span": "}"
+                },
+                {
+                  "span": " "
+                },
+                {
+                  "span": "{"
+                },
+                {
+                  "span": "job_script"
+                },
+                {
+                  "span": "}"
+                },
+                {
+                  "span": " "
+                },
+                {
+                  "span": "["
+                },
+                {
+                  "span": "args"
+                },
+                {
+                  "span": "]"
+                },
+                {
+                  "span": " "
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            },
+            {
+              "h": [
+                "Example  [#example]"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "sbatch -A bsc21 -q bsc_case myjob.sh"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            },
+            {
+              "div-alert": [
+                {
+                  "div": [
+                    {
+                      "span": ""
+                    },
+                    {
+                      "navstr": "WARNING"
+                    }
+                  ]
+                },
+                {
+                  "div": [
+                    {
+                      "p": [
+                        "The system will generate specific error messages if an attempt is made to submit a job without specifying\na Slurm account and/or queue (QoS):"
+                      ]
+                    },
+                    {
+                      "list": [
+                        {
+                          "li": []
+                        }
+                      ]
+                    },
+                    {
+                      "code-block": [
+                        {
+                          "span": "salloc: error: No account specified, please specify an account"
+                        },
+                        {
+                          "br": "\n"
+                        },
+                        {
+                          "span": "salloc: error: Job submit/allocate failed: Unspecified error"
+                        },
+                        {
+                          "br": "\n"
+                        }
+                      ]
+                    },
+                    {
+                      "list": [
+                        {
+                          "li": []
+                        }
+                      ]
+                    },
+                    {
+                      "code-block": [
+                        {
+                          "span": "salloc: error: No QoS specified, please specify a QoS"
+                        },
+                        {
+                          "br": "\n"
+                        },
+                        {
+                          "span": "salloc: error: Job submit/allocate failed: Unspecified error"
+                        },
+                        {
+                          "br": "\n"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "div-alert": [
+                {
+                  "div": [
+                    {
+                      "span": ""
+                    },
+                    {
+                      "navstr": "INFO"
+                    }
+                  ]
+                },
+                {
+                  "div": [
+                    {
+                      "p": [
+                        "You can get your available account/s (unixgroup) by running:"
+                      ]
+                    },
+                    {
+                      "code-block": [
+                        {
+                          "span": "bsc_project list"
+                        },
+                        {
+                          "br": "\n"
+                        }
+                      ]
+                    },
+                    {
+                      "p": [
+                        "And your QoS with:"
+                      ]
+                    },
+                    {
+                      "code-block": [
+                        {
+                          "span": "bsc_queues"
+                        },
+                        {
+                          "br": "\n"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "p": [
+                "Show all the submitted jobs:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "squeue"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                "Remove a job from the queue system, canceling the execution of the processes (if they were still running):"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "scancel "
+                },
+                {
+                  "span": "<"
+                },
+                {
+                  "span": "job_id"
+                },
+                {
+                  "span": ">"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                {
+                  "navstr": "To set up "
+                },
+                {
+                  "em": "X11"
+                },
+                {
+                  "navstr": " forwarding on a "
+                },
+                {
+                  "em": "srun"
+                },
+                {
+                  "navstr": " allocation (so that you will be able to execute a graphical command):"
+                }
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "srun --x11"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            },
+            {
+              "div-alert": [
+                {
+                  "div": [
+                    {
+                      "span": ""
+                    },
+                    {
+                      "navstr": "REMARK"
+                    }
+                  ]
+                },
+                {
+                  "div": [
+                    {
+                      "p": [
+                        {
+                          "navstr": "You will get a graphical window "
+                        },
+                        {
+                          "em": "as long as you don't close the current terminal"
+                        },
+                        {
+                          "navstr": "."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                {
+                  "navstr": "Also, "
+                },
+                {
+                  "em": "X11"
+                },
+                {
+                  "navstr": " forwarding can be set through interactive sessions:"
+                }
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "salloc -J interactive --x11"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "Interactive Sessions [#interactive-sessions]": [
+    {
+      "p": [
+        "Allocation of an interactive session has to be done through Slurm:"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "salloc "
+        },
+        {
+          "span": "["
+        },
+        {
+          "span": " OPTIONS "
+        },
+        {
+          "span": "]"
+        },
+        {
+          "span": " "
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    [
+      {
+        "div": [
+          {
+            "span": ""
+          },
+          {
+            "navstr": "note"
+          }
+        ]
+      },
+      {
+        "div": [
+          {
+            "p": [
+              {
+                "navstr": "Some of the parameters you can use with "
+              },
+              {
+                "em": "salloc"
+              },
+              {
+                "navstr": " are the following (see also "
+              },
+              {
+                "link": "Job directives[#job-directives]"
+              },
+              {
+                "navstr": "):"
+              }
+            ]
+          },
+          {
+            "code-block": [
+              {
+                "span": "-p, --partition"
+              },
+              {
+                "span": "="
+              },
+              {
+                "span": "<"
+              },
+              {
+                "span": "name"
+              },
+              {
+                "span": ">"
+              },
+              {
+                "span": ""
+              },
+              {
+                "br": "\n"
+              },
+              {
+                "span": "-q, --qos"
+              },
+              {
+                "span": "="
+              },
+              {
+                "span": "<"
+              },
+              {
+                "span": "name"
+              },
+              {
+                "span": ">"
+              },
+              {
+                "span": ""
+              },
+              {
+                "br": "\n"
+              },
+              {
+                "span": "-t, --time"
+              },
+              {
+                "span": "="
+              },
+              {
+                "span": "<"
+              },
+              {
+                "span": "time"
+              },
+              {
+                "span": ">"
+              },
+              {
+                "span": ""
+              },
+              {
+                "br": "\n"
+              },
+              {
+                "span": "-n, --ntasks"
+              },
+              {
+                "span": "="
+              },
+              {
+                "span": "<"
+              },
+              {
+                "span": "number"
+              },
+              {
+                "span": ">"
+              },
+              {
+                "span": ""
+              },
+              {
+                "br": "\n"
+              },
+              {
+                "span": "-c, --cpus-per-task"
+              },
+              {
+                "span": "="
+              },
+              {
+                "span": "<"
+              },
+              {
+                "span": "number"
+              },
+              {
+                "span": ">"
+              },
+              {
+                "span": ""
+              },
+              {
+                "br": "\n"
+              },
+              {
+                "span": "-J, --job-name"
+              },
+              {
+                "span": "="
+              },
+              {
+                "span": "<"
+              },
+              {
+                "span": "name"
+              },
+              {
+                "span": ">"
+              },
+              {
+                "span": ""
+              },
+              {
+                "br": "\n"
+              },
+              {
+                "span": "--exclusive"
+              },
+              {
+                "br": "\n"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  ],
+  "Examples [#examples]": [
+    {
+      "p": [
+        "Interactive session for 10 minutes, 1 task, 4 CPUs (cores) per task, in the 'interactive' partition:"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "salloc -t 00:10:00 -n "
+        },
+        {
+          "span": "1"
+        },
+        {
+          "span": " -c "
+        },
+        {
+          "span": "4"
+        },
+        {
+          "span": " --partition"
+        },
+        {
+          "span": "="
+        },
+        {
+          "span": "interactive -J myjob"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "p": [
+        "Interactive session on a compute node ('main' partition) in exclusive mode:"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "salloc --exclusive"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    }
+  ],
+  "Job directives [#job-directives]": [
+    [
+      {
+        "navstr": "A job must contain a series of directives to inform the batch system about the\ncharacteristics of the job. These directives appear as comments in the job script\nand have to conform to either the "
+      },
+      {
+        "em": "sbatch"
+      },
+      {
+        "navstr": " syntaxes."
+      }
+    ],
+    [
+      {
+        "em": "sbatch"
+      },
+      {
+        "navstr": " syntax is of the form:"
+      }
+    ],
+    {
+      "code-block": [
+        {
+          "span": "#SBATCH --directive=value"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "p": [
+        "Additionally, the job script may contain a set of commands to execute. If not,\nan external script may be provided with the 'executable' directive."
+      ]
+    },
+    {
+      "p": [
+        "Here you may find the most common directives:"
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "p": [
+                "Request the queue for the job:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "#SBATCH --qos=debug"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            },
+            {
+              "div-alert": [
+                {
+                  "div": [
+                    {
+                      "span": ""
+                    },
+                    {
+                      "navstr": "REMARKS"
+                    }
+                  ]
+                },
+                {
+                  "div": [
+                    {
+                      "list": [
+                        {
+                          "li": [
+                            {
+                              "navstr": "Remember that this parameter is mandatory when submitting jobs in the current Nord4 configuration"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                "Set the limit of wall clock time:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "#SBATCH --time=DD-HH:MM:SS"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            },
+            {
+              "div-alert": [
+                {
+                  "div": [
+                    {
+                      "span": ""
+                    },
+                    {
+                      "navstr": "caution"
+                    }
+                  ]
+                },
+                {
+                  "div": [
+                    {
+                      "p": [
+                        "This is a mandatory field and you must set it to a value greater than\nreal execution time for your application and smaller than the time\nlimits granted to the user.\nNotice that your job will be killed after the time has passed."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                "Set the working directory of your job (i.e. where the job will run):"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "#SBATCH --chdir=pathname"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            },
+            {
+              "p": [
+                "Or:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "#SBATCH -D pathname"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            },
+            {
+              "div-alert": [
+                {
+                  "div": [
+                    {
+                      "span": ""
+                    },
+                    {
+                      "navstr": "caution"
+                    }
+                  ]
+                },
+                {
+                  "div": [
+                    {
+                      "p": [
+                        "If not specified, it is the current\nworking directory at the time the job was submitted."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                {
+                  "navstr": "Set the name of the file to collect the standard output ("
+                },
+                {
+                  "em": "stdout"
+                },
+                {
+                  "navstr": ") of the job:"
+                }
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "#SBATCH --output=file"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                {
+                  "navstr": "Set the name of the file to collect the standard error output ("
+                },
+                {
+                  "em": "stderr"
+                },
+                {
+                  "navstr": ") of the job:"
+                }
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "#SBATCH --error=file"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                "Request an exclusive use of a compute node without sharing the resources with other users:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "#SBATCH --exclusive"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            },
+            {
+              "div-alert": [
+                {
+                  "div": [
+                    {
+                      "span": ""
+                    },
+                    {
+                      "navstr": "REMARK"
+                    }
+                  ]
+                },
+                {
+                  "div": [
+                    {
+                      "p": [
+                        "This only applies to jobs requesting less than one node (48 cores). All jobs with >= 48 cores will automatically use all requested nodes in exclusive mode."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                "Set the number of requested nodes:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "#SBATCH --nodes=number"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            },
+            {
+              "p": [
+                "Or:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "#SBATCH -N number"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            },
+            {
+              "div-alert": [
+                {
+                  "div": [
+                    {
+                      "span": ""
+                    },
+                    {
+                      "navstr": "REMARK"
+                    }
+                  ]
+                },
+                {
+                  "div": [
+                    {
+                      "p": [
+                        "Please keep in mind that this parameter will enforce the exclusivity of the nodes in case you request more than one."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "h": [
+                "Example 1  [#example-1]"
+              ]
+            },
+            {
+              "p": [
+                "For example, let's say that we specify just one node with this parameter, but we only want to use two tasks that use only one core each:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "#SBATCH -N 1"
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "#SBATCH -n 2"
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "#SBATCH -c 1"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            },
+            {
+              "p": [
+                "This will only request the use of the total resources, which are just two cores. The remaining resources of the used node will be left available for other users."
+              ]
+            },
+            {
+              "h": [
+                "Example 2  [#example-2]"
+              ]
+            },
+            {
+              "p": [
+                "If we request more than one node (and we leave the other parameters untouched) like this:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "#SBATCH -N 2"
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "#SBATCH -n 2"
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "#SBATCH -c 1"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            },
+            {
+              "p": [
+                "It will request the exclusivity of both nodes. This means that it will request the full resources of both nodes and they won't be shared between other users. In MN4, each node has 48 cores, so this example will request 96 cores."
+              ]
+            },
+            {
+              "div-alert": [
+                {
+                  "div": [
+                    {
+                      "span": ""
+                    },
+                    {
+                      "navstr": "IMPORTANT"
+                    }
+                  ]
+                },
+                {
+                  "div": [
+                    {
+                      "p": [
+                        "It's important to be aware of this behavior, as it will charge the CPU time of those 96 cores to your computation time budget (in case you have one), even if you specified the use of only two cores."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                "Set the number of processes to start:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "#SBATCH --ntasks=number"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                "Optionally, you can specify how many threads each process would open with the directive:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "#SBATCH --cpus-per-task=number"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            },
+            {
+              "div-alert": [
+                {
+                  "div": [
+                    {
+                      "span": ""
+                    },
+                    {
+                      "navstr": "info"
+                    }
+                  ]
+                },
+                {
+                  "div": [
+                    {
+                      "p": [
+                        {
+                          "navstr": "The number of cores assigned to the job will be the total"
+                        },
+                        {
+                          "navstr": ""
+                        },
+                        {
+                          "navstr": "_"
+                        },
+                        {
+                          "navstr": ""
+                        },
+                        {
+                          "navstr": "tasks number * cpus"
+                        },
+                        {
+                          "navstr": ""
+                        },
+                        {
+                          "navstr": "_"
+                        },
+                        {
+                          "navstr": ""
+                        },
+                        {
+                          "navstr": "per"
+                        },
+                        {
+                          "navstr": ""
+                        },
+                        {
+                          "navstr": "_"
+                        },
+                        {
+                          "navstr": ""
+                        },
+                        {
+                          "navstr": "task number."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                "Set the number of tasks assigned to a node:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "#SBATCH --tasks-per-node=number"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                "Set the number of tasks assigned to a socket:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "#SBATCH --ntasks-per-socket=number"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                "Select which configuration to run your job with, for example to run the job on a 'HighMem' node with 7928 MB per core:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "#SBATCH --constraint=highmem"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            },
+            {
+              "div-alert": [
+                {
+                  "div": [
+                    {
+                      "span": ""
+                    },
+                    {
+                      "navstr": "info"
+                    }
+                  ]
+                },
+                {
+                  "div": [
+                    {
+                      "p": [
+                        {
+                          "navstr": "Without this directive the jobs will be sent to standard nodes that have 1880 MB of RAM per core.\nThere are only a limited number of high memory nodes available, 216 nodes (10368 cores) out of 3456 nodes (165888 cores) in total. Therefore when requesting these nodes you can expect "
+                        },
+                        {
+                          "em": "significantly longer queueing times"
+                        },
+                        {
+                          "navstr": " to fulfil the resource request before your job can start."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "div-alert": [
+                {
+                  "div": [
+                    {
+                      "span": ""
+                    },
+                    {
+                      "navstr": "info"
+                    }
+                  ]
+                },
+                {
+                  "div": [
+                    {
+                      "p": [
+                        {
+                          "navstr": "The accounting for one core hour in standard and highmem nodes is the same, e.g. 1 core hour per core per hour will be budgeted. For faster turnaround times in the queues you can also use standard nodes and run less processes per node. For this you will need to use more cores per task, as every cores requested comes with its 2 GB RAM. You can do this by specifying the flag "
+                        },
+                        {
+                          "em": "#SBATCH --cpus-per-task=number"
+                        },
+                        {
+                          "navstr": " and your budget will "
+                        },
+                        {
+                          "em": "get charged for all cores requested"
+                        },
+                        {
+                          "navstr": "."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                "Set the reservation name where you will allocate your jobs (assuming that your account has access to that reservation):"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "#SBATCH --reservation=reservation_name"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            },
+            {
+              "div-alert": [
+                {
+                  "div": [
+                    {
+                      "span": ""
+                    },
+                    {
+                      "navstr": "REMARK"
+                    }
+                  ]
+                },
+                {
+                  "div": [
+                    {
+                      "p": [
+                        "Sometimes, node reservations can be granted for executions where only a set of accounts can run jobs. Useful for courses."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                "Those two directives are presented as a set because they need to be used at the same time. They will enable e-mail notifications that are triggered when a job starts its execution (begin), ends its execution (end) or both (all):"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "#SBATCH --mail-type=[begin|end|all|none]"
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "#SBATCH --mail-user=<your_email>"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            },
+            {
+              "p": [
+                "Example (notified at the end of the job execution):"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "#SBATCH --mail-type=end"
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "#SBATCH --mail-user=dannydevito@bsc.es"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            },
+            {
+              "div-alert": [
+                {
+                  "div": [
+                    {
+                      "span": ""
+                    },
+                    {
+                      "navstr": "REMARK"
+                    }
+                  ]
+                },
+                {
+                  "div": [
+                    {
+                      "p": [
+                        {
+                          "navstr": "The \"none\" option doesn't trigger any e-mail, it is the same as not putting the directives. "
+                        },
+                        {
+                          "em": "The only requisite is that the e-mail specified is valid and also the same one that you use for the HPC User Portal"
+                        },
+                        {
+                          "navstr": " (what is the HPC User Portal, you ask? Excellent question, check it out "
+                        },
+                        {
+                          "link": "here[/supportkc/docs-utilities/hpc_portal]"
+                        },
+                        {
+                          "navstr": "). "
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                "By default, Slurm tries to schedule a job using the minimum number of switches. However, you can request a maximum of switches for your job:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "#SBATCH --switches=number@timeout"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            },
+            {
+              "div-alert": [
+                {
+                  "div": [
+                    {
+                      "span": ""
+                    },
+                    {
+                      "navstr": "REMARK"
+                    }
+                  ]
+                },
+                {
+                  "div": [
+                    {
+                      "p": [
+                        {
+                          "navstr": "Slurm will try to schedule the job for "
+                        },
+                        {
+                          "em": "timeout"
+                        },
+                        {
+                          "navstr": " minutes. If it is not possible to request number switches (each rack has 3 switches, and every switch is connected to 24 nodes) after "
+                        },
+                        {
+                          "em": "timeout"
+                        },
+                        {
+                          "navstr": " minutes, Slurm will schedule the job by default."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                "Submit a job array, multiple jobs to be executed with identical parameters:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "#SBATCH --array=<indexes>"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            },
+            {
+              "div-alert": [
+                {
+                  "div": [
+                    {
+                      "span": ""
+                    },
+                    {
+                      "navstr": "REMARK"
+                    }
+                  ]
+                },
+                {
+                  "div": [
+                    {
+                      "p": [
+                        "The indexes specification identifies what array index values should be used. Multiple values may be specified using a comma separated list and/or a range of values with a \"-\" separator."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "div-alert": [
+                {
+                  "div": [
+                    {
+                      "span": ""
+                    },
+                    {
+                      "navstr": "info"
+                    }
+                  ]
+                },
+                {
+                  "div": [
+                    {
+                      "p": [
+                        {
+                          "navstr": "Job arrays will have two additional environment variable set. "
+                        },
+                        {
+                          "em": "SLURM_ARRAY_JOB_ID"
+                        },
+                        {
+                          "navstr": " will be set to the first job ID of the array. "
+                        },
+                        {
+                          "em": "SLURM_ARRAY_TASK_ID"
+                        },
+                        {
+                          "navstr": " will be set to the job array index value."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "p": [
+                "For example:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "sbatch --array"
+                },
+                {
+                  "span": "="
+                },
+                {
+                  "span": "1"
+                },
+                {
+                  "span": "-3 job.cmd"
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "Submitted batch job "
+                },
+                {
+                  "span": "36"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            },
+            {
+              "p": [
+                "Will generate a job array containing three jobs and then the environment variables will be set as follows:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "# Job 1"
+                },
+                {
+                  "span": ""
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": ""
+                },
+                {
+                  "span": "SLURM_JOB_ID"
+                },
+                {
+                  "span": "="
+                },
+                {
+                  "span": "36"
+                },
+                {
+                  "span": ""
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": ""
+                },
+                {
+                  "span": "SLURM_ARRAY_JOB_ID"
+                },
+                {
+                  "span": "="
+                },
+                {
+                  "span": "36"
+                },
+                {
+                  "span": ""
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": ""
+                },
+                {
+                  "span": "SLURM_ARRAY_TASK_ID"
+                },
+                {
+                  "span": "="
+                },
+                {
+                  "span": "1"
+                },
+                {
+                  "span": ""
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": ""
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": ""
+                },
+                {
+                  "span": "# Job 2"
+                },
+                {
+                  "span": ""
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": ""
+                },
+                {
+                  "span": "SLURM_JOB_ID"
+                },
+                {
+                  "span": "="
+                },
+                {
+                  "span": "37"
+                },
+                {
+                  "span": ""
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": ""
+                },
+                {
+                  "span": "SLURM_ARRAY_JOB_ID"
+                },
+                {
+                  "span": "="
+                },
+                {
+                  "span": "36"
+                },
+                {
+                  "span": ""
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": ""
+                },
+                {
+                  "span": "SLURM_ARRAY_TASK_ID"
+                },
+                {
+                  "span": "="
+                },
+                {
+                  "span": "2"
+                },
+                {
+                  "span": ""
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": ""
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": ""
+                },
+                {
+                  "span": "# Job 3"
+                },
+                {
+                  "span": ""
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": ""
+                },
+                {
+                  "span": "SLURM_JOB_ID"
+                },
+                {
+                  "span": "="
+                },
+                {
+                  "span": "38"
+                },
+                {
+                  "span": ""
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": ""
+                },
+                {
+                  "span": "SLURM_ARRAY_JOB_ID"
+                },
+                {
+                  "span": "="
+                },
+                {
+                  "span": "36"
+                },
+                {
+                  "span": ""
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": ""
+                },
+                {
+                  "span": "SLURM_ARRAY_TASK_ID"
+                },
+                {
+                  "span": "="
+                },
+                {
+                  "span": "3"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                {
+                  "navstr": "Request that job steps initiated by "
+                },
+                {
+                  "em": "srun"
+                },
+                {
+                  "navstr": " commands inside this "
+                },
+                {
+                  "em": "sbatch"
+                },
+                {
+                  "navstr": " script be run at some requested frequency, if possible, on the cores selected for the step on the compute node(s):"
+                }
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "#SBATCH --cpu-freq=<number>"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            },
+            {
+              "div-alert": [
+                {
+                  "div": [
+                    {
+                      "span": ""
+                    },
+                    {
+                      "navstr": "info"
+                    }
+                  ]
+                },
+                {
+                  "div": [
+                    {
+                      "p": [
+                        "Available frequency steps:  2.10 GHz, 2.00 GHz, 1.90 GHz, 1.80 GHz, 1.70 GHz, 1.60 GHz, 1.50 GHz, 1.40 GHz, 1.30 GHz, 1.20 GHz, 1.10 GHz, 1 GHz. "
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "div-alert": [
+                {
+                  "div": [
+                    {
+                      "span": ""
+                    },
+                    {
+                      "navstr": "REMARK"
+                    }
+                  ]
+                },
+                {
+                  "div": [
+                    {
+                      "p": [
+                        "The value is being given in 'KHz', and therefore you will need to specify the values from 2100000 to 1000000."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "div-alert": [
+                {
+                  "div": [
+                    {
+                      "span": ""
+                    },
+                    {
+                      "navstr": "info"
+                    }
+                  ]
+                },
+                {
+                  "div": [
+                    {
+                      "p": [
+                        "By default both the turbo boost an speed step technologies are activated in Nord4."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "Some useful Slurm's environment variables [#some-useful-slurms-environment-variables]": [
+    {
+      "table": [
+        [
+          "Variable",
+          "Meaning"
+        ],
+        [
+          "SLURM_JOBID",
+          "Specifies the job ID of the executing job"
+        ],
+        [
+          "SLURM_NPROCS",
+          "Specifies the total number of processes in the job"
+        ],
+        [
+          "SLURM_NNODES",
+          "Is the actual number of nodes assigned to run your job"
+        ],
+        [
+          "SLURM_PROCID",
+          "Specifies the MPI rank (or relative process ID) for the current process. The range is from 0-(SLURM_NPROCS-1)"
+        ],
+        [
+          "SLURM_NODEID",
+          "Specifies relative node ID of the current job. The range is from 0-(SLURM_NNODES-1)"
+        ],
+        [
+          "SLURM_LOCALID",
+          "Specifies the node-local task ID for the process within a job"
+        ]
+      ]
+    }
+  ],
+  "Examples [#examples-1]": [],
+  "sbatchexamples [#sbatch-examples]": [
+    {
+      "p": [
+        "Example for a sequential job:"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "#!/bin/bash"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "#SBATCH --job-name=\"test_serial\""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "#SBATCH --chdir=."
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "#SBATCH --output=serial_%j.out"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "#SBATCH --error=serial_%j.err"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "#SBATCH --ntasks=1"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "#SBATCH --time=00:02:00"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "./serial_binary > serial.out"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "p": [
+        "Examples for a parallel job:"
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "p": [
+                "Running a pure OpenMP job on one MN4 node using 48 cores on the debug queue:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "#!/bin/bash"
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "#SBATCH --job-name=omp"
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "#SBATCH --chdir=."
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "#SBATCH --output=omp_%j.out"
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "#SBATCH --error=omp_%j.err"
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "#SBATCH --cpus-per-task=48"
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "#SBATCH --ntasks=1"
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "#SBATCH --time=00:10:00"
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "#SBATCH --qos=debug"
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": ""
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "./openmp_binary"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                "Running on two MN4 nodes using a pure MPI job"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "#!/bin/bash"
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "#SBATCH --job-name=mpi"
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "#SBATCH --output=mpi_%j.out"
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "#SBATCH --error=mpi_%j.err"
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "#SBATCH --ntasks=96"
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": ""
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "srun ./mpi_binary"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                "Running a hybrid MPI+OpenMP job on two MN4 nodes with 24 MPI tasks (12 per node), each using 4 cores via OpenMP:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "#!/bin/bash"
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "#SBATCH --job-name=test_parallel"
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "#SBATCH --chdir=."
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "#SBATCH --output=mpi_%j.out"
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "#SBATCH --error=mpi_%j.err"
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "#SBATCH --ntasks=24"
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "#SBATCH --cpus-per-task=4"
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "#SBATCH --tasks-per-node=12"
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "#SBATCH --time=00:02:00"
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": ""
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "srun ./parallel_binary> parallel.output"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                "Running on four high memory MN4 nodes with 1 task per node, each using 48 cores:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "#!/bin/bash"
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "#SBATCH --job-name=test_parallel"
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "#SBATCH --chdir=."
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "#SBATCH --output=mpi_%j.out"
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "#SBATCH --error=mpi_%j.err"
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "#SBATCH --ntasks=4"
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "#SBATCH --cpus-per-task=48"
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "#SBATCH --tasks-per-node=1"
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "#SBATCH --time=00:02:00"
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "#SBATCH --constraint=highmem"
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": ""
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "srun ./parallel_binary> parallel.output"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "Interpreting job status and reason codes [#interpreting-job-status-and-reason-codes]": [
+    {
+      "p": [
+        "When using squeue, Slurm will report back the status of your launched jobs. If they are still waiting to enter execution, they will be followed by the reason. Slurm uses codes to display this information, so in this section we will be covering the meaning of the most relevant ones."
+      ]
+    }
+  ],
+  "Job state codes [#job-state-codes]": [
+    {
+      "p": [
+        "This list contains the usual state codes for jobs that have been submitted:"
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "em": "COMPLETED (CD)"
+            },
+            {
+              "navstr": ": The job has completed the execution."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "em": "COMPLETING (CG)"
+            },
+            {
+              "navstr": ": The job is finishing, but some processes are still active."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "em": "FAILED (F)"
+            },
+            {
+              "navstr": ": The job terminated with a non-zero exit code."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "em": "PENDING (PD)"
+            },
+            {
+              "navstr": ": The job is waiting for resource allocation. The most common state after running \"sbatch\", it will run eventually."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "em": "PREEMPTED (PR)"
+            },
+            {
+              "navstr": ": The job was terminated because of preemption by another job."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "em": "RUNNING (R)"
+            },
+            {
+              "navstr": ": The job is allocated and running."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "em": "SUSPENDED (S)"
+            },
+            {
+              "navstr": ": A running job has been stopped with its cores released to other jobs."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "em": "STOPPED (ST)"
+            },
+            {
+              "navstr": ": A running job has been stopped with its cores retained."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "Job reason codes [#job-reason-codes]": [
+    {
+      "p": [
+        "This list contains the most common reason codes of the jobs that have been submitted and are still not in the running state:"
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "em": "Priority"
+            },
+            {
+              "navstr": ": One or more higher priority jobs is in queue for running. Your job will eventually run."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "em": "Dependency"
+            },
+            {
+              "navstr": ": This job is waiting for a dependent job to complete and will run afterwards."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "em": "Resources"
+            },
+            {
+              "navstr": ": The job is waiting for resources to become available and will eventually run."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "em": "InvalidAccount"
+            },
+            {
+              "navstr": ": The jobs account is invalid. Cancel the job and resubmit with correct account."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "em": "InvaldQoS"
+            },
+            {
+              "navstr": ": The jobs QoS is invalid. Cancel the job and resubmit with correct account."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "em": "QOSGrpCpuLimit"
+            },
+            {
+              "navstr": ": All CPUs assigned to your jobs specified QoS are in use; job will run eventually."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "em": "QOSGrpMaxJobsLimit"
+            },
+            {
+              "navstr": ": Maximum number of jobs for your jobs QoS have been met; job will run eventually."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "em": "QOSGrpNodeLimit"
+            },
+            {
+              "navstr": ": All nodes assigned to your jobs specified QoS are in use; job will run eventually."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "em": "PartitionCpuLimit"
+            },
+            {
+              "navstr": ": All CPUs assigned to your jobs specified partition are in use; job will run eventually."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "em": "PartitionMaxJobsLimit"
+            },
+            {
+              "navstr": ": Maximum number of jobs for your jobs partition have been met; job will run eventually."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "em": "PartitionNodeLimit"
+            },
+            {
+              "navstr": ": All nodes assigned to your jobs specified partition are in use; job will run eventually."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "em": "AssociationCpuLimit"
+            },
+            {
+              "navstr": ": All CPUs assigned to your jobs specified association are in use; job will run eventually."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "em": "AssociationMaxJobsLimit"
+            },
+            {
+              "navstr": ": Maximum number of jobs for your jobs association have been met; job will run eventually."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "em": "AssociationNodeLimit"
+            },
+            {
+              "navstr": ": All nodes assigned to your jobs specified association are in use; job will run eventually."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "Resource usage and job priorities [#resource-usage-and-job-priorities]": [
+    [
+      {
+        "navstr": "Projects will have assinged a certain amount of "
+      },
+      {
+        "em": "compute hours or core hours"
+      },
+      {
+        "navstr": " that are available to use. One core hour is the computing time of one core during the time of one hour. That is a full node with 48 cores running a job for one hour will use up 48 core hours from the assigned budget.\nThe accounting is solely based in the amount of compute hours used."
+      }
+    ],
+    [
+      {
+        "navstr": "The "
+      },
+      {
+        "em": "priority of a job"
+      },
+      {
+        "navstr": " and therefore its scheduling in the queues is being determined by a multitude of factors. The most important and influential ones are the fairshare in between groups, waiting time in queues and job size. MareNostrum is a system meant for and favouring large executions so that jobs using more cores have a higher priority. The time while waiting in queues for execution is being taken into account as well and jobs gain more and more priority the longer they are waiting. Finally our queue system implements a fairshare policy between groups. Users who did not run many jobs and consumed compute hours will get a higher priority for their jobs than groups that have a high usage. This is to allow everyone their fair share of compute time and the option to run jobs without one group or another being favoured. You can review your current fair share score using the command: "
+      }
+    ],
+    {
+      "code-block": [
+        {
+          "span": "sshare -la"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    }
+  ],
+  "Notifications [#notifications]": [
+    {
+      "p": [
+        "It is currently not possible to be notified about the status of jobs via email. To check if your jobs are being executed or have finished you will need to connect to the system and verify their status manually. For the future it is being planned to enable automatic notifications."
+      ]
+    }
+  ],
+  "page_text": "Running Jobs\n\nSlurm  is the utility used for batch processing support,\nso all jobs must be run through it.\nThis section provides information for getting started with\njob execution at the cluster.\nIMPORTANT All jobs requesting 48 or more cores will automatically use all requested nodes in exclusive mode.\nFor example, if you ask for 49 cores, you will receive two complete nodes (48 cores * 2 = 96 cores), and the consumed runtime of these 96 cores will be reflected in your budget.\n\nQueues [#queues]\n\nSeveral queues are present in the machines,\nand users may access different queues.\nQueues have unlike limits regarding the number\nof cores and duration for the jobs.\nAnytime you can check all queues you have access to\nand their limits by using:\n\n```\n bsc_queues \n\n```\n\ninfo Besides, special queues are available upon request for\nlonger/bigger executions and will require proof of scalability\nand application performance. To apply for access to these special queues,\nplease <link>get in touch with us[/supportkc/FAQ#howwhen-may-i-contact-support-team]</link>.\n\nSubmitting jobs [#submitting-jobs]\n\nA  job  is the execution unit for Slurm. A job is defined by a text file containing\na set of directives describing the job's requirements and the commands to execute.\nThe method for submitting jobs is to use the Slurm  sbatch  directives directly.\ninfo For more information: \n```\n man  sbatch \n  man  srun \n  man  salloc \n\n```\nIMPORTANT \n\t*  The maximum amount of queued jobs (running or not) is 366.\n\t*  Bear in mind there are execution limitations on the number of nodes and cores that can be used simultaneously by a group to ensure the proper scheduling of jobs.\n\nSBATCH commands [#sbatch-commands]\n\nThese are the primary directives to submit jobs with  sbatch :\n\n\t*  Submit a job script to the queue system (see <link>Job directives[#job-directives]</link>):\n```\n sbatch -A, --account = { account }  -q, --qos = { qos }   { job_script }   [ args ]   \n```\n\nExample  [#example]\n```\n sbatch -A bsc21 -q bsc_case myjob.sh \n```\n!IMPORTANT! WARNING The system will generate specific error messages if an attempt is made to submit a job without specifying\na Slurm account and/or queue (QoS): \n\t*   \n```\n salloc: error: No account specified, please specify an account \n salloc: error: Job submit/allocate failed: Unspecified error \n```\n \n\t*   \n```\n salloc: error: No QoS specified, please specify a QoS \n salloc: error: Job submit/allocate failed: Unspecified error \n```\n!IMPORTANT! INFO You can get your available account/s (unixgroup) by running: \n```\n bsc_project list \n```\n And your QoS with: \n```\n bsc_queues \n```\n\n\t*  Show all the submitted jobs:\n```\n squeue \n```\n\t*  Remove a job from the queue system, canceling the execution of the processes (if they were still running):\n```\n scancel  < job_id > \n```\n\t*  To set up X11 forwarding on a srun allocation (so that you will be able to execute a graphical command):\n```\n srun --x11 \n```\n!IMPORTANT! REMARK You will get a graphical window as long as you don't close the current terminal.\n\t*  Also, X11 forwarding can be set through interactive sessions:\n```\n salloc -J interactive --x11 \n```\n\nInteractive Sessions [#interactive-sessions]\n\nAllocation of an interactive session has to be done through Slurm:\n\n```\n salloc  [  OPTIONS  ]   \n\n```\n\nnote Some of the parameters you can use with salloc are the following (see also <link>Job directives[#job-directives]</link>): \n```\n -p, --partition = < name >  \n -q, --qos = < name >  \n -t, --time = < time >  \n -n, --ntasks = < number >  \n -c, --cpus-per-task = < number >  \n -J, --job-name = < name >  \n --exclusive \n\n```\n\nExamples [#examples]\n\nInteractive session for 10 minutes, 1 task, 4 CPUs (cores) per task, in the 'interactive' partition:\n\n```\n salloc -t 00:10:00 -n  1  -c  4  --partition = interactive -J myjob \n\n```\n\nInteractive session on a compute node ('main' partition) in exclusive mode:\n\n```\n salloc --exclusive \n\n```\n\nJob directives [#job-directives]\n\nA job must contain a series of directives to inform the batch system about the\ncharacteristics of the job. These directives appear as comments in the job script\nand have to conform to either the  sbatch  syntaxes.\nsbatch  syntax is of the form:\n\n```\n #SBATCH --directive=value \n\n```\n\nAdditionally, the job script may contain a set of commands to execute. If not,\nan external script may be provided with the 'executable' directive.\nHere you may find the most common directives:\n\n\t*  Request the queue for the job:\n```\n #SBATCH --qos=debug \n```\n!IMPORTANT! REMARKS \n\t*  Remember that this parameter is mandatory when submitting jobs in the current Nord4 configuration\n\t*  Set the limit of wall clock time:\n```\n #SBATCH --time=DD-HH:MM:SS \n```\n!IMPORTANT! caution This is a mandatory field and you must set it to a value greater than\nreal execution time for your application and smaller than the time\nlimits granted to the user.\nNotice that your job will be killed after the time has passed.\n\t*  Set the working directory of your job (i.e. where the job will run):\n```\n #SBATCH --chdir=pathname \n```\nOr:\n```\n #SBATCH -D pathname \n```\n!IMPORTANT! caution If not specified, it is the current\nworking directory at the time the job was submitted.\n\t*  Set the name of the file to collect the standard output (stdout) of the job:\n```\n #SBATCH --output=file \n```\n\t*  Set the name of the file to collect the standard error output (stderr) of the job:\n```\n #SBATCH --error=file \n```\n\t*  Request an exclusive use of a compute node without sharing the resources with other users:\n```\n #SBATCH --exclusive \n```\n!IMPORTANT! REMARK This only applies to jobs requesting less than one node (48 cores). All jobs with >= 48 cores will automatically use all requested nodes in exclusive mode.\n\t*  Set the number of requested nodes:\n```\n #SBATCH --nodes=number \n```\nOr:\n```\n #SBATCH -N number \n```\n!IMPORTANT! REMARK Please keep in mind that this parameter will enforce the exclusivity of the nodes in case you request more than one.\nExample 1  [#example-1]\nFor example, let's say that we specify just one node with this parameter, but we only want to use two tasks that use only one core each:\n```\n #SBATCH -N 1 \n #SBATCH -n 2 \n #SBATCH -c 1 \n```\nThis will only request the use of the total resources, which are just two cores. The remaining resources of the used node will be left available for other users.\nExample 2  [#example-2]\nIf we request more than one node (and we leave the other parameters untouched) like this:\n```\n #SBATCH -N 2 \n #SBATCH -n 2 \n #SBATCH -c 1 \n```\nIt will request the exclusivity of both nodes. This means that it will request the full resources of both nodes and they won't be shared between other users. In MN4, each node has 48 cores, so this example will request 96 cores.!IMPORTANT! IMPORTANT It's important to be aware of this behavior, as it will charge the CPU time of those 96 cores to your computation time budget (in case you have one), even if you specified the use of only two cores.\n\t*  Set the number of processes to start:\n```\n #SBATCH --ntasks=number \n```\n\t*  Optionally, you can specify how many threads each process would open with the directive:\n```\n #SBATCH --cpus-per-task=number \n```\n!IMPORTANT! info The number of cores assigned to the job will be the total_tasks number * cpus_per_task number.\n\t*  Set the number of tasks assigned to a node:\n```\n #SBATCH --tasks-per-node=number \n```\n\t*  Set the number of tasks assigned to a socket:\n```\n #SBATCH --ntasks-per-socket=number \n```\n\t*  Select which configuration to run your job with, for example to run the job on a 'HighMem' node with 7928 MB per core:\n```\n #SBATCH --constraint=highmem \n```\n!IMPORTANT! info Without this directive the jobs will be sent to standard nodes that have 1880 MB of RAM per core.\nThere are only a limited number of high memory nodes available, 216 nodes (10368 cores) out of 3456 nodes (165888 cores) in total. Therefore when requesting these nodes you can expect significantly longer queueing times to fulfil the resource request before your job can start.!IMPORTANT! info The accounting for one core hour in standard and highmem nodes is the same, e.g. 1 core hour per core per hour will be budgeted. For faster turnaround times in the queues you can also use standard nodes and run less processes per node. For this you will need to use more cores per task, as every cores requested comes with its 2 GB RAM. You can do this by specifying the flag #SBATCH --cpus-per-task=number and your budget will get charged for all cores requested.\n\t*  Set the reservation name where you will allocate your jobs (assuming that your account has access to that reservation):\n```\n #SBATCH --reservation=reservation_name \n```\n!IMPORTANT! REMARK Sometimes, node reservations can be granted for executions where only a set of accounts can run jobs. Useful for courses.\n\t*  Those two directives are presented as a set because they need to be used at the same time. They will enable e-mail notifications that are triggered when a job starts its execution (begin), ends its execution (end) or both (all):\n```\n #SBATCH --mail-type=[begin|end|all|none] \n #SBATCH --mail-user=<your_email> \n```\nExample (notified at the end of the job execution):\n```\n #SBATCH --mail-type=end \n #SBATCH --mail-user=dannydevito@bsc.es \n```\n!IMPORTANT! REMARK The \"none\" option doesn't trigger any e-mail, it is the same as not putting the directives. The only requisite is that the e-mail specified is valid and also the same one that you use for the HPC User Portal (what is the HPC User Portal, you ask? Excellent question, check it out <link>here[/supportkc/docs-utilities/hpc_portal]</link>).\n\t*  By default, Slurm tries to schedule a job using the minimum number of switches. However, you can request a maximum of switches for your job:\n```\n #SBATCH --switches=number@timeout \n```\n!IMPORTANT! REMARK Slurm will try to schedule the job for timeout minutes. If it is not possible to request number switches (each rack has 3 switches, and every switch is connected to 24 nodes) after timeout minutes, Slurm will schedule the job by default.\n\t*  Submit a job array, multiple jobs to be executed with identical parameters:\n```\n #SBATCH --array=<indexes> \n```\n!IMPORTANT! REMARK The indexes specification identifies what array index values should be used. Multiple values may be specified using a comma separated list and/or a range of values with a \"-\" separator.!IMPORTANT! info Job arrays will have two additional environment variable set. SLURM_ARRAY_JOB_ID will be set to the first job ID of the array. SLURM_ARRAY_TASK_ID will be set to the job array index value.For example:\n```\n sbatch --array = 1 -3 job.cmd \n Submitted batch job  36 \n```\nWill generate a job array containing three jobs and then the environment variables will be set as follows:\n```\n # Job 1  \n  SLURM_JOB_ID = 36  \n  SLURM_ARRAY_JOB_ID = 36  \n  SLURM_ARRAY_TASK_ID = 1  \n  \n  # Job 2  \n  SLURM_JOB_ID = 37  \n  SLURM_ARRAY_JOB_ID = 36  \n  SLURM_ARRAY_TASK_ID = 2  \n  \n  # Job 3  \n  SLURM_JOB_ID = 38  \n  SLURM_ARRAY_JOB_ID = 36  \n  SLURM_ARRAY_TASK_ID = 3 \n```\n\t*  Request that job steps initiated by srun commands inside this sbatch script be run at some requested frequency, if possible, on the cores selected for the step on the compute node(s):\n```\n #SBATCH --cpu-freq=<number> \n```\n!IMPORTANT! info Available frequency steps:  2.10 GHz, 2.00 GHz, 1.90 GHz, 1.80 GHz, 1.70 GHz, 1.60 GHz, 1.50 GHz, 1.40 GHz, 1.30 GHz, 1.20 GHz, 1.10 GHz, 1 GHz. !IMPORTANT! REMARK The value is being given in 'KHz', and therefore you will need to specify the values from 2100000 to 1000000.!IMPORTANT! info By default both the turbo boost an speed step technologies are activated in Nord4.\n\nSome useful Slurm's environment variables [#some-useful-slurms-environment-variables]\n\n<table>\n\tVariable | Meaning\n\tSLURM_JOBID | Specifies the job ID of the executing job\n\tSLURM_NPROCS | Specifies the total number of processes in the job\n\tSLURM_NNODES | Is the actual number of nodes assigned to run your job\n\tSLURM_PROCID | Specifies the MPI rank (or relative process ID) for the current process. The range is from 0-(SLURM_NPROCS-1)\n\tSLURM_NODEID | Specifies relative node ID of the current job. The range is from 0-(SLURM_NNODES-1)\n\tSLURM_LOCALID | Specifies the node-local task ID for the process within a job\n</table>\n\nExamples [#examples-1]\n\nsbatchexamples [#sbatch-examples]\n\nExample for a sequential job:\n\n```\n #!/bin/bash \n #SBATCH --job-name=\"test_serial\" \n #SBATCH --chdir=. \n #SBATCH --output=serial_%j.out \n #SBATCH --error=serial_%j.err \n #SBATCH --ntasks=1 \n #SBATCH --time=00:02:00 \n  \n ./serial_binary > serial.out \n\n```\n\nExamples for a parallel job:\n\n\t*  Running a pure OpenMP job on one MN4 node using 48 cores on the debug queue:\n```\n #!/bin/bash \n #SBATCH --job-name=omp \n #SBATCH --chdir=. \n #SBATCH --output=omp_%j.out \n #SBATCH --error=omp_%j.err \n #SBATCH --cpus-per-task=48 \n #SBATCH --ntasks=1 \n #SBATCH --time=00:10:00 \n #SBATCH --qos=debug \n  \n ./openmp_binary \n```\n\t*  Running on two MN4 nodes using a pure MPI job\n```\n #!/bin/bash \n #SBATCH --job-name=mpi \n #SBATCH --output=mpi_%j.out \n #SBATCH --error=mpi_%j.err \n #SBATCH --ntasks=96 \n  \n srun ./mpi_binary \n```\n\t*  Running a hybrid MPI+OpenMP job on two MN4 nodes with 24 MPI tasks (12 per node), each using 4 cores via OpenMP:\n```\n #!/bin/bash \n #SBATCH --job-name=test_parallel \n #SBATCH --chdir=. \n #SBATCH --output=mpi_%j.out \n #SBATCH --error=mpi_%j.err \n #SBATCH --ntasks=24 \n #SBATCH --cpus-per-task=4 \n #SBATCH --tasks-per-node=12 \n #SBATCH --time=00:02:00 \n  \n srun ./parallel_binary> parallel.output \n```\n\t*  Running on four high memory MN4 nodes with 1 task per node, each using 48 cores:\n```\n #!/bin/bash \n #SBATCH --job-name=test_parallel \n #SBATCH --chdir=. \n #SBATCH --output=mpi_%j.out \n #SBATCH --error=mpi_%j.err \n #SBATCH --ntasks=4 \n #SBATCH --cpus-per-task=48 \n #SBATCH --tasks-per-node=1 \n #SBATCH --time=00:02:00 \n #SBATCH --constraint=highmem \n  \n srun ./parallel_binary> parallel.output \n```\n\nInterpreting job status and reason codes [#interpreting-job-status-and-reason-codes]\n\nWhen using squeue, Slurm will report back the status of your launched jobs. If they are still waiting to enter execution, they will be followed by the reason. Slurm uses codes to display this information, so in this section we will be covering the meaning of the most relevant ones.\n\nJob state codes [#job-state-codes]\n\nThis list contains the usual state codes for jobs that have been submitted:\n\n\t*  COMPLETED (CD): The job has completed the execution.\n\t*  COMPLETING (CG): The job is finishing, but some processes are still active.\n\t*  FAILED (F): The job terminated with a non-zero exit code.\n\t*  PENDING (PD): The job is waiting for resource allocation. The most common state after running \"sbatch\", it will run eventually.\n\t*  PREEMPTED (PR): The job was terminated because of preemption by another job.\n\t*  RUNNING (R): The job is allocated and running.\n\t*  SUSPENDED (S): A running job has been stopped with its cores released to other jobs.\n\t*  STOPPED (ST): A running job has been stopped with its cores retained.\n\nJob reason codes [#job-reason-codes]\n\nThis list contains the most common reason codes of the jobs that have been submitted and are still not in the running state:\n\n\t*  Priority: One or more higher priority jobs is in queue for running. Your job will eventually run.\n\t*  Dependency: This job is waiting for a dependent job to complete and will run afterwards.\n\t*  Resources: The job is waiting for resources to become available and will eventually run.\n\t*  InvalidAccount: The jobs account is invalid. Cancel the job and resubmit with correct account.\n\t*  InvaldQoS: The jobs QoS is invalid. Cancel the job and resubmit with correct account.\n\t*  QOSGrpCpuLimit: All CPUs assigned to your jobs specified QoS are in use; job will run eventually.\n\t*  QOSGrpMaxJobsLimit: Maximum number of jobs for your jobs QoS have been met; job will run eventually.\n\t*  QOSGrpNodeLimit: All nodes assigned to your jobs specified QoS are in use; job will run eventually.\n\t*  PartitionCpuLimit: All CPUs assigned to your jobs specified partition are in use; job will run eventually.\n\t*  PartitionMaxJobsLimit: Maximum number of jobs for your jobs partition have been met; job will run eventually.\n\t*  PartitionNodeLimit: All nodes assigned to your jobs specified partition are in use; job will run eventually.\n\t*  AssociationCpuLimit: All CPUs assigned to your jobs specified association are in use; job will run eventually.\n\t*  AssociationMaxJobsLimit: Maximum number of jobs for your jobs association have been met; job will run eventually.\n\t*  AssociationNodeLimit: All nodes assigned to your jobs specified association are in use; job will run eventually.\n\nResource usage and job priorities [#resource-usage-and-job-priorities]\n\nProjects will have assinged a certain amount of  compute hours or core hours  that are available to use. One core hour is the computing time of one core during the time of one hour. That is a full node with 48 cores running a job for one hour will use up 48 core hours from the assigned budget.\nThe accounting is solely based in the amount of compute hours used.\nThe  priority of a job  and therefore its scheduling in the queues is being determined by a multitude of factors. The most important and influential ones are the fairshare in between groups, waiting time in queues and job size. MareNostrum is a system meant for and favouring large executions so that jobs using more cores have a higher priority. The time while waiting in queues for execution is being taken into account as well and jobs gain more and more priority the longer they are waiting. Finally our queue system implements a fairshare policy between groups. Users who did not run many jobs and consumed compute hours will get a higher priority for their jobs than groups that have a high usage. This is to allow everyone their fair share of compute time and the option to run jobs without one group or another being favoured. You can review your current fair share score using the command:\n\n```\n sshare -la \n\n```\n\nNotifications [#notifications]\n\nIt is currently not possible to be notified about the status of jobs via email. To check if your jobs are being executed or have finished you will need to connect to the system and verify their status manually. For the future it is being planned to enable automatic notifications."
+}

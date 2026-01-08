@@ -1,0 +1,61 @@
+{
+  "Quantum chip": [],
+  "Chip Overview [#chip-overview]": [
+    {
+      "p": [
+        "The quantum computer is based on transmon qubits, superconducting technology."
+      ]
+    },
+    [
+      {
+        "link": "Qibo[https://qibo.science/qibo/stable/]"
+      },
+      {
+        "navstr": " is the software used to work with this chip.  "
+      }
+    ],
+    [
+      {
+        "navstr": "Our chip has two native gates, "
+      },
+      {
+        "em": "Drags"
+      },
+      {
+        "navstr": " and "
+      },
+      {
+        "em": "CZs"
+      },
+      {
+        "navstr": ". In addition, it supports all gates that have the "
+      },
+      {
+        "em": "qasm_label"
+      },
+      {
+        "navstr": " property in Qibo."
+      }
+    ]
+  ],
+  "Qblue [#qblue]": [
+    {
+      "p": [
+        "This shows the calibrated 5-qubit configuration of the chip in the blue cryostat."
+      ]
+    },
+    {
+      "p": [
+        ""
+      ]
+    }
+  ],
+  "Qred [#qred]": [
+    {
+      "p": [
+        "The red chip is under calibration."
+      ]
+    }
+  ],
+  "page_text": "Quantum chip\n\nChip Overview [#chip-overview]\n\nThe quantum computer is based on transmon qubits, superconducting technology.\n<link>Qibo[https://qibo.science/qibo/stable/]</link>  is the software used to work with this chip.\nOur chip has two native gates,  Drags  and  CZs . In addition, it supports all gates that have the  qasm_label  property in Qibo.\n\nQblue [#qblue]\n\nThis shows the calibrated 5-qubit configuration of the chip in the blue cryostat.\n\nQred [#qred]\n\nThe red chip is under calibration."
+}

@@ -1,0 +1,98 @@
+General-Purpose Partition Applications
+
+VASP [#vasp]
+
+Overview [#overview]
+
+The Vienna Ab initio Simulation Package, better known as VASP, is a package written primarily in Fortran for performing ab initio quantum mechanical calculations using either Vanderbilt pseudopotentials, or the projector augmented wave method, and a plane wave basis set.
+
+Test Datasets [#test-datasets]
+
+In our performance evaluation, we used the following input dataset:
+
+	*  Si256_VJT_HSE06
+Dataset characteristics:
+
+	*  Vacancy in Si ( 5200 3)
+	*  255 Si atoms (1020 e)
+	*  DFT/HF-hybrid functional
+	*  Conjugate gradient
+
+Test Case: Si256_VJT_HSE06 [#test-case-si256_vjt_hse06]
+
+Sample Job Script [#sample-job-script]
+
+Below is a sample job script for running VASP with the Si256_VJT_HSE06 input file:
+
+```
+ #!/bin/bash  
+  
+  #SBATCH --job-name=vasp_run  
+  #SBATCH --nodes=1  
+  #SBATCH --ntasks-per-node=112  # Number of MPI ranks per node  
+  #SBATCH --cpus-per-task=1     # Number of OpenMP threads per MPI rank  
+  #SBATCH --time=02:00:00  
+  #SBATCH --output=vasp_out.out  
+  #SBATCH --error=vasp_out.err  
+  #SBATCH --account=xxxx        # Specify the account  
+  #SBATCH --partition=gpp       # Running on the GPP partition  
+  #SBATCH --qos=xxxxx           # Define the appropriate QoS  
+  
+  # Load required modules  
+ module purge 
+ module load intel impi mkl vasp/6.5.1 
+  
+  # Set environment variables  
+  export   SRUN_CPUS_PER_TASK = $SLURM_CPUS_PER_TASK  
+  
+  # Run VASP simulation  
+ srun vasp_std 
+  
+
+```
+
+Single Node Performance Results [#single-node-performance-results]
+
+The table below shows performance results for different  MPI rank  OpenMP thread  configurations on a single GPP node (112 cores total). Lower values of WallTime(s) indicate better performance.
+
+<table>
+	Nodes | ntasks_per_node | cpus_per_task | WallTime_Result(s)
+	1 | 16 | 7 | 5348.744
+	1 | 28 | 4 | 2751.967
+	1 | 56 | 2 | 2319.294
+	ð1 | 112 | 1 | 1886.423
+</table>
+
+Optimal Configuration : 112 MPI ranks  1 OpenMP thread per rank And (NCORE = 16)
+
+Performance Visualization [#performance-visualization]
+
+The chart below illustrates the performance of GROMACS with different MPI and OpenMP configurations on a single node:
+
+Multi-Node Scaling Results [#multi-node-scaling-results]
+
+Using the optimal configuration (112 MPI ranks  1 OpenMP thread), we tested strong scaling from 1 to 16 nodes:
+
+<table>
+	Nodes | ntasks | ntasks_per_node | cpus_per_task | WallTime_Result(s) | Speedup
+	1 | 112 | 112 | 1 | 1886.423 | 1.00
+	2 | 224 | 112 | 1 | 1000.318 | 1.89
+	4 | 448 | 112 | 1 | 533.07 | 3.54
+	8 | 896 | 112 | 1 | 327.337 | 5.76
+	16 | 1792 | 112 | 1 | 222.061 | 8.49
+</table>
+
+Multi-Node Performance Visualization [#multi-node-performance-visualization]
+
+The chart below shows the scaling performance across multiple nodes:
+
+This benchmark shows consistent scaling with increasing node count. While not achieving perfect linear speedup, it reaches over 8 speedup at 16 nodes, indicating efficient parallelization. The drop in parallel efficiency beyond 8 nodes suggests some communication or load imbalance overhead, but the overall scalability remains solid.
+To visualize the  VASP output , you can use the following command:
+
+```
+ module load EB/apps ASE/3.24.0-gfbf-2024a 
+ ase gui CONTCAR 
+
+```
+
+The output shown below was obtained from a run using 16 nodes and 112 MPI processes:

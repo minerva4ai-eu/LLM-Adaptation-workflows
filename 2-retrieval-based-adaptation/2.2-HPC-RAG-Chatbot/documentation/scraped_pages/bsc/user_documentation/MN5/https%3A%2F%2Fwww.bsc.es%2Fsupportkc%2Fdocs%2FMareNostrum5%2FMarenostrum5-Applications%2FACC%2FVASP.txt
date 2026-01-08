@@ -1,0 +1,89 @@
+Accelerated Partition Applications
+
+VASP [#vasp]
+
+Overview [#overview]
+
+The Vienna Ab initio Simulation Package, better known as VASP, is a package written primarily in Fortran for performing ab initio quantum mechanical calculations using either Vanderbilt pseudopotentials, or the projector augmented wave method, and a plane wave basis set.
+
+Test Datasets [#test-datasets]
+
+In our performance evaluation, we used the following input dataset:
+
+	*  Si256_VJT_HSE06
+Dataset characteristics:
+
+	*  Vacancy in Si ( 5200 3)
+	*  255 Si atoms (1020 e)
+	*  DFT/HF-hybrid functional
+	*  Conjugate gradient
+
+Test Case: Si256_VJT_HSE06 [#test-case-si256_vjt_hse06]
+
+Sample Job Script [#sample-job-script]
+
+Below is a sample job script for running VASP with the Si256_VJT_HSE06 input file:
+
+```
+ #!/bin/bash  
+  
+  #SBATCH --job-name=vasp_run  
+  #SBATCH --nodes=1  
+  #SBATCH --ntasks-per-node=4   # Number of MPI ranks per node  
+  #SBATCH --cpus-per-task=20    # Number of OpenMP threads per MPI rank  
+  #SBATCH --time=02:00:00  
+  #SBATCH --output=vasp_out.out  
+  #SBATCH --error=vasp_out.err  
+  #SBATCH --gres=gpu:4          # Specify the number of GPUs to be used for each node  
+  #SBATCH --account=xxxx        # Specify the account  
+  #SBATCH --partition=acc       # Running on the ACC partition  
+  #SBATCH --qos=xxxxx           # Define the appropriate QoS  
+  
+  # Load required modules  
+ module purge 
+ module load nccl/2.19.4 mkl/2024.0 nvidia-hpc-sdk/24.3 fftw/3.3.10-gcc-nvhpcx ucx cuda/12.3 vasp/6.4.2 
+  
+  # Set environment variables  
+  export   SLURM_CPU_BIND = none 
+  
+  # Run CP2K simulation  
+ mpirun --bind-to none -x  OMP_NUM_THREADS = $SLURM_CPUS_PER_TASK  wrapper.sh vasp_std 
+  
+
+```
+
+Single Node Performance Results [#single-node-performance-results]
+
+The table below shows performance results for different  MPI rank  OpenMP thread  configurations on a single ACC node (80 cores total and 4 GPUs). Lower values of WallTime(s) indicate better performance.
+
+<table>
+	Nodes | ntasks_per_node | cpus_per_task | WallTime_Result(s)
+	1 | 1 | 80 | 796.779
+	1 | 2 | 40 | 410.649
+	ð1 | 4 | 20 | 220.729
+</table>
+
+Optimal Configuration : 4 MPI ranks  20 OpenMP thread per rank And (NCORE = 16)
+
+Performance Visualization [#performance-visualization]
+
+The chart below illustrates the performance of VASP with different MPI and OpenMP configurations on a single node:
+
+Multi-Node Scaling Results [#multi-node-scaling-results]
+
+Using the optimal configuration (16 MPI ranks  5 OpenMP thread), we tested strong scaling from 1 to 16 nodes:  
+
+<table>
+	Nodes | ntasks | ntasks_per_node | cpus_per_task | WallTime_Result(s) | Speedup
+	1 | 4 | 4 | 20 | 220.729 | 1.00
+	2 | 8 | 4 | 20 | 120.35 | 1.83
+	4 | 16 | 4 | 20 | 71.15 | 3.10
+	8 | 32 | 4 | 20 | 47.176 | 4.68
+	16 | 64 | 4 | 20 | 34.137 | 6.47
+</table>
+
+Multi-Node Performance Visualization [#multi-node-performance-visualization]
+
+The chart below shows the scaling performance across multiple nodes:
+
+The Si256_VJT_HSE06 test case scales fairly well up to 16 nodes, achieving a 6.47 speedup. While not perfectly linear, this scaling is solid for a hybrid-functional DFT workload, which is typically communication- and memory-intensive. The test case benefits from distributed resources, suggesting it's well-suited for medium to large HPC systems.

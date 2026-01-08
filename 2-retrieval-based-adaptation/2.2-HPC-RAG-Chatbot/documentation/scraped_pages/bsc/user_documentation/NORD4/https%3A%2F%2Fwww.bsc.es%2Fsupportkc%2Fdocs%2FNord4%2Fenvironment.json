@@ -1,0 +1,1025 @@
+{
+  "Software Environment": [
+    [
+      {
+        "navstr": "All software and numerical libraries available at the cluster can be found at /apps/. If you need something that is not there please\n"
+      },
+      {
+        "link": "contact us[/supportkc/FAQ#howwhen-may-i-contact-support-team]"
+      },
+      {
+        "navstr": "  to get it installed."
+      }
+    ]
+  ],
+  "Compilation for the architecture [#compilation-for-the-architecture]": [
+    [
+      {
+        "navstr": "To generate code that is optimized for the target architecture and the supported features such as SSE, MMX, AVX instruction sets you will have to use the corresponding compile flags.\nFor compilations of MPI applications an MPI installation needs to be loaded in your session as well. For example Intel MPI via "
+      },
+      {
+        "em": "module load impi/2017.4"
+      }
+    ]
+  ],
+  "Intel Compilers [#intel-compilers]": [
+    {
+      "p": [
+        "The latest Intel compilers provide the best possible optimizations for the Xeon Platinum architecture. By default, when starting a new session on the system the basic modules for the Intel suite will be automatically loaded. That is the compilers (intel/2017.4), the Intel MPI software stack (impi/2017.4) and the math kernel libraries MKL (mkl/2017.4) in their latest versions. We highly recommend linking against MKL where supported to achieve the best performance results."
+      ]
+    },
+    {
+      "p": [
+        "To separately load the Intel compilers, please use:"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "module load intel/2017.4"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    [
+      {
+        "navstr": "The corresponding optimization flags for icc are "
+      },
+      {
+        "em": "CFLAGS=\"-xCORE-AVX512 -mtune=skylake\""
+      },
+      {
+        "navstr": ". As the login nodes are of the exact same architecture as the compute node you can also use the flag "
+      },
+      {
+        "em": "-xHost"
+      },
+      {
+        "navstr": " which enables all possible optimizations available on the compile host."
+      }
+    ]
+  ],
+  "Intel Compiler Licences [#intel-compiler-licences]": [
+    [
+      {
+        "navstr": "For reasons of licensing we recommend compiling using either login1 or the partition "
+      },
+      {
+        "em": "interactive"
+      },
+      {
+        "navstr": ". We currently have node locked licences installed that allow unlimited compilations in the machines login1 and the ones available via the queue interactive (logins 4 and 5). To compile in the rest of the compute and login nodes we have a limited amount of floating licences available. Should all of them be in use when trying to compile, you will experience a delay when the compiler starts and tries to checkout a licence."
+      }
+    ],
+    {
+      "p": [
+        "In this case an error message like the one below will appear. In this case please switch to Login 1, Login 4 or Login 5 to compile without limitations and licencing issues."
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "ifort: error "
+        },
+        {
+          "span": "#10052: could not checkout FLEXlm license"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "Error: A license "
+        },
+        {
+          "span": "for"
+        },
+        {
+          "span": " Comp-CL is not available "
+        },
+        {
+          "span": "("
+        },
+        {
+          "span": "-9,57"
+        },
+        {
+          "span": ")"
+        },
+        {
+          "span": "."
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "License file"
+        },
+        {
+          "span": "("
+        },
+        {
+          "span": "s"
+        },
+        {
+          "span": ")"
+        },
+        {
+          "span": " used were "
+        },
+        {
+          "span": "("
+        },
+        {
+          "span": "in this order"
+        },
+        {
+          "span": ")"
+        },
+        {
+          "span": ":"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "**  "
+        },
+        {
+          "span": "1"
+        },
+        {
+          "span": ".  Trusted Storage"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "**  "
+        },
+        {
+          "span": "2"
+        },
+        {
+          "span": ".  /gpfs/apps/MN4/INTEL/2017.4/compilers_and_libraries_2017.4.196/linux/bin/intel64/"
+        },
+        {
+          "span": ".."
+        },
+        {
+          "span": "/"
+        },
+        {
+          "span": ".."
+        },
+        {
+          "span": "/Licenses"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "**  "
+        },
+        {
+          "span": "3"
+        },
+        {
+          "span": ".  /home/bsc18/bsc1888//Licenses"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "**  "
+        },
+        {
+          "span": "4"
+        },
+        {
+          "span": ".  /opt/intel/licenses"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "**  "
+        },
+        {
+          "span": "5"
+        },
+        {
+          "span": ".  /Users/Shared/Library/Application Support/Intel/Licenses"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "**  "
+        },
+        {
+          "span": "6"
+        },
+        {
+          "span": ".  /gpfs/apps/MN4/INTEL/2017.4/compilers_and_libraries_2017.4.196/linux/bin/intel64/license.lic"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "**  "
+        },
+        {
+          "span": "7"
+        },
+        {
+          "span": ".  /gpfs/apps/MN4/INTEL/2017.4/compilers_and_libraries_2017.4.196/linux/bin/intel64/login1_COM_L___1.lic"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "**  "
+        },
+        {
+          "span": "8"
+        },
+        {
+          "span": ".  /gpfs/apps/MN4/INTEL/2017.4/compilers_and_libraries_2017.4.196/linux/bin/intel64/login4_COM_L___1.lic"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "**  "
+        },
+        {
+          "span": "9"
+        },
+        {
+          "span": ".  /gpfs/apps/MN4/INTEL/2017.4/compilers_and_libraries_2017.4.196/linux/bin/intel64/login5_COM_L___1.lic"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "Please refer http://software.intel.com/sites/support/ "
+        },
+        {
+          "span": "for"
+        },
+        {
+          "span": " "
+        },
+        {
+          "span": "more"
+        },
+        {
+          "span": " information"
+        },
+        {
+          "span": ".."
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    }
+  ],
+  "GCC [#gcc]": [
+    {
+      "p": [
+        "The GCC provided by the system is version 4.8.5. For better support of new and old hardware features we have different versions that can be loaded via the provided modules.\nFor example in Nord4 you can find  GCC 9.2.0"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "module load gcc/9.2.0"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    [
+      {
+        "navstr": "The corresponding flags are "
+      },
+      {
+        "em": "CFLAGS=\"-march=skylake-avx512\""
+      }
+    ]
+  ],
+  "C Compilers [#c-compilers]": [
+    {
+      "p": [
+        "In the cluster you can find these  C/C++ compilers :"
+      ]
+    },
+    {
+      "p": [
+        "icc / icpc -> Intel  C/C++ Compilers "
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "man"
+        },
+        {
+          "span": " icc"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "man"
+        },
+        {
+          "span": " icpc"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    [
+      {
+        "div": [
+          {
+            "span": ""
+          },
+          {
+            "navstr": "note"
+          }
+        ]
+      },
+      {
+        "div": [
+          {
+            "p": [
+              {
+                "navstr": "In case you are planning on using Intel compilers, we "
+              },
+              {
+                "em": "strongly"
+              },
+              {
+                "navstr": " recommend using the ones from our \"intel\" modules with a version higher than 2017.4."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    {
+      "p": [
+        "gcc /g++ -> GNU Compilers for C/C++"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "man"
+        },
+        {
+          "span": " gcc"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "man"
+        },
+        {
+          "span": " g++"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "p": [
+        "All invocations of the C or C++ compilers follow these suffix conventions for input files:"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": ".C, .cc, .cpp, or .cxx -> C++ source file."
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ".c -> C source file"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ".i -> preprocessed C source file"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ".so -> shared object file"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ".o -> object file for ld command"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ".s -> assembler source file"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "p": [
+        "By default, the preprocessor is run on both C and C++ source files."
+      ]
+    },
+    {
+      "p": [
+        "These are the default sizes of the standard C/C++ datatypes on the machine"
+      ]
+    }
+  ],
+  "Default datatype sizes on the machine [#default-datatype-sizes-on-the-machine]": [
+    {
+      "table": [
+        [
+          "Type",
+          "Length (bytes)"
+        ],
+        [
+          "bool (c++ only)",
+          "1"
+        ],
+        [
+          "char",
+          "1"
+        ],
+        [
+          "wchar_t",
+          "4"
+        ],
+        [
+          "short",
+          "2"
+        ],
+        [
+          "int",
+          "4"
+        ],
+        [
+          "long",
+          "8"
+        ],
+        [
+          "float",
+          "4"
+        ],
+        [
+          "double",
+          "8"
+        ],
+        [
+          "long double",
+          "16"
+        ]
+      ]
+    }
+  ],
+  "Distributed Memory Parallelism [#distributed-memory-parallelism]": [
+    {
+      "p": [
+        "To compile MPI programs it is recommended to use the following handy wrappers: mpicc, mpicxx for C and C++ source code.  You need to choose the Parallel environment first: module load openmpi / module load impi / module load poe. These wrappers will include all the necessary libraries to build MPI applications without having to specify all the details by hand."
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "mpicc a.c -o a.exe"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "mpicxx a.C -o a.exe "
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    }
+  ],
+  "Shared Memory Parallelism [#shared-memory-parallelism]": [
+    [
+      {
+        "em": "OpenMP"
+      },
+      {
+        "navstr": " directives are fully supported by the Intel C and C++ compilers. To use it, the flag -qopenmp must be added to the compile line."
+      }
+    ],
+    {
+      "code-block": [
+        {
+          "span": "icc -qopenmp -o exename filename.c"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "icpc -qopenmp -o exename filename.C"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "p": [
+        "You can also mix MPI + OPENMP code using -openmp with the mpi wrappers mentioned above."
+      ]
+    }
+  ],
+  "Automatic Parallelization [#automatic-parallelization]": [
+    {
+      "p": [
+        "The Intel  C and C++  compilers are able  to automatically parallelize\nsimple loop constructs, using the option \"-parallel\" :"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "icc -parallel a.c"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    }
+  ],
+  "FORTRAN Compilers [#fortran-compilers]": [
+    {
+      "p": [
+        "In the cluster you can find these compilers :"
+      ]
+    },
+    {
+      "p": [
+        "ifort  -> Intel Fortran Compilers "
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "man"
+        },
+        {
+          "span": " ifort"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "p": [
+        "gfortran -> GNU Compilers for FORTRAN"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "man"
+        },
+        {
+          "span": " gfortran"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "p": [
+        "By default, the compilers expect all FORTRAN source files to have\nthe extension \".f\", and all FORTRAN source files that require\npreprocessing to have the extension \".F\". The same applies to FORTRAN 90 source files with extensions \".f90\" and \".F90\"."
+      ]
+    }
+  ],
+  "Distributed Memory Parallelism [#distributed-memory-parallelism-1]": [
+    {
+      "p": [
+        "In order to use MPI, again you can use the wrappers mpif77 or mpif90 depending on the source code type. You can always man mpif77 to see a detailed list of options to configure the wrappers, ie: change the default compiler."
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "mpif77 a.f -o a.exe"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    }
+  ],
+  "Shared Memory Parallelism [#shared-memory-parallelism-1]": [
+    {
+      "p": [
+        "OpenMP directives are fully supported by the Intel Fortran compiler when the option \"-qopenmp\" is set:"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "ifort -qopenmp "
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    }
+  ],
+  "Automatic Parallelization [#automatic-parallelization-1]": [
+    {
+      "p": [
+        "The Intel Fortran compiler will attempt to automatically\nparallelize simple loop constructs using the option \"-parallel\":"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "ifort -parallel"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    }
+  ],
+  "Modules Environment [#modules-environment]": [
+    [
+      {
+        "navstr": "The Environment Modules package ("
+      },
+      {
+        "link": "http://modules.sourceforge.net/[http://modules.sourceforge.net/]"
+      },
+      {
+        "navstr": ") provides a dynamic modification of a user's environment via modulefiles. Each modulefile contains the information needed to configure the shell for an application or a compilation. Modules can be loaded and unloaded dynamically, in a clean fashion. All popular shells are supported, including bash, ksh, zsh, sh, csh, tcsh, as well as some scripting languages such as perl."
+      }
+    ],
+    {
+      "p": [
+        "Installed software packages are divided into five categories: "
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "navstr": "Environment: modulefiles dedicated to prepare the environment, for example, get all necessary variables to use openmpi to compile or run programs"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "Tools: useful tools which can be used at any time (php, perl, ...)"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "Applications: High Performance Computers programs (GROMACS, ...)"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "Libraries: Those are tipycally loaded at a compilation time, they load into the environment the correct compiler and linker flags (FFTW, LAPACK, ...)"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "Compilers: Compiler suites available for the system (intel, gcc, ...)"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "Modules tool usage [#modules-tool-usage]": [
+    {
+      "p": [
+        "Modules can be invoked in two ways: by name alone or by name and version. Invoking them by name implies loading the default module version. This is usually the most recent version that has been tested to be stable (recommended) or the only version available. "
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "module load intel"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "p": [
+        "Invoking by version loads the version specified of the application. As of this writing, the previous command and the following one load the same module."
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "module load intel/2017.4"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "p": [
+        "The most important commands for modules are these:"
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "em": "module list"
+            },
+            {
+              "navstr": " shows all the loaded modules"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "em": "module avail"
+            },
+            {
+              "navstr": " shows all the modules the user is able to load"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "em": "module purge"
+            },
+            {
+              "navstr": " removes all the loaded modules"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "em": "module load \\<modulename >"
+            },
+            {
+              "navstr": "  loads the necessary environment variables for the selected modulefile (PATH, MANPATH, LD"
+            },
+            {
+              "navstr": ""
+            },
+            {
+              "navstr": "_"
+            },
+            {
+              "navstr": ""
+            },
+            {
+              "navstr": "LIBRARY"
+            },
+            {
+              "navstr": ""
+            },
+            {
+              "navstr": "_"
+            },
+            {
+              "navstr": ""
+            },
+            {
+              "navstr": "PATH...)"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "em": "module unload \\<modulename >"
+            },
+            {
+              "navstr": " removes all environment changes made by module load command"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "em": "module switch \\<oldmodule >  \\<newmodule >"
+            },
+            {
+              "navstr": " unloads the first module (oldmodule) and loads the second module (newmodule)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "p": [
+        "You can run \"module help\" any time to check the command's usage and options or check the module(1) manpage for further information."
+      ]
+    }
+  ],
+  "Module custom stack size [#module-custom-stack-size]": [
+    {
+      "p": [
+        "The stack size is 2GB by default, but there are modules that can change that value when they are loaded. That's to prevent errors that would happen otherwise (for example, while using python threads). Here's a list of the affected modules:"
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "navstr": "python/3-intel-2018.2 (64 MB) "
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "python/2-intel-2018.2 (64 MB) "
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "python/2.7.13 (10 MB) "
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "python/2.7.13_ML (64 MB) "
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "python/2.7.14 (10 MB) "
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "python/3.6.1 (10 MB) "
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "python/3.6.4_ML (64 MB) "
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "paraview/5.4.0 (64 MB)"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "paraview/5.5.2 (64 MB)"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "vmd/1.9.3 (64 MB)"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "vmd/1.9.3-python (64 MB)"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "igv/2.3.94 (64 MB)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "p": [
+        "You can check your stack size at any time using the command:"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "ulimit"
+        },
+        {
+          "span": " -s"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "p": [
+        "If by any chance this stack size doesn't fit your needs, you can add to your job script a command to have a custom set value after the module load commands. This way, you can have an appropiate stack size while using the compute nodes:"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "ulimit"
+        },
+        {
+          "span": " -Ss "
+        },
+        {
+          "span": "<"
+        },
+        {
+          "span": "new_size_in_KB"
+        },
+        {
+          "span": ">"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    }
+  ],
+  "page_text": "Software Environment\n\nAll software and numerical libraries available at the cluster can be found at /apps/. If you need something that is not there please\n <link>contact us[/supportkc/FAQ#howwhen-may-i-contact-support-team]</link>   to get it installed.\n\nCompilation for the architecture [#compilation-for-the-architecture]\n\nTo generate code that is optimized for the target architecture and the supported features such as SSE, MMX, AVX instruction sets you will have to use the corresponding compile flags.\nFor compilations of MPI applications an MPI installation needs to be loaded in your session as well. For example Intel MPI via  module load impi/2017.4\n\nIntel Compilers [#intel-compilers]\n\nThe latest Intel compilers provide the best possible optimizations for the Xeon Platinum architecture. By default, when starting a new session on the system the basic modules for the Intel suite will be automatically loaded. That is the compilers (intel/2017.4), the Intel MPI software stack (impi/2017.4) and the math kernel libraries MKL (mkl/2017.4) in their latest versions. We highly recommend linking against MKL where supported to achieve the best performance results.\nTo separately load the Intel compilers, please use:\n\n```\n module load intel/2017.4 \n\n```\n\nThe corresponding optimization flags for icc are  CFLAGS=\"-xCORE-AVX512 -mtune=skylake\" . As the login nodes are of the exact same architecture as the compute node you can also use the flag  -xHost  which enables all possible optimizations available on the compile host.\n\nIntel Compiler Licences [#intel-compiler-licences]\n\nFor reasons of licensing we recommend compiling using either login1 or the partition  interactive . We currently have node locked licences installed that allow unlimited compilations in the machines login1 and the ones available via the queue interactive (logins 4 and 5). To compile in the rest of the compute and login nodes we have a limited amount of floating licences available. Should all of them be in use when trying to compile, you will experience a delay when the compiler starts and tries to checkout a licence.\nIn this case an error message like the one below will appear. In this case please switch to Login 1, Login 4 or Login 5 to compile without limitations and licencing issues.\n\n```\n ifort: error  #10052: could not checkout FLEXlm license  \n  \n Error: A license  for  Comp-CL is not available  ( -9,57 ) . \n  \n License file ( s )  used were  ( in this order ) : \n **   1 .  Trusted Storage \n **   2 .  /gpfs/apps/MN4/INTEL/2017.4/compilers_and_libraries_2017.4.196/linux/bin/intel64/ .. / .. /Licenses \n **   3 .  /home/bsc18/bsc1888//Licenses \n **   4 .  /opt/intel/licenses \n **   5 .  /Users/Shared/Library/Application Support/Intel/Licenses \n **   6 .  /gpfs/apps/MN4/INTEL/2017.4/compilers_and_libraries_2017.4.196/linux/bin/intel64/license.lic \n **   7 .  /gpfs/apps/MN4/INTEL/2017.4/compilers_and_libraries_2017.4.196/linux/bin/intel64/login1_COM_L___1.lic \n **   8 .  /gpfs/apps/MN4/INTEL/2017.4/compilers_and_libraries_2017.4.196/linux/bin/intel64/login4_COM_L___1.lic \n **   9 .  /gpfs/apps/MN4/INTEL/2017.4/compilers_and_libraries_2017.4.196/linux/bin/intel64/login5_COM_L___1.lic \n Please refer http://software.intel.com/sites/support/  for   more  information .. \n\n```\n\nGCC [#gcc]\n\nThe GCC provided by the system is version 4.8.5. For better support of new and old hardware features we have different versions that can be loaded via the provided modules.\nFor example in Nord4 you can find  GCC 9.2.0\n\n```\n module load gcc/9.2.0 \n\n```\n\nThe corresponding flags are  CFLAGS=\"-march=skylake-avx512\"\n\nC Compilers [#c-compilers]\n\nIn the cluster you can find these  C/C++ compilers :\nicc / icpc -> Intel  C/C++ Compilers \n\n```\n man  icc \n  man  icpc \n\n```\n\nnote In case you are planning on using Intel compilers, we strongly recommend using the ones from our \"intel\" modules with a version higher than 2017.4.\ngcc /g++ -> GNU Compilers for C/C++\n\n```\n man  gcc \n  man  g++ \n\n```\n\nAll invocations of the C or C++ compilers follow these suffix conventions for input files:\n\n```\n .C, .cc, .cpp, or .cxx -> C++ source file. \n .c -> C source file \n .i -> preprocessed C source file \n .so -> shared object file \n .o -> object file for ld command \n .s -> assembler source file \n\n```\n\nBy default, the preprocessor is run on both C and C++ source files.\nThese are the default sizes of the standard C/C++ datatypes on the machine\n\nDefault datatype sizes on the machine [#default-datatype-sizes-on-the-machine]\n\n<table>\n\tType | Length (bytes)\n\tbool (c++ only) | 1\n\tchar | 1\n\twchar_t | 4\n\tshort | 2\n\tint | 4\n\tlong | 8\n\tfloat | 4\n\tdouble | 8\n\tlong double | 16\n</table>\n\nDistributed Memory Parallelism [#distributed-memory-parallelism]\n\nTo compile MPI programs it is recommended to use the following handy wrappers: mpicc, mpicxx for C and C++ source code.  You need to choose the Parallel environment first: module load openmpi / module load impi / module load poe. These wrappers will include all the necessary libraries to build MPI applications without having to specify all the details by hand.\n\n```\n mpicc a.c -o a.exe \n mpicxx a.C -o a.exe  \n\n```\n\nShared Memory Parallelism [#shared-memory-parallelism]\n\nOpenMP  directives are fully supported by the Intel C and C++ compilers. To use it, the flag -qopenmp must be added to the compile line.\n\n```\n icc -qopenmp -o exename filename.c \n icpc -qopenmp -o exename filename.C \n\n```\n\nYou can also mix MPI + OPENMP code using -openmp with the mpi wrappers mentioned above.\n\nAutomatic Parallelization [#automatic-parallelization]\n\nThe Intel  C and C++  compilers are able  to automatically parallelize\nsimple loop constructs, using the option \"-parallel\" :\n\n```\n icc -parallel a.c \n\n```\n\nFORTRAN Compilers [#fortran-compilers]\n\nIn the cluster you can find these compilers :\nifort  -> Intel Fortran Compilers \n\n```\n man  ifort \n\n```\n\ngfortran -> GNU Compilers for FORTRAN\n\n```\n man  gfortran \n\n```\n\nBy default, the compilers expect all FORTRAN source files to have\nthe extension \".f\", and all FORTRAN source files that require\npreprocessing to have the extension \".F\". The same applies to FORTRAN 90 source files with extensions \".f90\" and \".F90\".\n\nDistributed Memory Parallelism [#distributed-memory-parallelism-1]\n\nIn order to use MPI, again you can use the wrappers mpif77 or mpif90 depending on the source code type. You can always man mpif77 to see a detailed list of options to configure the wrappers, ie: change the default compiler.\n\n```\n mpif77 a.f -o a.exe \n\n```\n\nShared Memory Parallelism [#shared-memory-parallelism-1]\n\nOpenMP directives are fully supported by the Intel Fortran compiler when the option \"-qopenmp\" is set:\n\n```\n ifort -qopenmp  \n\n```\n\nAutomatic Parallelization [#automatic-parallelization-1]\n\nThe Intel Fortran compiler will attempt to automatically\nparallelize simple loop constructs using the option \"-parallel\":\n\n```\n ifort -parallel \n\n```\n\nModules Environment [#modules-environment]\n\nThe Environment Modules package ( <link>http://modules.sourceforge.net/[http://modules.sourceforge.net/]</link> ) provides a dynamic modification of a user's environment via modulefiles. Each modulefile contains the information needed to configure the shell for an application or a compilation. Modules can be loaded and unloaded dynamically, in a clean fashion. All popular shells are supported, including bash, ksh, zsh, sh, csh, tcsh, as well as some scripting languages such as perl.\nInstalled software packages are divided into five categories: \n\n\t*  Environment: modulefiles dedicated to prepare the environment, for example, get all necessary variables to use openmpi to compile or run programs\n\t*  Tools: useful tools which can be used at any time (php, perl, ...)\n\t*  Applications: High Performance Computers programs (GROMACS, ...)\n\t*  Libraries: Those are tipycally loaded at a compilation time, they load into the environment the correct compiler and linker flags (FFTW, LAPACK, ...)\n\t*  Compilers: Compiler suites available for the system (intel, gcc, ...)\n\nModules tool usage [#modules-tool-usage]\n\nModules can be invoked in two ways: by name alone or by name and version. Invoking them by name implies loading the default module version. This is usually the most recent version that has been tested to be stable (recommended) or the only version available. \n\n```\n module load intel \n\n```\n\nInvoking by version loads the version specified of the application. As of this writing, the previous command and the following one load the same module.\n\n```\n module load intel/2017.4 \n\n```\n\nThe most important commands for modules are these:\n\n\t*  module list shows all the loaded modules\n\t*  module avail shows all the modules the user is able to load\n\t*  module purge removes all the loaded modules\n\t*  module load \\<modulename >  loads the necessary environment variables for the selected modulefile (PATH, MANPATH, LD_LIBRARY_PATH...)\n\t*  module unload \\<modulename > removes all environment changes made by module load command\n\t*  module switch \\<oldmodule >  \\<newmodule > unloads the first module (oldmodule) and loads the second module (newmodule)\nYou can run \"module help\" any time to check the command's usage and options or check the module(1) manpage for further information.\n\nModule custom stack size [#module-custom-stack-size]\n\nThe stack size is 2GB by default, but there are modules that can change that value when they are loaded. That's to prevent errors that would happen otherwise (for example, while using python threads). Here's a list of the affected modules:\n\n\t*  python/3-intel-2018.2 (64 MB)\n\t*  python/2-intel-2018.2 (64 MB)\n\t*  python/2.7.13 (10 MB)\n\t*  python/2.7.13_ML (64 MB)\n\t*  python/2.7.14 (10 MB)\n\t*  python/3.6.1 (10 MB)\n\t*  python/3.6.4_ML (64 MB)\n\t*  paraview/5.4.0 (64 MB)\n\t*  paraview/5.5.2 (64 MB)\n\t*  vmd/1.9.3 (64 MB)\n\t*  vmd/1.9.3-python (64 MB)\n\t*  igv/2.3.94 (64 MB)\nYou can check your stack size at any time using the command:\n\n```\n ulimit  -s \n\n```\n\nIf by any chance this stack size doesn't fit your needs, you can add to your job script a command to have a custom set value after the module load commands. This way, you can have an appropiate stack size while using the compute nodes:\n\n```\n ulimit  -Ss  < new_size_in_KB > \n\n```"
+}

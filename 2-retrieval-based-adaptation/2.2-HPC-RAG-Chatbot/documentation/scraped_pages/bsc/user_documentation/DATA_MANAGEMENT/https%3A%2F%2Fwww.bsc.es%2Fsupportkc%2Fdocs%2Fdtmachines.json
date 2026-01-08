@@ -1,0 +1,2293 @@
+{
+  "Data management": [
+    [
+      {
+        "h": [
+          "MareNostrum 5 (mn5) - Data management: General"
+        ]
+      },
+      {
+        "div": [
+          {
+            "h": [
+              "Transferring files  [#transferring-files]"
+            ]
+          },
+          {
+            "p": [
+              "There are several ways to copy files from/to the Cluster:"
+            ]
+          },
+          {
+            "list": [
+              {
+                "li": [
+                  {
+                    "navstr": "Direct scp, rsync, sftp... to the login nodes"
+                  }
+                ]
+              },
+              {
+                "li": [
+                  {
+                    "navstr": "Using a Data transfer Machine which shares all the GPFS filesystem for transferring large files"
+                  }
+                ]
+              },
+              {
+                "li": [
+                  {
+                    "navstr": "Mounting GPFS in your local machine"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "h": [
+              "Direct copy to the login nodes.  [#direct-copy-to-the-login-nodes]"
+            ]
+          },
+          {
+            "p": [
+              "As said before no connections are allowed from inside the cluster to the outside\nworld, so all scp and sftp commands have to be executed from your local machines\nand never from the cluster. The usage examples are in the next section."
+            ]
+          },
+          {
+            "p": [
+              {
+                "navstr": "On a Windows system, most of the secure shell clients come with a tool to make\nsecure copies or secure ftp's. There are several tools that accomplish the\nrequirements, please refer to the "
+              },
+              {
+                "link": "Appendices[/supportkc/docs/Appendix/transfer_windows]"
+              },
+              {
+                "navstr": ", where you will find the most\ncommon ones and examples of use."
+              }
+            ]
+          },
+          {
+            "h": [
+              "Data Transfer Machine  [#data-transfer-machine]"
+            ]
+          },
+          {
+            "p": [
+              "We provide special machines for file transfer (required for large amounts of data).\nThese machines are dedicated to Data Transfer and are accessible through ssh with\nthe same account credentials as the cluster. They are:"
+            ]
+          },
+          {
+            "list": [
+              {
+                "li": [
+                  {
+                    "navstr": "transfer1.bsc.es"
+                  }
+                ]
+              },
+              {
+                "li": [
+                  {
+                    "navstr": "transfer2.bsc.es"
+                  }
+                ]
+              },
+              {
+                "li": [
+                  {
+                    "navstr": "transfer3.bsc.es"
+                  }
+                ]
+              },
+              {
+                "li": [
+                  {
+                    "navstr": "transfer4.bsc.es"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "p": [
+              "These machines share the GPFS filesystem with all other BSC HPC machines. Besides\nscp and sftp, they allow some other useful transfer protocols:"
+            ]
+          },
+          {
+            "list": [
+              {
+                "li": [
+                  {
+                    "p": [
+                      "scp"
+                    ]
+                  },
+                  {
+                    "code-block": [
+                      {
+                        "span": "localsystem$ "
+                      },
+                      {
+                        "span": "scp"
+                      },
+                      {
+                        "span": " localfile username@transfer1.bsc.es:"
+                      },
+                      {
+                        "br": "\n"
+                      }
+                    ]
+                  },
+                  {
+                    "code-block": [
+                      {
+                        "span": "localsystem$ "
+                      },
+                      {
+                        "span": "scp"
+                      },
+                      {
+                        "span": " username@transfer1.bsc.es:remotefile localdir"
+                      },
+                      {
+                        "br": "\n"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "li": [
+                  {
+                    "p": [
+                      "rsync"
+                    ]
+                  },
+                  {
+                    "code-block": [
+                      {
+                        "span": "localsystem$ "
+                      },
+                      {
+                        "span": "rsync"
+                      },
+                      {
+                        "span": " -avzP localfile_or_localdir username@transfer1.bsc.es:"
+                      },
+                      {
+                        "br": "\n"
+                      }
+                    ]
+                  },
+                  {
+                    "code-block": [
+                      {
+                        "span": "localsystem$ "
+                      },
+                      {
+                        "span": "rsync"
+                      },
+                      {
+                        "span": " -avzP username@transfer1.bsc.es:remotefile_or_remotedir localdir"
+                      },
+                      {
+                        "br": "\n"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "div-alert": [
+              {
+                "div": [
+                  {
+                    "span": ""
+                  },
+                  {
+                    "navstr": "INFO"
+                  }
+                ]
+              },
+              {
+                "div": [
+                  {
+                    "list": [
+                      {
+                        "li": [
+                          {
+                            "navstr": "We recommend using the -chown {user}:{group} option when copying data to a machine using rsync, since otherwise the data might be written to your primary group, filling your quota."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "list": [
+              {
+                "li": [
+                  {
+                    "p": [
+                      "sftp"
+                    ]
+                  },
+                  {
+                    "code-block": [
+                      {
+                        "span": "localsystem$ "
+                      },
+                      {
+                        "span": "sftp"
+                      },
+                      {
+                        "span": " username@transfer1.bsc.es"
+                      },
+                      {
+                        "br": "\n"
+                      },
+                      {
+                        "span": "sftp"
+                      },
+                      {
+                        "span": ">"
+                      },
+                      {
+                        "span": " get remotefile"
+                      },
+                      {
+                        "br": "\n"
+                      }
+                    ]
+                  },
+                  {
+                    "code-block": [
+                      {
+                        "span": "localsystem$ "
+                      },
+                      {
+                        "span": "sftp"
+                      },
+                      {
+                        "span": " username@transfer1.bsc.es"
+                      },
+                      {
+                        "br": "\n"
+                      },
+                      {
+                        "span": "sftp"
+                      },
+                      {
+                        "span": ">"
+                      },
+                      {
+                        "span": " put localfile"
+                      },
+                      {
+                        "br": "\n"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "h": [
+              "Setting up sshfs  [#setting-up-sshfs]"
+            ]
+          },
+          {
+            "div": [
+              {
+                "list": [
+                  {
+                    "li": [
+                      {
+                        "navstr": "Linux"
+                      }
+                    ]
+                  },
+                  {
+                    "li": [
+                      {
+                        "navstr": "Windows"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "div": [
+                  {
+                    "div": [
+                      {
+                        "list": [
+                          {
+                            "li": [
+                              {
+                                "p": [
+                                  "Create a directory inside your local machine that will be used as a mount point."
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "li": [
+                              {
+                                "p": [
+                                  "Run the following command below, where the local directory is the directory you created earlier. Note that this command mounts your GPFS home directory by default."
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "code-block": [
+                          {
+                            "span": "sshfs -o "
+                          },
+                          {
+                            "span": "workaround"
+                          },
+                          {
+                            "span": "="
+                          },
+                          {
+                            "span": "rename "
+                          },
+                          {
+                            "span": "<"
+                          },
+                          {
+                            "span": "yourHPCUser"
+                          },
+                          {
+                            "span": ">"
+                          },
+                          {
+                            "span": "@transfer1.bsc.es: "
+                          },
+                          {
+                            "span": "<"
+                          },
+                          {
+                            "span": "localDirectory"
+                          },
+                          {
+                            "span": ">"
+                          },
+                          {
+                            "br": "\n"
+                          }
+                        ]
+                      },
+                      {
+                        "list": [
+                          {
+                            "li": [
+                              {
+                                "p": [
+                                  "From now on, you can access that directory. If you access it, you should see your home directory of the GPFS filesystem. Any modifications that you do inside that directory will be replicated to the GPFS filesystem inside the HPC machines."
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "li": [
+                              {
+                                "p": [
+                                  "Inside that directory, you can call \"git clone\", \"git pull\" or \"git push\" as you please."
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "div": [
+                      {
+                        "p": [
+                          "In order to set up sshfs in a Windows system, we suggest two options: "
+                        ]
+                      },
+                      {
+                        "list": [
+                          {
+                            "li": [
+                              {
+                                "navstr": "sshfs-win "
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "list": [
+                          {
+                            "li": [
+                              {
+                                "p": [
+                                  {
+                                    "navstr": "Follow the installation steps from their official "
+                                  },
+                                  {
+                                    "link": "repository[https://github.com/billziss-gh/sshfs-win]"
+                                  },
+                                  {
+                                    "navstr": ". "
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "li": [
+                              {
+                                "p": [
+                                  "Open File Explorer and right-click over the \"This PC\" icon in the left panel, then select \"Map Network Drive\"."
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "p": [
+                          ""
+                        ]
+                      },
+                      {
+                        "list": [
+                          {
+                            "li": [
+                              {
+                                "navstr": "In the new window that pops up, fill the \"Folder\" field with this route: "
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "code-block": [
+                          {
+                            "span": "\\\\sshfs\\<your-username>@transfer1.bsc.es"
+                          },
+                          {
+                            "br": "\n"
+                          }
+                        ]
+                      },
+                      {
+                        "p": [
+                          ""
+                        ]
+                      },
+                      {
+                        "list": [
+                          {
+                            "li": [
+                              {
+                                "navstr": "After clicking \"Finish\", it will ask you for your credentials and then you will see your remote folder as a part of your filesystem."
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "p": [
+                          ""
+                        ]
+                      },
+                      {
+                        "list": [
+                          {
+                            "li": [
+                              {
+                                "navstr": "win-sshfs"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "list": [
+                          {
+                            "li": [
+                              {
+                                "p": [
+                                  {
+                                    "navstr": "Install "
+                                  },
+                                  {
+                                    "link": "Dokan 1.0.5[https://github.com/dokan-dev/dokany/releases/tag/v1.0.5]"
+                                  },
+                                  {
+                                    "navstr": " (is the version that works best for us) "
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "li": [
+                              {
+                                "p": [
+                                  {
+                                    "navstr": "Install the latest version of "
+                                  },
+                                  {
+                                    "link": "win-sshfs.[https://github.com/feo-cz/win-sshfs]"
+                                  },
+                                  {
+                                    "navstr": " Even though the installer seems to do nothing, if you reboot your computer the direct access to the application will show up. "
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "li": [
+                              {
+                                "p": [
+                                  "The configuration fields are: "
+                                ]
+                              },
+                              {
+                                "code-block": [
+                                  {
+                                    "span": "% Drive name: whatever you want"
+                                  },
+                                  {
+                                    "br": "\n"
+                                  },
+                                  {
+                                    "span": "% Host: transfer1.bsc.es"
+                                  },
+                                  {
+                                    "br": "\n"
+                                  },
+                                  {
+                                    "span": "% Port: "
+                                  },
+                                  {
+                                    "span": "22"
+                                  },
+                                  {
+                                    "span": ""
+                                  },
+                                  {
+                                    "br": "\n"
+                                  },
+                                  {
+                                    "span": "% Username: "
+                                  },
+                                  {
+                                    "span": "<"
+                                  },
+                                  {
+                                    "span": "your-username"
+                                  },
+                                  {
+                                    "span": ">"
+                                  },
+                                  {
+                                    "span": ""
+                                  },
+                                  {
+                                    "br": "\n"
+                                  },
+                                  {
+                                    "span": "% Password: "
+                                  },
+                                  {
+                                    "span": "<"
+                                  },
+                                  {
+                                    "span": "your-password"
+                                  },
+                                  {
+                                    "span": ">"
+                                  },
+                                  {
+                                    "span": ""
+                                  },
+                                  {
+                                    "br": "\n"
+                                  },
+                                  {
+                                    "span": "% Directory: directory you want to "
+                                  },
+                                  {
+                                    "span": "mount"
+                                  },
+                                  {
+                                    "span": ""
+                                  },
+                                  {
+                                    "br": "\n"
+                                  },
+                                  {
+                                    "span": "% Drive letter: preferred"
+                                  },
+                                  {
+                                    "br": "\n"
+                                  },
+                                  {
+                                    "span": "% Mount at login: preferred"
+                                  },
+                                  {
+                                    "br": "\n"
+                                  },
+                                  {
+                                    "span": "% Mount folder: only necessary "
+                                  },
+                                  {
+                                    "span": "if"
+                                  },
+                                  {
+                                    "span": " you want to "
+                                  },
+                                  {
+                                    "span": "mount"
+                                  },
+                                  {
+                                    "span": " it over a directory, otherwise, empty"
+                                  },
+                                  {
+                                    "br": "\n"
+                                  },
+                                  {
+                                    "span": "% Proxy: none"
+                                  },
+                                  {
+                                    "br": "\n"
+                                  },
+                                  {
+                                    "span": "% KeepAlive: preferred"
+                                  },
+                                  {
+                                    "br": "\n"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "p": [
+                          ""
+                        ]
+                      },
+                      {
+                        "list": [
+                          {
+                            "li": [
+                              {
+                                "navstr": "After clicking \"Mount\" you should be able to access to your remote directory as a part of your filesystem. "
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "p": [
+                          ""
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "h": [
+              "GPFS Tapes  [#gpfs-tapes]"
+            ]
+          },
+          {
+            "p": [
+              {
+                "navstr": "To move or copy from/to tapes you have to use our special commands, available in the "
+              },
+              {
+                "em": "transfer [1-4] .bsc.es"
+              },
+              {
+                "navstr": " machines or any other machine by loading \"transfer\" module:"
+              }
+            ]
+          },
+          {
+            "list": [
+              {
+                "li": [
+                  {
+                    "navstr": "dtcp, dtmv, dtrsync, dttar"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "p": [
+              "These commands submit a job into a special class performing the selected command. Their syntax is the same than the shell command without 'dt' prefix (cp, mv, rsync, tar)."
+            ]
+          },
+          {
+            "list": [
+              {
+                "li": [
+                  {
+                    "navstr": "dtq, dtcancel"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "code-block": [
+              {
+                "span": "dtq"
+              },
+              {
+                "br": "\n"
+              }
+            ]
+          },
+          {
+            "p": [
+              "dtq shows all the transfer jobs that belong to you, it works like squeue in SLURM."
+            ]
+          },
+          {
+            "code-block": [
+              {
+                "span": "dtcancel "
+              },
+              {
+                "span": "<"
+              },
+              {
+                "span": "job_id"
+              },
+              {
+                "span": ">"
+              },
+              {
+                "br": "\n"
+              }
+            ]
+          },
+          {
+            "p": [
+              "dtcancel cancels the transfer job with the job id given as parameter, it works like scancel in SLURM."
+            ]
+          },
+          {
+            "list": [
+              {
+                "li": [
+                  {
+                    "em": "dttar:"
+                  },
+                  {
+                    "navstr": " submits a tar command to queues. Example: Taring data from /gpfs/ to /gpfs/tapes/hpc"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "code-block": [
+              {
+                "span": "dttar -cvf  /gpfs/tapes/hpc/group01/outputs.tar ~/OUTPUTS "
+              },
+              {
+                "br": "\n"
+              }
+            ]
+          },
+          {
+            "list": [
+              {
+                "li": [
+                  {
+                    "em": "dtcp:"
+                  },
+                  {
+                    "navstr": " submits a cp command to queues. Remember to delete the data in the source filesystem once copied to AA to avoid duplicated data. "
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "code-block": [
+              {
+                "span": "# Example: Copying data from /gpfs to /gpfs/tapes/hpc    "
+              },
+              {
+                "span": ""
+              },
+              {
+                "br": "\n"
+              },
+              {
+                "span": "dtcp -r  ~/OUTPUTS /gpfs/tapes/hpc/group01/"
+              },
+              {
+                "br": "\n"
+              }
+            ]
+          },
+          {
+            "code-block": [
+              {
+                "span": "# Example: Copying data from /gpfs/tapes/hpc to /gpfs"
+              },
+              {
+                "span": ""
+              },
+              {
+                "br": "\n"
+              },
+              {
+                "span": "dtcp -r  /gpfs/tapes/hpc/group01/OUTPUTS ~/"
+              },
+              {
+                "br": "\n"
+              }
+            ]
+          },
+          {
+            "list": [
+              {
+                "li": [
+                  {
+                    "em": "dtrsync:"
+                  },
+                  {
+                    "navstr": " submits a rsync command to queues. Remember to delete the data in the source filesystem once copied to AA to avoid duplicated data. "
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "code-block": [
+              {
+                "span": "# Example: Copying data from /gpfs to /gpfs/tapes/hpc    "
+              },
+              {
+                "span": ""
+              },
+              {
+                "br": "\n"
+              },
+              {
+                "span": "dtrsync -avP  ~/OUTPUTS /gpfs/tapes/hpc/group01/"
+              },
+              {
+                "br": "\n"
+              }
+            ]
+          },
+          {
+            "code-block": [
+              {
+                "span": "# Example: Copying data from /gpfs/tapes/hpc to /gpfs"
+              },
+              {
+                "span": ""
+              },
+              {
+                "br": "\n"
+              },
+              {
+                "span": "dtrsync -avP  /gpfs/tapes/hpc/group01/OUTPUTS ~/"
+              },
+              {
+                "br": "\n"
+              }
+            ]
+          },
+          {
+            "list": [
+              {
+                "li": [
+                  {
+                    "em": "dtsgrsync:"
+                  },
+                  {
+                    "navstr": " submits a rsync command to queues switching to the specified group as the first parameter. If you are not added to the requested group, the command will fail. Remember to delete the data in the source filesystem once copied to the other group to avoid duplicated data. "
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "code-block": [
+              {
+                "span": "# Example: Copying data from group01 to group02"
+              },
+              {
+                "span": ""
+              },
+              {
+                "br": "\n"
+              },
+              {
+                "span": "dtsgrsync group02 /gpfs/projects/group01/OUTPUTS /gpfs/projects/group02/"
+              },
+              {
+                "br": "\n"
+              }
+            ]
+          },
+          {
+            "list": [
+              {
+                "li": [
+                  {
+                    "em": "dtmv:"
+                  },
+                  {
+                    "navstr": " submits a mv command to queues. "
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "code-block": [
+              {
+                "span": "# Example: Moving data from /gpfs to /gpfs/tapes/hpc    "
+              },
+              {
+                "span": ""
+              },
+              {
+                "br": "\n"
+              },
+              {
+                "span": "dtmv ~/OUTPUTS /gpfs/tapes/hpc/group01/"
+              },
+              {
+                "br": "\n"
+              }
+            ]
+          },
+          {
+            "code-block": [
+              {
+                "span": "# Example: Moving data from /gpfs/tapes/hpc to /gpfs"
+              },
+              {
+                "span": ""
+              },
+              {
+                "br": "\n"
+              },
+              {
+                "span": "dtmv /gpfs/tapes/hpc/group01/OUTPUTS ~/"
+              },
+              {
+                "br": "\n"
+              }
+            ]
+          },
+          {
+            "p": [
+              "Additionally, these commands accept the following options:"
+            ]
+          },
+          {
+            "code-block": [
+              {
+                "span": "--blocking: Block any process from reading "
+              },
+              {
+                "span": "file"
+              },
+              {
+                "span": " at final destination "
+              },
+              {
+                "span": "until"
+              },
+              {
+                "span": " transfer completed."
+              },
+              {
+                "br": "\n"
+              },
+              {
+                "span": ""
+              },
+              {
+                "br": "\n"
+              },
+              {
+                "span": "--time: Set up new maximum transfer "
+              },
+              {
+                "span": "time"
+              },
+              {
+                "span": " "
+              },
+              {
+                "span": "("
+              },
+              {
+                "span": "Default is 18h"
+              },
+              {
+                "span": ")"
+              },
+              {
+                "span": "."
+              },
+              {
+                "br": "\n"
+              }
+            ]
+          },
+          {
+            "p": [
+              {
+                "navstr": "It is "
+              },
+              {},
+              {
+                "navstr": " to note that these kind of jobs can be submitted from both the 'login' nodes (automatic file management within a production job) and 'transfer1.bsc.es' machine. AA is only mounted in "
+              },
+              {
+                "link": "Data Transfer Machine[#data-transfer-machine]"
+              },
+              {
+                "navstr": ". Therefore if you wish to navigate through AA directory tree you have to login into transfer1.bsc.es"
+              }
+            ]
+          },
+          {
+            "h": [
+              "Repository management (GIT/SVN)  [#repository-management-gitsvn]"
+            ]
+          },
+          {
+            "p": [
+              {
+                "navstr": "There's no outgoing internet connection from the cluster, which prevents the use of external repositories directly from our machines. To circumvent that, you can use the \"sshfs\" command in your local machine, as explained in the previous "
+              },
+              {
+                "link": "Setting up sshfs[#setting-up-sshfs]"
+              },
+              {
+                "navstr": " sections, for both Linux and Windows. "
+              }
+            ]
+          },
+          {
+            "p": [
+              "Doing that, you can mount a desired directory from our GPFS filesystem in your local machine. That way, you can operate your GPFS files as if they were stored in your local computer. That includes the use of git, so you can clone, push or pull any desired repositories inside that mount point and the changes will transfer over to GPFS."
+            ]
+          }
+        ]
+      },
+      {
+        "h": [
+          "StarLife Machine - Data management: StarLife"
+        ]
+      },
+      {
+        "div": [
+          {
+            "list": [
+              {
+                "li": [
+                  {
+                    "p": [
+                      "Create a directory inside your local machine that will be used as a mount point."
+                    ]
+                  }
+                ]
+              },
+              {
+                "li": [
+                  {
+                    "p": [
+                      "Run the following command below, where the local directory is the directory you created earlier. Note that this command mounts your GPFS home directory by default."
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "code-block": [
+              {
+                "span": "sshfs -o "
+              },
+              {
+                "span": "workaround"
+              },
+              {
+                "span": "="
+              },
+              {
+                "span": "rename "
+              },
+              {
+                "span": "<"
+              },
+              {
+                "span": "yourHPCUser"
+              },
+              {
+                "span": ">"
+              },
+              {
+                "span": "@transfer1.bsc.es: "
+              },
+              {
+                "span": "<"
+              },
+              {
+                "span": "localDirectory"
+              },
+              {
+                "span": ">"
+              },
+              {
+                "br": "\n"
+              }
+            ]
+          },
+          {
+            "list": [
+              {
+                "li": [
+                  {
+                    "p": [
+                      "From now on, you can access that directory. If you access it, you should see your home directory of the GPFS filesystem. Any modifications that you do inside that directory will be replicated to the GPFS filesystem inside the HPC machines."
+                    ]
+                  }
+                ]
+              },
+              {
+                "li": [
+                  {
+                    "p": [
+                      "Inside that directory, you can call \"git clone\", \"git pull\" or \"git push\" as you please."
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "h": [
+          "Data management: Linux"
+        ]
+      },
+      {
+        "div": [
+          {
+            "p": [
+              "In order to set up sshfs in a Windows system, we suggest two options: "
+            ]
+          },
+          {
+            "list": [
+              {
+                "li": [
+                  {
+                    "navstr": "sshfs-win "
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "list": [
+              {
+                "li": [
+                  {
+                    "p": [
+                      {
+                        "navstr": "Follow the installation steps from their official "
+                      },
+                      {
+                        "link": "repository[https://github.com/billziss-gh/sshfs-win]"
+                      },
+                      {
+                        "navstr": ". "
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "li": [
+                  {
+                    "p": [
+                      "Open File Explorer and right-click over the \"This PC\" icon in the left panel, then select \"Map Network Drive\"."
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "p": [
+              ""
+            ]
+          },
+          {
+            "list": [
+              {
+                "li": [
+                  {
+                    "navstr": "In the new window that pops up, fill the \"Folder\" field with this route: "
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "code-block": [
+              {
+                "span": "\\\\sshfs\\<your-username>@transfer1.bsc.es"
+              },
+              {
+                "br": "\n"
+              }
+            ]
+          },
+          {
+            "p": [
+              ""
+            ]
+          },
+          {
+            "list": [
+              {
+                "li": [
+                  {
+                    "navstr": "After clicking \"Finish\", it will ask you for your credentials and then you will see your remote folder as a part of your filesystem."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "p": [
+              ""
+            ]
+          },
+          {
+            "list": [
+              {
+                "li": [
+                  {
+                    "navstr": "win-sshfs"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "list": [
+              {
+                "li": [
+                  {
+                    "p": [
+                      {
+                        "navstr": "Install "
+                      },
+                      {
+                        "link": "Dokan 1.0.5[https://github.com/dokan-dev/dokany/releases/tag/v1.0.5]"
+                      },
+                      {
+                        "navstr": " (is the version that works best for us) "
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "li": [
+                  {
+                    "p": [
+                      {
+                        "navstr": "Install the latest version of "
+                      },
+                      {
+                        "link": "win-sshfs.[https://github.com/feo-cz/win-sshfs]"
+                      },
+                      {
+                        "navstr": " Even though the installer seems to do nothing, if you reboot your computer the direct access to the application will show up. "
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "li": [
+                  {
+                    "p": [
+                      "The configuration fields are: "
+                    ]
+                  },
+                  {
+                    "code-block": [
+                      {
+                        "span": "% Drive name: whatever you want"
+                      },
+                      {
+                        "br": "\n"
+                      },
+                      {
+                        "span": "% Host: transfer1.bsc.es"
+                      },
+                      {
+                        "br": "\n"
+                      },
+                      {
+                        "span": "% Port: "
+                      },
+                      {
+                        "span": "22"
+                      },
+                      {
+                        "span": ""
+                      },
+                      {
+                        "br": "\n"
+                      },
+                      {
+                        "span": "% Username: "
+                      },
+                      {
+                        "span": "<"
+                      },
+                      {
+                        "span": "your-username"
+                      },
+                      {
+                        "span": ">"
+                      },
+                      {
+                        "span": ""
+                      },
+                      {
+                        "br": "\n"
+                      },
+                      {
+                        "span": "% Password: "
+                      },
+                      {
+                        "span": "<"
+                      },
+                      {
+                        "span": "your-password"
+                      },
+                      {
+                        "span": ">"
+                      },
+                      {
+                        "span": ""
+                      },
+                      {
+                        "br": "\n"
+                      },
+                      {
+                        "span": "% Directory: directory you want to "
+                      },
+                      {
+                        "span": "mount"
+                      },
+                      {
+                        "span": ""
+                      },
+                      {
+                        "br": "\n"
+                      },
+                      {
+                        "span": "% Drive letter: preferred"
+                      },
+                      {
+                        "br": "\n"
+                      },
+                      {
+                        "span": "% Mount at login: preferred"
+                      },
+                      {
+                        "br": "\n"
+                      },
+                      {
+                        "span": "% Mount folder: only necessary "
+                      },
+                      {
+                        "span": "if"
+                      },
+                      {
+                        "span": " you want to "
+                      },
+                      {
+                        "span": "mount"
+                      },
+                      {
+                        "span": " it over a directory, otherwise, empty"
+                      },
+                      {
+                        "br": "\n"
+                      },
+                      {
+                        "span": "% Proxy: none"
+                      },
+                      {
+                        "br": "\n"
+                      },
+                      {
+                        "span": "% KeepAlive: preferred"
+                      },
+                      {
+                        "br": "\n"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "p": [
+              ""
+            ]
+          },
+          {
+            "list": [
+              {
+                "li": [
+                  {
+                    "navstr": "After clicking \"Mount\" you should be able to access to your remote directory as a part of your filesystem. "
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "p": [
+              ""
+            ]
+          }
+        ]
+      },
+      {
+        "h": [
+          "Data management: Windows"
+        ]
+      },
+      {
+        "div": [
+          {
+            "h": [
+              "Transferring files  [#transferring-files-1]"
+            ]
+          },
+          {
+            "p": [
+              "To copy files from/to the Cluster you can use direct scp or sftp to the login nodes.\nWe recommend to use sl2.bsc.es for transferring large amount of data."
+            ]
+          },
+          {
+            "h": [
+              "Direct copy to the login nodes.  [#direct-copy-to-the-login-nodes-1]"
+            ]
+          },
+          {
+            "p": [
+              "As said before no connections are allowed from inside the cluster to the outside\nworld, so all scp and sftp commands have to be executed from your local machines\nand never from the cluster. The usage examples are in the next section."
+            ]
+          },
+          {
+            "p": [
+              {
+                "navstr": "On a Windows system, most of the secure shell clients come with a tool to make\nsecure copies or secure ftp's. There are several tools that accomplish the\nrequirements, please refer to the "
+              },
+              {
+                "navstr": ""
+              },
+              {
+                "navstr": "[Appendices]"
+              },
+              {
+                "navstr": ""
+              },
+              {
+                "navstr": ", where you will find the most\ncommon ones and examples of use."
+              }
+            ]
+          },
+          {
+            "h": [
+              "Transferring large files  [#transferring-large-files]"
+            ]
+          },
+          {
+            "p": [
+              "For large amounts of data we recommend the usage of sl2.bsc.es login node.\nBesides scp and sftp, there are some other useful transfer protocols:"
+            ]
+          },
+          {
+            "list": [
+              {
+                "li": [
+                  {
+                    "navstr": "scp"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "code-block": [
+              {
+                "span": "localsystem$ "
+              },
+              {
+                "span": "scp"
+              },
+              {
+                "span": " localfile username@sl2.bsc.es:"
+              },
+              {
+                "br": "\n"
+              },
+              {
+                "span": "username"
+              },
+              {
+                "span": "'s password:"
+              },
+              {
+                "br": "\n"
+              },
+              {
+                "span": ""
+              },
+              {
+                "br": "\n"
+              },
+              {
+                "span": "localsystem$ scp username@sl2.bsc.es:remotefile localdir"
+              },
+              {
+                "br": "\n"
+              },
+              {
+                "span": "username'"
+              },
+              {
+                "span": "s password:"
+              },
+              {
+                "br": "\n"
+              }
+            ]
+          },
+          {
+            "list": [
+              {
+                "li": [
+                  {
+                    "navstr": "rsync"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "code-block": [
+              {
+                "span": "localsystem$ "
+              },
+              {
+                "span": "rsync"
+              },
+              {
+                "span": " -avzP localfile_or_localdir username@sl2.bsc.es:"
+              },
+              {
+                "br": "\n"
+              },
+              {
+                "span": "username"
+              },
+              {
+                "span": "'s password:"
+              },
+              {
+                "br": "\n"
+              },
+              {
+                "span": ""
+              },
+              {
+                "br": "\n"
+              },
+              {
+                "span": "localsystem$ rsync -avzP username@sl2.bsc.es:remotefile_or_remotedir localdir"
+              },
+              {
+                "br": "\n"
+              },
+              {
+                "span": "username'"
+              },
+              {
+                "span": "s password:"
+              },
+              {
+                "br": "\n"
+              }
+            ]
+          },
+          {
+            "list": [
+              {
+                "li": [
+                  {
+                    "navstr": "sftp"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "code-block": [
+              {
+                "span": "localsystem$ "
+              },
+              {
+                "span": "sftp"
+              },
+              {
+                "span": " username@sl2.bsc.es"
+              },
+              {
+                "br": "\n"
+              },
+              {
+                "span": "username"
+              },
+              {
+                "span": "'s password:"
+              },
+              {
+                "br": "\n"
+              },
+              {
+                "span": "sftp> get remotefile"
+              },
+              {
+                "br": "\n"
+              },
+              {
+                "span": ""
+              },
+              {
+                "br": "\n"
+              },
+              {
+                "span": "localsystem$ sftp username@sl2.bsc.es"
+              },
+              {
+                "br": "\n"
+              },
+              {
+                "span": "username'"
+              },
+              {
+                "span": "s password:"
+              },
+              {
+                "br": "\n"
+              },
+              {
+                "span": "sftp"
+              },
+              {
+                "span": ">"
+              },
+              {
+                "span": " put localfile"
+              },
+              {
+                "br": "\n"
+              }
+            ]
+          },
+          {
+            "h": [
+              "GPFS Tapes  [#gpfs-tapes-1]"
+            ]
+          },
+          {
+            "p": [
+              {
+                "navstr": "Tapes is a mid-long term storage filesystem that provides 400 PB of total space. You can access tapes from the "
+              },
+              {
+                "link": "Data Transfer Machine[#data-transfer-machine]"
+              },
+              {
+                "navstr": " (transfer"
+              },
+              {
+                "navstr": ""
+              },
+              {
+                "navstr": "[1-4]"
+              },
+              {
+                "navstr": ""
+              },
+              {
+                "navstr": ".bsc.es) under /gpfs/tapes/hpc/your"
+              },
+              {
+                "navstr": ""
+              },
+              {
+                "navstr": "_"
+              },
+              {
+                "navstr": ""
+              },
+              {
+                "navstr": "group."
+              }
+            ]
+          },
+          {
+            "p": [
+              {
+                "em": "NOTE:"
+              },
+              {
+                "navstr": " There is no backup of this filesystem. The user is responsible for adequately managing the data stored in it."
+              }
+            ]
+          },
+          {
+            "p": [
+              {
+                "navstr": "To move or copy from/to tapes you have to use our special commands, available in transfer"
+              },
+              {
+                "navstr": ""
+              },
+              {
+                "navstr": "[1-4]"
+              },
+              {
+                "navstr": ""
+              },
+              {
+                "navstr": ".bsc.es or any other machine by loading \"transfer\" module. These commands can transfer data between gpfs, slgpfs and AA."
+              }
+            ]
+          },
+          {
+            "list": [
+              {
+                "li": [
+                  {
+                    "navstr": "dtcp, dtmv, dtrsync, dttar"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "p": [
+              "These commands submit a job into a special class performing the selected command. Their syntax is the same than the shell command without 'dt' prefix (cp, mv, rsync, tar)."
+            ]
+          },
+          {
+            "list": [
+              {
+                "li": [
+                  {
+                    "navstr": "dtq, dtcancel"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "code-block": [
+              {
+                "span": "dtq"
+              },
+              {
+                "br": "\n"
+              }
+            ]
+          },
+          {
+            "p": [
+              "dtq shows all the transfer jobs that belong to you, it works like squeue in SLURM."
+            ]
+          },
+          {
+            "code-block": [
+              {
+                "span": "dtcancel "
+              },
+              {
+                "span": "<"
+              },
+              {
+                "span": "job_id"
+              },
+              {
+                "span": ">"
+              },
+              {
+                "br": "\n"
+              }
+            ]
+          },
+          {
+            "p": [
+              "dtcancel cancels the transfer job with the job id given as parameter, it works like scancel in SLURM."
+            ]
+          },
+          {
+            "list": [
+              {
+                "li": [
+                  {
+                    "em": "dttar:"
+                  },
+                  {
+                    "navstr": " submits a tar command to queues. Example: Taring data from /slgpfs/ to /gpfs/tapes/hpc"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "code-block": [
+              {
+                "span": "dttar -cvf /gpfs/tapes/hpc/group01/outputs.tar ~/OUTPUTS"
+              },
+              {
+                "br": "\n"
+              }
+            ]
+          },
+          {
+            "list": [
+              {
+                "li": [
+                  {
+                    "em": "dtcp:"
+                  },
+                  {
+                    "navstr": " submits a cp command to queues. Remember to delete the data in the source filesystem once copied to destination to avoid duplicated data."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "code-block": [
+              {
+                "span": "# Example: Copying data from /slgpfs to /gpfs/tapes/hpc"
+              },
+              {
+                "span": ""
+              },
+              {
+                "br": "\n"
+              },
+              {
+                "span": "dtcp -r  ~/OUTPUTS /gpfs/tapes/hpc/group01/"
+              },
+              {
+                "br": "\n"
+              }
+            ]
+          },
+          {
+            "code-block": [
+              {
+                "span": "# Example: Copying data from /gpfs/tapes/hpc to /slgpfs"
+              },
+              {
+                "span": ""
+              },
+              {
+                "br": "\n"
+              },
+              {
+                "span": "dtcp -r  /gpfs/tapes/hpc/group01/OUTPUTS ~/"
+              },
+              {
+                "br": "\n"
+              }
+            ]
+          },
+          {
+            "list": [
+              {
+                "li": [
+                  {
+                    "em": "dtrsync:"
+                  },
+                  {
+                    "navstr": " submits a rsync command to queues. Remember to delete the data in the source filesystem once copied to destination to avoid duplicated data."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "code-block": [
+              {
+                "span": "# Example: Copying data from /slgpfs to /gpfs/tapes/hpc"
+              },
+              {
+                "span": ""
+              },
+              {
+                "br": "\n"
+              },
+              {
+                "span": "dtrsync -avP  ~/OUTPUTS /gpfs/tapes/hpc/group01/"
+              },
+              {
+                "br": "\n"
+              }
+            ]
+          },
+          {
+            "code-block": [
+              {
+                "span": "# Example: Copying data from /gpfs/tapes/hpc to /slgpfs"
+              },
+              {
+                "span": ""
+              },
+              {
+                "br": "\n"
+              },
+              {
+                "span": "dtrsync -avP  /gpfs/tapes/hpc/group01/OUTPUTS ~/"
+              },
+              {
+                "br": "\n"
+              }
+            ]
+          },
+          {
+            "list": [
+              {
+                "li": [
+                  {
+                    "em": "dtsgrsync:"
+                  },
+                  {
+                    "navstr": " submits a rsync command to queues switching to the specified group as the first parameter. If you are not added to the requested group, the command will fail. Remember to delete the data in the source filesystem once copied to the other group to avoid duplicated data."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "code-block": [
+              {
+                "span": "# Example: Copying data from group01 to group02"
+              },
+              {
+                "span": ""
+              },
+              {
+                "br": "\n"
+              },
+              {
+                "span": "dtsgrsync group02 /slgpfs/projects/group01/OUTPUTS /slgpfs/projects/group02/"
+              },
+              {
+                "br": "\n"
+              }
+            ]
+          },
+          {
+            "p": [
+              {
+                "em": "NOTE:"
+              },
+              {
+                "navstr": " If you have a user \"A\" without access to StarLife in the group \"group01\" and another user \"B\" with access to StarLife in the group \"group02\", you can request us to add the group \"group02\" as a secondary group to the user \"A\" to be able to transfer data from /gpfs to /slgpfs with the following command directly:"
+              }
+            ]
+          },
+          {
+            "code-block": [
+              {
+                "span": "dtsgrsync group02 /gpfs/projects/group01/OUTPUTS /slgpfs/projects/group02/"
+              },
+              {
+                "br": "\n"
+              }
+            ]
+          },
+          {
+            "list": [
+              {
+                "li": [
+                  {
+                    "em": "dtmv:"
+                  },
+                  {
+                    "navstr": " submits a mv command to queues."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "code-block": [
+              {
+                "span": "# Example: Moving data from /slgpfs to /gpfs/tapes/hpc"
+              },
+              {
+                "span": ""
+              },
+              {
+                "br": "\n"
+              },
+              {
+                "span": "dtmv ~/OUTPUTS /gpfs/tapes/hpc/group01/"
+              },
+              {
+                "br": "\n"
+              }
+            ]
+          },
+          {
+            "code-block": [
+              {
+                "span": "# Example: Moving data from /gpfs/tapes/hpc to /slgpfs"
+              },
+              {
+                "span": ""
+              },
+              {
+                "br": "\n"
+              },
+              {
+                "span": "dtmv /gpfs/tapes/hpc/group01/OUTPUTS ~/"
+              },
+              {
+                "br": "\n"
+              }
+            ]
+          },
+          {
+            "p": [
+              "Additionally, these commands accept the following options:"
+            ]
+          },
+          {
+            "code-block": [
+              {
+                "span": "--blocking: Block any process from reading "
+              },
+              {
+                "span": "file"
+              },
+              {
+                "span": " at final destination "
+              },
+              {
+                "span": "until"
+              },
+              {
+                "span": " transfer completed."
+              },
+              {
+                "br": "\n"
+              },
+              {
+                "span": ""
+              },
+              {
+                "br": "\n"
+              },
+              {
+                "span": "--time: Set up new maximum transfer "
+              },
+              {
+                "span": "time"
+              },
+              {
+                "span": " "
+              },
+              {
+                "span": "("
+              },
+              {
+                "span": "Default is 18h"
+              },
+              {
+                "span": ")"
+              },
+              {
+                "span": "."
+              },
+              {
+                "br": "\n"
+              }
+            ]
+          },
+          {
+            "p": [
+              {
+                "navstr": "It is "
+              },
+              {},
+              {
+                "navstr": " to note that these kind of jobs can be submitted from both the 'login' nodes (automatic file management within a production job)."
+              }
+            ]
+          },
+          {
+            "h": [
+              "Repository management (GIT/SVN)  [#repository-management-gitsvn-1]"
+            ]
+          },
+          {
+            "p": [
+              "There's no outgoing internet connection from the cluster, which prevents the use of external repositories directly from our machines. To circumvent that, you can use the \"sshfs\" command in your local machine."
+            ]
+          },
+          {
+            "p": [
+              "Doing that, you can mount a desired directory from our GPFS filesystem in your local machine. That way, you can operate your GPFS files as if they were stored in your local computer. That includes the use of git, so you can clone, push or pull any desired repositories inside that mount point and the changes will transfer over to GPFS."
+            ]
+          },
+          {
+            "h": [
+              "Setting up sshfs  [#setting-up-sshfs-1]"
+            ]
+          },
+          {
+            "list": [
+              {
+                "li": [
+                  {
+                    "p": [
+                      "Create a directory inside your local machine that will be used as a mount point."
+                    ]
+                  }
+                ]
+              },
+              {
+                "li": [
+                  {
+                    "p": [
+                      "Run the following command below, where the local directory is the directory you created earlier. Note that this command mounts your GPFS home directory by default."
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "code-block": [
+              {
+                "span": "sshfs -o "
+              },
+              {
+                "span": "workaround"
+              },
+              {
+                "span": "="
+              },
+              {
+                "span": "rename "
+              },
+              {
+                "span": "<"
+              },
+              {
+                "span": "yourHPCUser"
+              },
+              {
+                "span": ">"
+              },
+              {
+                "span": "@sl2.bsc.es: "
+              },
+              {
+                "span": "<"
+              },
+              {
+                "span": "localDirectory"
+              },
+              {
+                "span": ">"
+              },
+              {
+                "br": "\n"
+              }
+            ]
+          },
+          {
+            "list": [
+              {
+                "li": [
+                  {
+                    "p": [
+                      "From now on, you can access that directory. If you access it, you should see your home directory of the GPFS filesystem. Any modifications that you do inside that directory will be replicated to the GPFS filesystem inside the HPC machines."
+                    ]
+                  }
+                ]
+              },
+              {
+                "li": [
+                  {
+                    "p": [
+                      "Inside that directory, you can call \"git clone\", \"git pull\" or \"git push\" as you please."
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  ],
+  "page_text": "Data management\n\nMareNostrum 5 (mn5) - Data management: General\n \n\nTransferring files  [#transferring-files]\n There are several ways to copy files from/to the Cluster: \n\t*  Direct scp, rsync, sftp... to the login nodes\n\t*  Using a Data transfer Machine which shares all the GPFS filesystem for transferring large files\n\t*  Mounting GPFS in your local machine \n\nDirect copy to the login nodes.  [#direct-copy-to-the-login-nodes]\n As said before no connections are allowed from inside the cluster to the outside\nworld, so all scp and sftp commands have to be executed from your local machines\nand never from the cluster. The usage examples are in the next section. On a Windows system, most of the secure shell clients come with a tool to make\nsecure copies or secure ftp's. There are several tools that accomplish the\nrequirements, please refer to the <link>Appendices[/supportkc/docs/Appendix/transfer_windows]</link>, where you will find the most\ncommon ones and examples of use. \n\nData Transfer Machine  [#data-transfer-machine]\n We provide special machines for file transfer (required for large amounts of data).\nThese machines are dedicated to Data Transfer and are accessible through ssh with\nthe same account credentials as the cluster. They are: \n\t*  transfer1.bsc.es\n\t*  transfer2.bsc.es\n\t*  transfer3.bsc.es\n\t*  transfer4.bsc.es These machines share the GPFS filesystem with all other BSC HPC machines. Besides\nscp and sftp, they allow some other useful transfer protocols: \n\t*  scp\n```\n localsystem$  scp  localfile username@transfer1.bsc.es: \n```\n```\n localsystem$  scp  username@transfer1.bsc.es:remotefile localdir \n```\n\t*  rsync\n```\n localsystem$  rsync  -avzP localfile_or_localdir username@transfer1.bsc.es: \n```\n```\n localsystem$  rsync  -avzP username@transfer1.bsc.es:remotefile_or_remotedir localdir \n``` !IMPORTANT! INFO \n\t*  We recommend using the -chown {user}:{group} option when copying data to a machine using rsync, since otherwise the data might be written to your primary group, filling your quota. \n\t*  sftp\n```\n localsystem$  sftp  username@transfer1.bsc.es \n sftp >  get remotefile \n```\n```\n localsystem$  sftp  username@transfer1.bsc.es \n sftp >  put localfile \n``` \n\nSetting up sshfs  [#setting-up-sshfs]\n \n\t*  Linux\n\t*  Windows \n\t*  Create a directory inside your local machine that will be used as a mount point.\n\t*  Run the following command below, where the local directory is the directory you created earlier. Note that this command mounts your GPFS home directory by default. \n```\n sshfs -o  workaround = rename  < yourHPCUser > @transfer1.bsc.es:  < localDirectory > \n\n```\n \n\t*  From now on, you can access that directory. If you access it, you should see your home directory of the GPFS filesystem. Any modifications that you do inside that directory will be replicated to the GPFS filesystem inside the HPC machines.\n\t*  Inside that directory, you can call \"git clone\", \"git pull\" or \"git push\" as you please. In order to set up sshfs in a Windows system, we suggest two options:  \n\t*  sshfs-win \n\t*  Follow the installation steps from their official <link>repository[https://github.com/billziss-gh/sshfs-win]</link>.\n\t*  Open File Explorer and right-click over the \"This PC\" icon in the left panel, then select \"Map Network Drive\".  \n\t*  In the new window that pops up, fill the \"Folder\" field with this route: \n```\n \\\\sshfs\\<your-username>@transfer1.bsc.es \n\n```\n  \n\t*  After clicking \"Finish\", it will ask you for your credentials and then you will see your remote folder as a part of your filesystem.  \n\t*  win-sshfs \n\t*  Install <link>Dokan 1.0.5[https://github.com/dokan-dev/dokany/releases/tag/v1.0.5]</link> (is the version that works best for us)\n\t*  Install the latest version of <link>win-sshfs.[https://github.com/feo-cz/win-sshfs]</link> Even though the installer seems to do nothing, if you reboot your computer the direct access to the application will show up.\n\t*  The configuration fields are: \n```\n % Drive name: whatever you want \n % Host: transfer1.bsc.es \n % Port:  22  \n % Username:  < your-username >  \n % Password:  < your-password >  \n % Directory: directory you want to  mount  \n % Drive letter: preferred \n % Mount at login: preferred \n % Mount folder: only necessary  if  you want to  mount  it over a directory, otherwise, empty \n % Proxy: none \n % KeepAlive: preferred \n```  \n\t*  After clicking \"Mount\" you should be able to access to your remote directory as a part of your filesystem.  \n\nGPFS Tapes  [#gpfs-tapes]\n To move or copy from/to tapes you have to use our special commands, available in the transfer [1-4] .bsc.es machines or any other machine by loading \"transfer\" module: \n\t*  dtcp, dtmv, dtrsync, dttar These commands submit a job into a special class performing the selected command. Their syntax is the same than the shell command without 'dt' prefix (cp, mv, rsync, tar). \n\t*  dtq, dtcancel \n```\n dtq \n\n```\n dtq shows all the transfer jobs that belong to you, it works like squeue in SLURM. \n```\n dtcancel  < job_id > \n\n```\n dtcancel cancels the transfer job with the job id given as parameter, it works like scancel in SLURM. \n\t*  dttar: submits a tar command to queues. Example: Taring data from /gpfs/ to /gpfs/tapes/hpc \n```\n dttar -cvf  /gpfs/tapes/hpc/group01/outputs.tar ~/OUTPUTS  \n\n```\n \n\t*  dtcp: submits a cp command to queues. Remember to delete the data in the source filesystem once copied to AA to avoid duplicated data. \n```\n # Example: Copying data from /gpfs to /gpfs/tapes/hpc      \n dtcp -r  ~/OUTPUTS /gpfs/tapes/hpc/group01/ \n\n```\n \n```\n # Example: Copying data from /gpfs/tapes/hpc to /gpfs  \n dtcp -r  /gpfs/tapes/hpc/group01/OUTPUTS ~/ \n\n```\n \n\t*  dtrsync: submits a rsync command to queues. Remember to delete the data in the source filesystem once copied to AA to avoid duplicated data. \n```\n # Example: Copying data from /gpfs to /gpfs/tapes/hpc      \n dtrsync -avP  ~/OUTPUTS /gpfs/tapes/hpc/group01/ \n\n```\n \n```\n # Example: Copying data from /gpfs/tapes/hpc to /gpfs  \n dtrsync -avP  /gpfs/tapes/hpc/group01/OUTPUTS ~/ \n\n```\n \n\t*  dtsgrsync: submits a rsync command to queues switching to the specified group as the first parameter. If you are not added to the requested group, the command will fail. Remember to delete the data in the source filesystem once copied to the other group to avoid duplicated data. \n```\n # Example: Copying data from group01 to group02  \n dtsgrsync group02 /gpfs/projects/group01/OUTPUTS /gpfs/projects/group02/ \n\n```\n \n\t*  dtmv: submits a mv command to queues. \n```\n # Example: Moving data from /gpfs to /gpfs/tapes/hpc      \n dtmv ~/OUTPUTS /gpfs/tapes/hpc/group01/ \n\n```\n \n```\n # Example: Moving data from /gpfs/tapes/hpc to /gpfs  \n dtmv /gpfs/tapes/hpc/group01/OUTPUTS ~/ \n\n```\n Additionally, these commands accept the following options: \n```\n --blocking: Block any process from reading  file  at final destination  until  transfer completed. \n  \n --time: Set up new maximum transfer  time   ( Default is 18h ) . \n\n```\n It is  to note that these kind of jobs can be submitted from both the 'login' nodes (automatic file management within a production job) and 'transfer1.bsc.es' machine. AA is only mounted in <link>Data Transfer Machine[#data-transfer-machine]</link>. Therefore if you wish to navigate through AA directory tree you have to login into transfer1.bsc.es \n\nRepository management (GIT/SVN)  [#repository-management-gitsvn]\n There's no outgoing internet connection from the cluster, which prevents the use of external repositories directly from our machines. To circumvent that, you can use the \"sshfs\" command in your local machine, as explained in the previous <link>Setting up sshfs[#setting-up-sshfs]</link> sections, for both Linux and Windows.  Doing that, you can mount a desired directory from our GPFS filesystem in your local machine. That way, you can operate your GPFS files as if they were stored in your local computer. That includes the use of git, so you can clone, push or pull any desired repositories inside that mount point and the changes will transfer over to GPFS. \n\nStarLife Machine - Data management: StarLife\n \n\t*  Create a directory inside your local machine that will be used as a mount point.\n\t*  Run the following command below, where the local directory is the directory you created earlier. Note that this command mounts your GPFS home directory by default. \n```\n sshfs -o  workaround = rename  < yourHPCUser > @transfer1.bsc.es:  < localDirectory > \n\n```\n \n\t*  From now on, you can access that directory. If you access it, you should see your home directory of the GPFS filesystem. Any modifications that you do inside that directory will be replicated to the GPFS filesystem inside the HPC machines.\n\t*  Inside that directory, you can call \"git clone\", \"git pull\" or \"git push\" as you please. \n\nData management: Linux\n In order to set up sshfs in a Windows system, we suggest two options:  \n\t*  sshfs-win \n\t*  Follow the installation steps from their official <link>repository[https://github.com/billziss-gh/sshfs-win]</link>.\n\t*  Open File Explorer and right-click over the \"This PC\" icon in the left panel, then select \"Map Network Drive\".  \n\t*  In the new window that pops up, fill the \"Folder\" field with this route: \n```\n \\\\sshfs\\<your-username>@transfer1.bsc.es \n\n```\n  \n\t*  After clicking \"Finish\", it will ask you for your credentials and then you will see your remote folder as a part of your filesystem.  \n\t*  win-sshfs \n\t*  Install <link>Dokan 1.0.5[https://github.com/dokan-dev/dokany/releases/tag/v1.0.5]</link> (is the version that works best for us)\n\t*  Install the latest version of <link>win-sshfs.[https://github.com/feo-cz/win-sshfs]</link> Even though the installer seems to do nothing, if you reboot your computer the direct access to the application will show up.\n\t*  The configuration fields are: \n```\n % Drive name: whatever you want \n % Host: transfer1.bsc.es \n % Port:  22  \n % Username:  < your-username >  \n % Password:  < your-password >  \n % Directory: directory you want to  mount  \n % Drive letter: preferred \n % Mount at login: preferred \n % Mount folder: only necessary  if  you want to  mount  it over a directory, otherwise, empty \n % Proxy: none \n % KeepAlive: preferred \n```  \n\t*  After clicking \"Mount\" you should be able to access to your remote directory as a part of your filesystem.  \n\nData management: Windows\n \n\nTransferring files  [#transferring-files-1]\n To copy files from/to the Cluster you can use direct scp or sftp to the login nodes.\nWe recommend to use sl2.bsc.es for transferring large amount of data. \n\nDirect copy to the login nodes.  [#direct-copy-to-the-login-nodes-1]\n As said before no connections are allowed from inside the cluster to the outside\nworld, so all scp and sftp commands have to be executed from your local machines\nand never from the cluster. The usage examples are in the next section. On a Windows system, most of the secure shell clients come with a tool to make\nsecure copies or secure ftp's. There are several tools that accomplish the\nrequirements, please refer to the [Appendices], where you will find the most\ncommon ones and examples of use. \n\nTransferring large files  [#transferring-large-files]\n For large amounts of data we recommend the usage of sl2.bsc.es login node.\nBesides scp and sftp, there are some other useful transfer protocols: \n\t*  scp \n```\n localsystem$  scp  localfile username@sl2.bsc.es: \n username 's password: \n  \n localsystem$ scp username@sl2.bsc.es:remotefile localdir \n username' s password: \n\n```\n \n\t*  rsync \n```\n localsystem$  rsync  -avzP localfile_or_localdir username@sl2.bsc.es: \n username 's password: \n  \n localsystem$ rsync -avzP username@sl2.bsc.es:remotefile_or_remotedir localdir \n username' s password: \n\n```\n \n\t*  sftp \n```\n localsystem$  sftp  username@sl2.bsc.es \n username 's password: \n sftp> get remotefile \n  \n localsystem$ sftp username@sl2.bsc.es \n username' s password: \n sftp >  put localfile \n\n```\n \n\nGPFS Tapes  [#gpfs-tapes-1]\n Tapes is a mid-long term storage filesystem that provides 400 PB of total space. You can access tapes from the <link>Data Transfer Machine[#data-transfer-machine]</link> (transfer[1-4].bsc.es) under /gpfs/tapes/hpc/your_group. NOTE: There is no backup of this filesystem. The user is responsible for adequately managing the data stored in it. To move or copy from/to tapes you have to use our special commands, available in transfer[1-4].bsc.es or any other machine by loading \"transfer\" module. These commands can transfer data between gpfs, slgpfs and AA. \n\t*  dtcp, dtmv, dtrsync, dttar These commands submit a job into a special class performing the selected command. Their syntax is the same than the shell command without 'dt' prefix (cp, mv, rsync, tar). \n\t*  dtq, dtcancel \n```\n dtq \n\n```\n dtq shows all the transfer jobs that belong to you, it works like squeue in SLURM. \n```\n dtcancel  < job_id > \n\n```\n dtcancel cancels the transfer job with the job id given as parameter, it works like scancel in SLURM. \n\t*  dttar: submits a tar command to queues. Example: Taring data from /slgpfs/ to /gpfs/tapes/hpc \n```\n dttar -cvf /gpfs/tapes/hpc/group01/outputs.tar ~/OUTPUTS \n\n```\n \n\t*  dtcp: submits a cp command to queues. Remember to delete the data in the source filesystem once copied to destination to avoid duplicated data. \n```\n # Example: Copying data from /slgpfs to /gpfs/tapes/hpc  \n dtcp -r  ~/OUTPUTS /gpfs/tapes/hpc/group01/ \n\n```\n \n```\n # Example: Copying data from /gpfs/tapes/hpc to /slgpfs  \n dtcp -r  /gpfs/tapes/hpc/group01/OUTPUTS ~/ \n\n```\n \n\t*  dtrsync: submits a rsync command to queues. Remember to delete the data in the source filesystem once copied to destination to avoid duplicated data. \n```\n # Example: Copying data from /slgpfs to /gpfs/tapes/hpc  \n dtrsync -avP  ~/OUTPUTS /gpfs/tapes/hpc/group01/ \n\n```\n \n```\n # Example: Copying data from /gpfs/tapes/hpc to /slgpfs  \n dtrsync -avP  /gpfs/tapes/hpc/group01/OUTPUTS ~/ \n\n```\n \n\t*  dtsgrsync: submits a rsync command to queues switching to the specified group as the first parameter. If you are not added to the requested group, the command will fail. Remember to delete the data in the source filesystem once copied to the other group to avoid duplicated data. \n```\n # Example: Copying data from group01 to group02  \n dtsgrsync group02 /slgpfs/projects/group01/OUTPUTS /slgpfs/projects/group02/ \n\n```\n NOTE: If you have a user \"A\" without access to StarLife in the group \"group01\" and another user \"B\" with access to StarLife in the group \"group02\", you can request us to add the group \"group02\" as a secondary group to the user \"A\" to be able to transfer data from /gpfs to /slgpfs with the following command directly: \n```\n dtsgrsync group02 /gpfs/projects/group01/OUTPUTS /slgpfs/projects/group02/ \n\n```\n \n\t*  dtmv: submits a mv command to queues. \n```\n # Example: Moving data from /slgpfs to /gpfs/tapes/hpc  \n dtmv ~/OUTPUTS /gpfs/tapes/hpc/group01/ \n\n```\n \n```\n # Example: Moving data from /gpfs/tapes/hpc to /slgpfs  \n dtmv /gpfs/tapes/hpc/group01/OUTPUTS ~/ \n\n```\n Additionally, these commands accept the following options: \n```\n --blocking: Block any process from reading  file  at final destination  until  transfer completed. \n  \n --time: Set up new maximum transfer  time   ( Default is 18h ) . \n\n```\n It is  to note that these kind of jobs can be submitted from both the 'login' nodes (automatic file management within a production job). \n\nRepository management (GIT/SVN)  [#repository-management-gitsvn-1]\n There's no outgoing internet connection from the cluster, which prevents the use of external repositories directly from our machines. To circumvent that, you can use the \"sshfs\" command in your local machine. Doing that, you can mount a desired directory from our GPFS filesystem in your local machine. That way, you can operate your GPFS files as if they were stored in your local computer. That includes the use of git, so you can clone, push or pull any desired repositories inside that mount point and the changes will transfer over to GPFS. \n\nSetting up sshfs  [#setting-up-sshfs-1]\n \n\t*  Create a directory inside your local machine that will be used as a mount point.\n\t*  Run the following command below, where the local directory is the directory you created earlier. Note that this command mounts your GPFS home directory by default. \n```\n sshfs -o  workaround = rename  < yourHPCUser > @sl2.bsc.es:  < localDirectory > \n\n```\n \n\t*  From now on, you can access that directory. If you access it, you should see your home directory of the GPFS filesystem. Any modifications that you do inside that directory will be replicated to the GPFS filesystem inside the HPC machines.\n\t*  Inside that directory, you can call \"git clone\", \"git pull\" or \"git push\" as you please."
+}

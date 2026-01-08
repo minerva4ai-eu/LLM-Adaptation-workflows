@@ -1,0 +1,62 @@
+English
+
+Install R packages [#install-r-packages]
+
+Requirements to install packages [#requirements-to-install-packages]
+
+Requirements to install packages networked (must have Internet access) [#requirements-to-install-packages-networked-must-have-internet-access]
+
+	*  Connect to login0 of Nord4:
+```
+ mylaptop$> ssh {username}@n4login0.bsc.es 
+```
+!IMPORTANT! IMPORTANT The Nord4 login0 is restricted to BSC staff and is only accessible from the BSC internal network or the Virtual Private Network (VPN).
+	*  Check the Internet connectivity from login0, for example:
+```
+ $> wget --tries=3 --timeout=5 -q --spider google.com && echo "Networked" || echo "Non-networked" 
+ Networked 
+```
+
+Install and manage packages [#install-and-manage-packages]
+
+Install packages [#install-packages]
+
+	*  Install a package from CRAN:
+```
+ $> install.packages("SomePackage") 
+```
+	*  Install multiple packages at once:
+```
+ $> install.packages(c("A", "B", "C", "D")) 
+```
+
+Update packages [#update-packages]
+
+	*  Update one or more specific packages:
+```
+ $> update.packages(oldPkgs = c("A", "B")) 
+```
+	*  Update all packages:
+```
+ $> update.packages() 
+```
+Bioconductor
+
+```
+     $> BiocManager::install() 
+
+```
+
+Remove packages [#remove-packages]
+
+	*  Remove a package:
+```
+ $> remove.packages("SomePackage") 
+```
+
+Work with environments [#work-with-environments]
+
+	*  Create a file called ~/.Renviron containing the following line:
+```
+ $> R_LIBS=/path/to/my/R/local/project 
+```

@@ -1,0 +1,148 @@
+{
+  "MareNostrum 5 (mn5)": [],
+  "Applications Overview [#applications-overview]": [
+    [
+      {
+        "navstr": "This section showcases examples of widely used scientific applications on "
+      },
+      {
+        "em": "MareNostrum 5 (mn5)"
+      },
+      {
+        "navstr": ". These examples can help you understand how applications scale and perform on different partitions of the system."
+      }
+    ],
+    {
+      "p": [
+        "The selected applications include:"
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "em": "CP2K"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "em": "GROMACS"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "em": "NAMD"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "em": "QuantumESPRESSO"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "em": "VASP"
+            }
+          ]
+        }
+      ]
+    },
+    [
+      {
+        "navstr": "Each of these applications has been executed and benchmarked on both the "
+      },
+      {
+        "em": "General Purpose Partition (GPP)"
+      },
+      {
+        "navstr": " and the "
+      },
+      {
+        "em": "Accelerated Partition (ACC)"
+      },
+      {
+        "navstr": ". Example job scripts are also provided to help you run similar workloads. You can explore the results and configurations by selecting one of the partitions below."
+      }
+    ]
+  ],
+  " Execution Results [#-execution-results]": [
+    [
+      {
+        "navstr": "All execution results, including output logs, and performance data, are organized by "
+      },
+      {
+        "em": "partition"
+      },
+      {
+        "navstr": " and "
+      },
+      {
+        "em": "application"
+      },
+      {
+        "navstr": "."
+      }
+    ],
+    {
+      "p": [
+        "You can find them in the following directories:"
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "code-inline": "/apps/GPP/<application>/example"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "code-inline": "/apps/ACC/<application>/example"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "p": [
+        "Each directory contains:"
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "navstr": " Output logs and results  "
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": " Performance metrics (e.g., WallTime, Performance)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "p": [
+        "Please choose the appropriate partition and application to explore detailed execution results and benchmarks."
+      ]
+    }
+  ],
+  "page_text": "MareNostrum 5 (mn5)\n\nApplications Overview [#applications-overview]\n\nThis section showcases examples of widely used scientific applications on  MareNostrum 5 (mn5) . These examples can help you understand how applications scale and perform on different partitions of the system.\nThe selected applications include:\n\n\t*  CP2K\n\t*  GROMACS\n\t*  NAMD\n\t*  QuantumESPRESSO\n\t*  VASP\nEach of these applications has been executed and benchmarked on both the  General Purpose Partition (GPP)  and the  Accelerated Partition (ACC) . Example job scripts are also provided to help you run similar workloads. You can explore the results and configurations by selecting one of the partitions below.\n\n Execution Results [#-execution-results]\n\nAll execution results, including output logs, and performance data, are organized by  partition  and  application .\nYou can find them in the following directories:\n\n\t*  ``` /apps/GPP/<application>/example ```\n\t*  ``` /apps/ACC/<application>/example ```\nEach directory contains:\n\n\t*  Output logs and results\n\t*  Performance metrics (e.g., WallTime, Performance)\nPlease choose the appropriate partition and application to explore detailed execution results and benchmarks."
+}

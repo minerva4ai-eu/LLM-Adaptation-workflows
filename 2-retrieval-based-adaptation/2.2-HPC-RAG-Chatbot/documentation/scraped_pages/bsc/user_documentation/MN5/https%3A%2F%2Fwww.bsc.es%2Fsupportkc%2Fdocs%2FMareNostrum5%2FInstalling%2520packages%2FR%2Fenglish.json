@@ -1,0 +1,444 @@
+{
+  "English": [],
+  "Installing R packages [#installing-r-packages]": [
+    [
+      {
+        "div": [
+          {
+            "span": ""
+          },
+          {
+            "navstr": "Installing packages without internet"
+          }
+        ]
+      },
+      {
+        "div": [
+          {
+            "p": [
+              "It's possible to install R packages without internet by downloading the source code of a package compressed in tar.gz, copying it to the machine via scp/other methods, and running (having previously loaded an R module):"
+            ]
+          },
+          {
+            "code-block": [
+              {
+                "span": "$> R CMD INSTALL {package}.tar.gz"
+              },
+              {
+                "br": "\n"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  ],
+  "Requirements to install packages [#requirements-to-install-packages]": [],
+  "Requirements to install packages networked (must have Internet access) [#requirements-to-install-packages-networked-must-have-internet-access]": [
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "p": [
+                {
+                  "navstr": "Connect to a "
+                },
+                {
+                  "em": "login4"
+                },
+                {
+                  "navstr": " of MareNostrum5:"
+                }
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "mylaptop$> ssh {username}@glogin4.bsc.es"
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "mylaptop$> ssh {username}@alogin4.bsc.es"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            },
+            {
+              "div-alert": [
+                {
+                  "div": [
+                    {
+                      "span": ""
+                    },
+                    {
+                      "navstr": "IMPORTANT"
+                    }
+                  ]
+                },
+                {
+                  "div": [
+                    {
+                      "p": [
+                        {
+                          "navstr": "The MareNostrum5 "
+                        },
+                        {
+                          "em": "login4"
+                        },
+                        {
+                          "navstr": " are restricted to BSC staff and are only accessible from the BSC internal network or the Virtual Private Network (VPN)."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                {
+                  "navstr": "Check the Internet connectivity from "
+                },
+                {
+                  "em": "glogin4"
+                },
+                {
+                  "navstr": "/"
+                },
+                {
+                  "em": "alogin4"
+                },
+                {
+                  "navstr": ", for example:"
+                }
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "$> wget --tries=3 --timeout=5 -q --spider google.com && echo \"Networked\" || echo \"Non-networked\""
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "Networked"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "Install and manage packages [#install-and-manage-packages]": [],
+  "Install packages [#install-packages]": [
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "p": [
+                "Install a package from CRAN:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "$> install.packages(\"SomePackage\")"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                "Install multiple packages at once:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "$> install.packages(c(\"A\", \"B\", \"C\", \"D\"))"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "Update packages [#update-packages]": [
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "p": [
+                "Update one or more specific packages:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "$> update.packages(oldPkgs = c(\"A\", \"B\"))"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                "Update all packages:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "$> update.packages()"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                "Bioconductor"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "$> BiocManager::install()"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "Remove packages [#remove-packages]": [
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "p": [
+                "Remove a package:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "$> remove.packages(\"SomePackage\")"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "Working with environments [#working-with-environments]": [
+    {
+      "p": [
+        "It's possible to install packages outside of the main R stack, allowing for unprivileged installations:"
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "p": [
+                "Create a file called ~/.Renviron containing the following line:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "R_LIBS=/path/to/my/R/local/project"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                "Install the desired package:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "R> install.packages(\"package_name\")"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "p": [
+        "This should print a message similar to:"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "Installing package into '/path/to/my/R/local/project'"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "(as 'lib' is unspecified)"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "p": [
+                "You can then load the package as usual:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "R> library(package_name)"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "p": [
+        "The directory specified by the R_LIBS variable can be anywhere, so it's possible to share packages between group members if it's located, for example, in a directory under /gpfs/projects."
+      ]
+    }
+  ],
+  "Multiple version support [#multiple-version-support]": [
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "p": [
+                "Specific versions of a package can be installed using the devtools::install_version() function:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "devtools::install_version(\"package_name\", version = \"1.2.3\")    "
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "p": [
+        "Using this method, you can install and use multiple versions of the same package, which is useful in cases such as needing an older version of an already isntalled package. Packages installed under the directory defined by R_LIBS are priorized when loading packages with multiple versions, but different versions can be loaded as follows:"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "R> library(package_name, lib.loc=\"/path/to/package/location\")"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "p": [
+        "For example, the directory containing the packages installed under the default version of R in the Marenostrum5 GPP partition is:"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "R> library(package_name, lib.loc=\"/apps/GPP/R/4.3.2/INTEL/lib64/R/library\")"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    [
+      {
+        "navstr": "Finally, if you need multiple versions of R, you can compile a version in one of your directories, or "
+      },
+      {
+        "link": "use conda[/supportkc/docs/MareNostrum5/Installing packages/Conda/english#install-non-conda-packages]"
+      },
+      {
+        "navstr": " for an easier installation."
+      }
+    ]
+  ],
+  "page_text": "English\n\nInstalling R packages [#installing-r-packages]\n\nInstalling packages without internet It's possible to install R packages without internet by downloading the source code of a package compressed in tar.gz, copying it to the machine via scp/other methods, and running (having previously loaded an R module): \n```\n $> R CMD INSTALL {package}.tar.gz \n\n```\n\nRequirements to install packages [#requirements-to-install-packages]\n\nRequirements to install packages networked (must have Internet access) [#requirements-to-install-packages-networked-must-have-internet-access]\n\n\t*  Connect to a login4 of MareNostrum5:\n```\n mylaptop$> ssh {username}@glogin4.bsc.es \n mylaptop$> ssh {username}@alogin4.bsc.es \n```\n!IMPORTANT! IMPORTANT The MareNostrum5 login4 are restricted to BSC staff and are only accessible from the BSC internal network or the Virtual Private Network (VPN).\n\t*  Check the Internet connectivity from glogin4/alogin4, for example:\n```\n $> wget --tries=3 --timeout=5 -q --spider google.com && echo \"Networked\" || echo \"Non-networked\" \n Networked \n```\n\nInstall and manage packages [#install-and-manage-packages]\n\nInstall packages [#install-packages]\n\n\t*  Install a package from CRAN:\n```\n $> install.packages(\"SomePackage\") \n```\n\t*  Install multiple packages at once:\n```\n $> install.packages(c(\"A\", \"B\", \"C\", \"D\")) \n```\n\nUpdate packages [#update-packages]\n\n\t*  Update one or more specific packages:\n```\n $> update.packages(oldPkgs = c(\"A\", \"B\")) \n```\n\t*  Update all packages:\n```\n $> update.packages() \n```\n\t*  Bioconductor\n```\n $> BiocManager::install() \n```\n\nRemove packages [#remove-packages]\n\n\t*  Remove a package:\n```\n $> remove.packages(\"SomePackage\") \n```\n\nWorking with environments [#working-with-environments]\n\nIt's possible to install packages outside of the main R stack, allowing for unprivileged installations:\n\n\t*  Create a file called ~/.Renviron containing the following line:\n```\n R_LIBS=/path/to/my/R/local/project \n```\n\t*  Install the desired package:\n```\n R> install.packages(\"package_name\") \n```\nThis should print a message similar to:\n\n```\n Installing package into '/path/to/my/R/local/project' \n (as 'lib' is unspecified) \n\n```\n\n\t*  You can then load the package as usual:\n```\n R> library(package_name) \n```\nThe directory specified by the R_LIBS variable can be anywhere, so it's possible to share packages between group members if it's located, for example, in a directory under /gpfs/projects.\n\nMultiple version support [#multiple-version-support]\n\n\t*  Specific versions of a package can be installed using the devtools::install_version() function:\n```\n devtools::install_version(\"package_name\", version = \"1.2.3\")     \n```\nUsing this method, you can install and use multiple versions of the same package, which is useful in cases such as needing an older version of an already isntalled package. Packages installed under the directory defined by R_LIBS are priorized when loading packages with multiple versions, but different versions can be loaded as follows:\n\n```\n R> library(package_name, lib.loc=\"/path/to/package/location\") \n\n```\n\nFor example, the directory containing the packages installed under the default version of R in the Marenostrum5 GPP partition is:\n\n```\n R> library(package_name, lib.loc=\"/apps/GPP/R/4.3.2/INTEL/lib64/R/library\") \n\n```\n\nFinally, if you need multiple versions of R, you can compile a version in one of your directories, or  <link>use conda[/supportkc/docs/MareNostrum5/Installing packages/Conda/english#install-non-conda-packages]</link>  for an easier installation."
+}

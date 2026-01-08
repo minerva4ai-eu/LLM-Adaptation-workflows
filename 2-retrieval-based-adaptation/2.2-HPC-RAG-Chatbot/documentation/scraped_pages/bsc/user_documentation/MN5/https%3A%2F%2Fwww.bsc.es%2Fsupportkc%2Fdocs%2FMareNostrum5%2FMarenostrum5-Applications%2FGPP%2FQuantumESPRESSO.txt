@@ -1,0 +1,82 @@
+General-Purpose Partition Applications
+
+QuantumESPRESSO [#quantumespresso]
+
+Overview [#overview]
+
+Quantum ESPRESSO is an integrated suite of Open-Source computer codes for electronic-structure calculations and materials modeling at the nanoscale. It is based on density-functional theory, plane waves, and pseudopotentials. 
+
+Test Datasets [#test-datasets]
+
+In our performance evaluation, we used the following input dataset:
+
+	*  Ta2O5-2x2xz-552.in
+This input file is extracted from the   [Unified European Applications Benchmark Suite (UEABS)]
+QuantumESPRESSO
+Dataset characteristics:
+
+	*  Tantalum oxide(TA2O5)
+
+Test Case: lignocellulose-rf.tpr [#test-case-lignocellulose-rftpr]
+
+Sample Job Script [#sample-job-script]
+
+Below is a sample job script for running GROMACS with the Ta2O5-2x2xz-552.in input file:
+
+```
+ #!/bin/bash  
+  
+  #SBATCH --job-name=qe_run  
+  #SBATCH --nodes=1  
+  #SBATCH --ntasks-per-node=112  # Number of MPI ranks per node  
+  #SBATCH --cpus-per-task=1     # Number of OpenMP threads per MPI rank  
+  #SBATCH --time=04:00:00  
+  #SBATCH --output=qe_out.out  
+  #SBATCH --error=qe_out.err  
+  #SBATCH --account=xxxx        # Specify the account  
+  #SBATCH --partition=gpp       # Running on the GPP partition  
+  #SBATCH --qos=xxxxx           # Define the appropriate QoS  
+  
+  # Load required modules  
+ module purge 
+ module load intel mkl impi fftw/3.3.10 quantumespresso/7.3.1 
+  
+  # Set environment variables  
+  export   SRUN_CPUS_PER_TASK = $SLURM_CPUS_PER_TASK  
+  
+  # Run QuantumESPRESSO simulation  
+ srun pw.x -input Ta2O5-2x2xz-552.in 
+  
+
+```
+
+Single Node Performance Results [#single-node-performance-results]
+
+The table below shows performance results for different  MPI rank  OpenMP thread  configurations on a single GPP node (112 cores total). Higher values of Performance (ns/day) indicate better performance.
+
+<table>
+	Nodes | ntasks_per_node | cpus_per_task | WallTime_Result(s)
+	1 | 56 | 2 | 9480
+	ð1 | 112 | 1 | 6360
+</table>
+
+Optimal Configuration : 112 MPI ranks  1 OpenMP thread per rank
+
+Multi-Node Scaling Results [#multi-node-scaling-results]
+
+Using the optimal configuration (112 MPI ranks  1 OpenMP thread), we tested strong scaling from 1 to 16 nodes:
+
+<table>
+	Nodes | ntasks | ntasks_per_node | cpus_per_task | WallTime_Result(s) | Speedup
+	1 | 112 | 112 | 1 | 6360 | 1.00
+	2 | 224 | 112 | 1 | 3660 | 1.74
+	4 | 448 | 112 | 1 | 2278.40 | 2.79
+	8 | 896 | 112 | 1 | 1149.39 | 5.53
+	16 | 1792 | 112 | 1 | 605.79 | 10.50
+</table>
+
+Multi-Node Performance Visualization [#multi-node-performance-visualization]
+
+The chart below shows the scaling performance across multiple nodes:  
+
+Quantum ESPRESSO demonstrates steady scaling across the GPP nodes. While the speedup reaches over 10 at 16 nodes, the efficiency falls short of ideal, especially beyond 4 nodes, suggesting the application may experience increased communication or I/O overheads. Nonetheless, performance gains are significant and show good multi-node capability.

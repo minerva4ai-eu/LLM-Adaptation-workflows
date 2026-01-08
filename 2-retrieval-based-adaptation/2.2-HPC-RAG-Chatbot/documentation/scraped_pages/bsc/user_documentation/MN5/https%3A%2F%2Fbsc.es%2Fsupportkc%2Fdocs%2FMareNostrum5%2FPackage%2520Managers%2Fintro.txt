@@ -1,0 +1,6 @@
+Package Managers
+
+MareNostrum5 offers users the possibility to use a variety of package managers.
+This makes the installation of scientific software easier and much more efficient,
+allowing users to focus on what is important to them.
+INFO This user's guide may be subject to sudden changes and updates

@@ -1,0 +1,407 @@
+{
+  "File Systems": [
+    [
+      {
+        "div": [
+          {
+            "span": ""
+          },
+          {
+            "navstr": "caution"
+          }
+        ]
+      },
+      {
+        "div": [
+          {
+            "p": [
+              {
+                "navstr": "It is your responsibility as a user of our facilities to backup all your critical data. "
+              },
+              {
+                "em": "We only guarantee a daily backup of user data under /gpfs/home. Any other backup should only be done exceptionally under demand of the interested user."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    {
+      "p": [
+        "Each user has several areas of disk space for storing files. These\nareas may have size or time limits, please read carefully all this section\nto know about the policy of usage of each of these filesystems.\nThere are 3 different types of storage available inside a\nnode:"
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "code-inline": "GPFS filesystems"
+            },
+            {
+              "navstr": ": GPFS is a distributed networked filesystem which can be accessed from all the nodes. On this machine, it is mounted on \"/slgpfs\"."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "code-inline": "Local hard drive"
+            },
+            {
+              "navstr": ": Every node has an internal hard drive"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "code-inline": "Root filesystem"
+            },
+            {
+              "navstr": ": Is the filesystem where the operating system resides"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "GPFS Filesystem [#gpfs-filesystem]": [
+    {
+      "p": [
+        "The IBM General Parallel File System (GPFS) is a high-performance\nshared-disk file system providing fast, reliable data access from\nall nodes of the cluster to a global filesystem. GPFS allows parallel\napplications simultaneous access to a set of files (even a single file)\nfrom any node that has the GPFS file system mounted while providing a\nhigh level of control over all file system operations. In addition,\nGPFS can read or write large blocks of data in a single I/O operation,\nthereby minimizing overhead."
+      ]
+    },
+    {
+      "p": [
+        "An incremental backup will be performed daily only for /slgpfs/home."
+      ]
+    },
+    {
+      "p": [
+        "These are the GPFS filesystems available in the machine from all nodes:"
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "p": [
+                {
+                  "code-inline": "/apps"
+                },
+                {
+                  "navstr": ": Over this filesystem will reside the applications and\nlibraries that have already been installed on the machine. Take a look\nat the directories  to know the applications available for general use.   "
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                {
+                  "code-inline": "/slgpfs/home"
+                },
+                {
+                  "navstr": ": This filesystem has the home directories of all the\nusers, and when you log in you start in your home directory by default.\nEvery user will have their own home directory to store own developed\nsources and their personal data. A default "
+                },
+                {
+                  "link": "quota[#quotas]"
+                },
+                {
+                  "navstr": " will be\nenforced on all users to limit the amount of data stored there. Also,\nit is highly discouraged to run jobs from this filesystem. "
+                },
+                {
+                  "em": "Please run\nyour jobs on your group's /slgpfs/projects or /slgpfs/scratch instead"
+                },
+                {
+                  "navstr": "."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                {
+                  "code-inline": "/slgpfs/projects"
+                },
+                {
+                  "navstr": ": In addition to the home directory, there is a\ndirectory in "
+                },
+                {
+                  "em": "/slgpfs/projects"
+                },
+                {
+                  "navstr": " for each group of users. For instance,\nthe group bsc01 will have a "
+                },
+                {
+                  "em": "/slgpfs/projects/bsc01"
+                },
+                {
+                  "navstr": " directory ready to\nuse. This space is intended to store data that needs to be shared\nbetween the users of the same group or project. A "
+                },
+                {
+                  "link": "quota[#quotas]"
+                },
+                {
+                  "navstr": " per\ngroup will be enforced depending on the space assigned by Access\nCommittee. It is the project's manager responsibility to determine and\ncoordinate the better use of this space, and how it is distributed or\nshared between their users. "
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                {
+                  "code-inline": "/slgpfs/scratch"
+                },
+                {
+                  "navstr": ": Each user will have a directory over\n"
+                },
+                {
+                  "em": "/slgpfs/scratch"
+                },
+                {
+                  "navstr": ". Its intended use is to store temporary files of your\njobs during their execution. A "
+                },
+                {
+                  "link": "quota[#quotas]"
+                },
+                {
+                  "navstr": " per group will be\nenforced depending on the space assigned."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "GPFS Tapes [#gpfs-tapes]": [
+    [
+      {
+        "navstr": "Tapes is a mid-long term storage filesystem that provides 400 PB of total space. You can access tapes from the "
+      },
+      {
+        "link": "Data Transfer Machine[/supportkc/docs/dtmachines#data-transfer-machine]"
+      },
+      {
+        "navstr": " under /gpfs/tapes/hpc/your"
+      },
+      {
+        "navstr": ""
+      },
+      {
+        "navstr": "_"
+      },
+      {
+        "navstr": ""
+      },
+      {
+        "navstr": "group."
+      }
+    ],
+    [
+      {
+        "div": [
+          {
+            "span": ""
+          },
+          {
+            "navstr": "info"
+          }
+        ]
+      },
+      {
+        "div": [
+          {
+            "p": [
+              "There is no backup of this filesystem. The user is responsible for adequately managing the data stored in it."
+            ]
+          }
+        ]
+      }
+    ],
+    {
+      "p": [
+        "Hierarchical Storage Management (HSM) is a data storage technique that automatically moves data between high-cost and low-cost storage media. At BSC, the filesystem using HSM is the one mounted at /gpfs/tapes/hpc (not mounted on Starlife nodes), and the two types of storage are GPFS (high-cost, low latency) and Tapes (low-cost, high latency)."
+      ]
+    }
+  ],
+  "HSM System Overview [#hsm-system-overview]": [
+    {
+      "p": [
+        "Hardware"
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "navstr": "2 x IBM TS4500"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "21000 20TB Enterprise Tapes"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "64 Drives"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "8 Spectrum Archive Servers"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "p": [
+        "Software"
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "navstr": "IBM Spectrum Archive 1.3.4"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "Spectrum Protect Policies"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "Functioning policy and expected behaviour [#functioning-policy-and-expected-behaviour]": [
+    [
+      {
+        "div": [
+          {
+            "span": ""
+          },
+          {
+            "navstr": "info"
+          }
+        ]
+      },
+      {
+        "div": [
+          {
+            "p": [
+              {
+                "navstr": "Since /gpfs/tapes is not mounted in the Starlife cluster, all read and write operations must be performed in a Transfer node, using "
+              },
+              {
+                "link": "DT Commands[/supportkc/docs/dtmachines#gpfs-tapes]"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    {
+      "p": [
+        "In general, this automatic process is transparent for the user and you can only notice it when you need to access or modify a file that has been migrated.  If the file has been migrated, any access to it will be delayed until its content is retrieved from tape."
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "navstr": "Which files are migrated to tapes and which are not?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "p": [
+        "Only the files with a size between 1GB and 12TB will be moved (migrated) to tapes from the GPFS disk when no data access and modification have been done for a period of 30 days."
+      ]
+    }
+  ],
+  "Local Hard Drive [#local-hard-drive]": [
+    {
+      "p": [
+        "Every node has a local solid state (SSD) that can be used as a local\nscratch space to store temporary files during executions of one of your\njobs. This space is mounted over /scratch/tmp/$JOBID directory and pointed out\nby $TMPDIR environment variable. The amount of space within the /scratch\nfilesystem is about 70 GB. All data stored in these\nlocal hard drives at the compute nodes will not be available from the\nlogin nodes. "
+      ]
+    },
+    {
+      "p": [
+        "You should use the directory referred to by $TMPDIR to save your temporary files during job executions.\nThis directory will automatically be cleaned after the job finishes."
+      ]
+    }
+  ],
+  "Quotas [#quotas]": [
+    {
+      "p": [
+        "The quotas are the amount of storage available for a user or a groups' users. You can picture it as a small disk\nreadily available to you. A default value is applied to all users and groups and cannot be outgrown."
+      ]
+    },
+    {
+      "p": [
+        "You can inspect your quota anytime you want using the following command from inside each filesystem: "
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "bsc_quota"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    [
+      {
+        "navstr": "The command provides a readable output for the quota. Check "
+      },
+      {
+        "link": "BSC Commands[/supportkc/docs/bsc_commands]"
+      },
+      {
+        "navstr": " for more information."
+      }
+    ],
+    [
+      {
+        "navstr": "If you need more disk space in this filesystem or in any other of the GPFS filesystems, the responsible for your\nproject has to make a request for the extra space needed, specifying the requested space and the reasons why it\nis needed. For more information or requests you can "
+      },
+      {
+        "link": "Contact Us[/supportkc/Contact]"
+      },
+      {
+        "navstr": "."
+      }
+    ]
+  ],
+  "page_text": "File Systems\n\ncaution It is your responsibility as a user of our facilities to backup all your critical data. We only guarantee a daily backup of user data under /gpfs/home. Any other backup should only be done exceptionally under demand of the interested user.\nEach user has several areas of disk space for storing files. These\nareas may have size or time limits, please read carefully all this section\nto know about the policy of usage of each of these filesystems.\nThere are 3 different types of storage available inside a\nnode:\n\n\t*  ``` GPFS filesystems ``` : GPFS is a distributed networked filesystem which can be accessed from all the nodes. On this machine, it is mounted on \"/slgpfs\".\n\t*  ``` Local hard drive ``` : Every node has an internal hard drive\n\t*  ``` Root filesystem ``` : Is the filesystem where the operating system resides\n\nGPFS Filesystem [#gpfs-filesystem]\n\nThe IBM General Parallel File System (GPFS) is a high-performance\nshared-disk file system providing fast, reliable data access from\nall nodes of the cluster to a global filesystem. GPFS allows parallel\napplications simultaneous access to a set of files (even a single file)\nfrom any node that has the GPFS file system mounted while providing a\nhigh level of control over all file system operations. In addition,\nGPFS can read or write large blocks of data in a single I/O operation,\nthereby minimizing overhead.\nAn incremental backup will be performed daily only for /slgpfs/home.\nThese are the GPFS filesystems available in the machine from all nodes:\n\n\t*  ``` /apps ``` : Over this filesystem will reside the applications and\nlibraries that have already been installed on the machine. Take a look\nat the directories  to know the applications available for general use.\n\t*  ``` /slgpfs/home ``` : This filesystem has the home directories of all the\nusers, and when you log in you start in your home directory by default.\nEvery user will have their own home directory to store own developed\nsources and their personal data. A default <link>quota[#quotas]</link> will be\nenforced on all users to limit the amount of data stored there. Also,\nit is highly discouraged to run jobs from this filesystem. Please run\nyour jobs on your group's /slgpfs/projects or /slgpfs/scratch instead.\n\t*  ``` /slgpfs/projects ``` : In addition to the home directory, there is a\ndirectory in /slgpfs/projects for each group of users. For instance,\nthe group bsc01 will have a /slgpfs/projects/bsc01 directory ready to\nuse. This space is intended to store data that needs to be shared\nbetween the users of the same group or project. A <link>quota[#quotas]</link> per\ngroup will be enforced depending on the space assigned by Access\nCommittee. It is the project's manager responsibility to determine and\ncoordinate the better use of this space, and how it is distributed or\nshared between their users.\n\t*  ``` /slgpfs/scratch ``` : Each user will have a directory over\n/slgpfs/scratch. Its intended use is to store temporary files of your\njobs during their execution. A <link>quota[#quotas]</link> per group will be\nenforced depending on the space assigned.\n\nGPFS Tapes [#gpfs-tapes]\n\nTapes is a mid-long term storage filesystem that provides 400 PB of total space. You can access tapes from the  <link>Data Transfer Machine[/supportkc/docs/dtmachines#data-transfer-machine]</link>  under /gpfs/tapes/hpc/your  _  group.\ninfo There is no backup of this filesystem. The user is responsible for adequately managing the data stored in it.\nHierarchical Storage Management (HSM) is a data storage technique that automatically moves data between high-cost and low-cost storage media. At BSC, the filesystem using HSM is the one mounted at /gpfs/tapes/hpc (not mounted on Starlife nodes), and the two types of storage are GPFS (high-cost, low latency) and Tapes (low-cost, high latency).\n\nHSM System Overview [#hsm-system-overview]\n\nHardware\n\n\t*  2 x IBM TS4500\n\t*  21000 20TB Enterprise Tapes\n\t*  64 Drives\n\t*  8 Spectrum Archive Servers\nSoftware\n\n\t*  IBM Spectrum Archive 1.3.4\n\t*  Spectrum Protect Policies\n\nFunctioning policy and expected behaviour [#functioning-policy-and-expected-behaviour]\n\ninfo Since /gpfs/tapes is not mounted in the Starlife cluster, all read and write operations must be performed in a Transfer node, using <link>DT Commands[/supportkc/docs/dtmachines#gpfs-tapes]</link>\nIn general, this automatic process is transparent for the user and you can only notice it when you need to access or modify a file that has been migrated.  If the file has been migrated, any access to it will be delayed until its content is retrieved from tape.\n\n\t*  Which files are migrated to tapes and which are not?\nOnly the files with a size between 1GB and 12TB will be moved (migrated) to tapes from the GPFS disk when no data access and modification have been done for a period of 30 days.\n\nLocal Hard Drive [#local-hard-drive]\n\nEvery node has a local solid state (SSD) that can be used as a local\nscratch space to store temporary files during executions of one of your\njobs. This space is mounted over /scratch/tmp/$JOBID directory and pointed out\nby $TMPDIR environment variable. The amount of space within the /scratch\nfilesystem is about 70 GB. All data stored in these\nlocal hard drives at the compute nodes will not be available from the\nlogin nodes. \nYou should use the directory referred to by $TMPDIR to save your temporary files during job executions.\nThis directory will automatically be cleaned after the job finishes.\n\nQuotas [#quotas]\n\nThe quotas are the amount of storage available for a user or a groups' users. You can picture it as a small disk\nreadily available to you. A default value is applied to all users and groups and cannot be outgrown.\nYou can inspect your quota anytime you want using the following command from inside each filesystem: \n\n```\n bsc_quota \n\n```\n\nThe command provides a readable output for the quota. Check  <link>BSC Commands[/supportkc/docs/bsc_commands]</link>  for more information.\nIf you need more disk space in this filesystem or in any other of the GPFS filesystems, the responsible for your\nproject has to make a request for the extra space needed, specifying the requested space and the reasons why it\nis needed. For more information or requests you can  <link>Contact Us[/supportkc/Contact]</link> ."
+}

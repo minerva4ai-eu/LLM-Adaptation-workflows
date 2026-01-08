@@ -1,0 +1,130 @@
+{
+  "Huawei": [],
+  "System Overview [#system-overview]": [
+    {
+      "p": [
+        "The Huawei cluser is a supercomputer based on Kunpeng 920 processors, which are based on the ARMv8.1 architecture.\nIt is a system using a Mellanox high performance network interconnect and running CentOS 7.6 as operating system."
+      ]
+    },
+    {
+      "p": [
+        "The computing elements of this cluster are split into 3 different blocks:"
+      ]
+    },
+    {
+      "p": [
+        "General purpose computing block, which has 16 nodes with the following characteristics:"
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "navstr": "2 sockets Kunpeng 920 CPU (ARMv8.1) with 64 cores each @ 2.6GHz for a total of "
+            },
+            {
+              "em": "128 cores per node"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "256 GB of RAM"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "p": [
+        "Dedicated node for AI Training:"
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "navstr": "4 sockets Kunpeng 920 CPU (ARMv8.1) with 48 cores each @ 2.6GHz for a total of "
+            },
+            {
+              "em": "192 cores per node"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "1 TB of RAM"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "8 Ascend 910A (Huawei Accelerators)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "p": [
+        "Dedicated node for AI Inference:"
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "navstr": "2 sockets Kunpeng 920 CPU (ARMv8.1) with 64 cores each @ 2.6GHz for a total of "
+            },
+            {
+              "em": "128 cores per node"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "256 GB of RAM"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "5 Atlas 300C (Huawei Accelerators, based on IA Ascend 310 processors)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "p": [
+        "Remember that the BIOS and kernel reserves memory, so the actual total usable RAM that commands like \"free\" or \"lstopo\" report will be slighlty lower than the total theoretical amount."
+      ]
+    }
+  ],
+  "Login Nodes [#login-nodes]": [
+    {
+      "p": [
+        "You can connect to the Huawei cluster using the follwing public login node. Please note that only incoming connections are allowed in the whole cluster. The login hostname is:"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "hualogin1.bsc.es"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    }
+  ],
+  "page_text": "Huawei\n\nSystem Overview [#system-overview]\n\nThe Huawei cluser is a supercomputer based on Kunpeng 920 processors, which are based on the ARMv8.1 architecture.\nIt is a system using a Mellanox high performance network interconnect and running CentOS 7.6 as operating system.\nThe computing elements of this cluster are split into 3 different blocks:\nGeneral purpose computing block, which has 16 nodes with the following characteristics:\n\n\t*  2 sockets Kunpeng 920 CPU (ARMv8.1) with 64 cores each @ 2.6GHz for a total of 128 cores per node\n\t*  256 GB of RAM\nDedicated node for AI Training:\n\n\t*  4 sockets Kunpeng 920 CPU (ARMv8.1) with 48 cores each @ 2.6GHz for a total of 192 cores per node\n\t*  1 TB of RAM\n\t*  8 Ascend 910A (Huawei Accelerators)\nDedicated node for AI Inference:\n\n\t*  2 sockets Kunpeng 920 CPU (ARMv8.1) with 64 cores each @ 2.6GHz for a total of 128 cores per node\n\t*  256 GB of RAM\n\t*  5 Atlas 300C (Huawei Accelerators, based on IA Ascend 310 processors)\nRemember that the BIOS and kernel reserves memory, so the actual total usable RAM that commands like \"free\" or \"lstopo\" report will be slighlty lower than the total theoretical amount.\n\nLogin Nodes [#login-nodes]\n\nYou can connect to the Huawei cluster using the follwing public login node. Please note that only incoming connections are allowed in the whole cluster. The login hostname is:\n\n```\n hualogin1.bsc.es \n\n```"
+}

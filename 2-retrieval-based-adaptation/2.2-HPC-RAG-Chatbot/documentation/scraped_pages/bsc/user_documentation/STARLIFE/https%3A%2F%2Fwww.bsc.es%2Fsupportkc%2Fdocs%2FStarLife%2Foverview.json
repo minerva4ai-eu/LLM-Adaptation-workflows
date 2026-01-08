@@ -1,0 +1,207 @@
+{
+  "StarLife": [],
+  "System Overview [#system-overview]": [
+    {
+      "p": [
+        "StarLife is a cluster based on Intel Xeon Gold processors from the Skylake generation with a Linux Operating System and an Infiniband interconnection network."
+      ]
+    },
+    {
+      "p": [
+        "It has the following configuration:"
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "navstr": "2 login node and 48 compute nodes, each of them:"
+            },
+            {
+              "sublist": [
+                "",
+                {
+                  "list": [
+                    {
+                      "li": [
+                        {
+                          "navstr": "Dual socket Intel Xeon Gold 6138 CPU with 20 cores each @ 2.00GHz for a total of "
+                        },
+                        {
+                          "em": "40 cores per node"
+                        }
+                      ]
+                    },
+                    {
+                      "li": [
+                        {
+                          "navstr": "160GB of main memory "
+                        },
+                        {
+                          "em": "4 GB/core"
+                        },
+                        {
+                          "navstr": " (16 nodes fat memory, 8GB/core)"
+                        }
+                      ]
+                    },
+                    {
+                      "li": [
+                        {
+                          "navstr": "SSD 120GB as local storage"
+                        }
+                      ]
+                    },
+                    {
+                      "li": [
+                        {
+                          "navstr": "2.4 PB of GPFS disk storage"
+                        }
+                      ]
+                    },
+                    {
+                      "li": [
+                        {
+                          "navstr": "Dual 10 Gbit Ethernet"
+                        }
+                      ]
+                    },
+                    {
+                      "li": [
+                        {
+                          "navstr": "Intel Omni-Path network. Full fat tree topology."
+                        }
+                      ]
+                    },
+                    {
+                      "li": [
+                        {
+                          "navstr": "GPFS via Intel Omni-Path"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "p": [
+        "The operating system is SUSE Linux Enterprise Server 12 SP3."
+      ]
+    },
+    [
+      {
+        "navstr": "The processors support well-known vectorization instructions such as SSE, AVX up to "
+      },
+      {
+        "link": "AVX-512[https://software.intel.com/en-us/blogs/2013/avx-512-instructions]"
+      },
+      {
+        "navstr": "."
+      }
+    ]
+  ],
+  "Compilation for the architecture [#compilation-for-the-architecture]": [
+    [
+      {
+        "navstr": "To generate code that is optimized for the target architecture and the supported features such as SSE, MMX, AVX instruction sets you will have to use the corresponding compile flags.\nFor compilations of MPI applications an MPI installation needs to be loaded in your session as well. For example Intel MPI via "
+      },
+      {
+        "em": "module load impi"
+      }
+    ]
+  ],
+  "Intel Compilers [#intel-compilers]": [
+    {
+      "p": [
+        "The latest Intel compilers provide the best possible optimizations for the Xeon Gold architecture.\nBy default, when starting a new session on the system the basic modules for the Intel suite will be automatically loaded. That is the compilers (intel/2018.3),\nthe Intel MPI software stack (impi/2018.3) and the math kernel libraries MKL (mkl/2018.3) in their latest versions. We highly recommend linking against MKL\nwhere supported to achieve the best performance results."
+      ]
+    },
+    {
+      "p": [
+        "To separately load the Intel compilers please use"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "module load intel"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    [
+      {
+        "navstr": "The corresponding optimization flags for icc are "
+      },
+      {
+        "em": "CFLAGS=\"-xCORE-AVX512 -mtune=skylake\""
+      },
+      {
+        "navstr": ". As the login nodes are of the exact same architecture as the compute node you can also use the flag "
+      },
+      {
+        "em": "-xHost"
+      },
+      {
+        "navstr": " which enables all possible optimizations available on the compile host."
+      }
+    ]
+  ],
+  "GCC [#gcc]": [
+    {
+      "p": [
+        "The GCC provided by the system is version 4.8.5. For better support of new hardware features we recommend to use the latest version that can be loaded via the provided modules.\nCurrently the latest version available in StarLife is GCC 8.1.0"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "module load gcc/8.1.0"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    [
+      {
+        "navstr": "The corresponding flags are "
+      },
+      {
+        "em": "CFLAGS=\"-march=skylake-avx512\""
+      }
+    ]
+  ],
+  "Login Nodes [#login-nodes]": [
+    {
+      "p": [
+        "You can connect to StarLife using two public login nodes. Please note that only incoming connections are allowed in the whole cluster. The logins are:"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "sl1.bsc.es"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "sl2.bsc.es"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    }
+  ],
+  "page_text": "StarLife\n\nSystem Overview [#system-overview]\n\nStarLife is a cluster based on Intel Xeon Gold processors from the Skylake generation with a Linux Operating System and an Infiniband interconnection network.\nIt has the following configuration:\n\n\t*  2 login node and 48 compute nodes, each of them:\n\t\t**  Dual socket Intel Xeon Gold 6138 CPU with 20 cores each @ 2.00GHz for a total of \t40 cores per node\n\t\t**  160GB of main memory \t4 GB/core\t (16 nodes fat memory, 8GB/core)\n\t\t**  SSD 120GB as local storage\n\t\t**  2.4 PB of GPFS disk storage\n\t\t**  Dual 10 Gbit Ethernet\n\t\t**  Intel Omni-Path network. Full fat tree topology.\n\t\t**  GPFS via Intel Omni-Path\nThe operating system is SUSE Linux Enterprise Server 12 SP3.\nThe processors support well-known vectorization instructions such as SSE, AVX up to  <link>AVX-512[https://software.intel.com/en-us/blogs/2013/avx-512-instructions]</link> .\n\nCompilation for the architecture [#compilation-for-the-architecture]\n\nTo generate code that is optimized for the target architecture and the supported features such as SSE, MMX, AVX instruction sets you will have to use the corresponding compile flags.\nFor compilations of MPI applications an MPI installation needs to be loaded in your session as well. For example Intel MPI via  module load impi\n\nIntel Compilers [#intel-compilers]\n\nThe latest Intel compilers provide the best possible optimizations for the Xeon Gold architecture.\nBy default, when starting a new session on the system the basic modules for the Intel suite will be automatically loaded. That is the compilers (intel/2018.3),\nthe Intel MPI software stack (impi/2018.3) and the math kernel libraries MKL (mkl/2018.3) in their latest versions. We highly recommend linking against MKL\nwhere supported to achieve the best performance results.\nTo separately load the Intel compilers please use\n\n```\n module load intel \n\n```\n\nThe corresponding optimization flags for icc are  CFLAGS=\"-xCORE-AVX512 -mtune=skylake\" . As the login nodes are of the exact same architecture as the compute node you can also use the flag  -xHost  which enables all possible optimizations available on the compile host.\n\nGCC [#gcc]\n\nThe GCC provided by the system is version 4.8.5. For better support of new hardware features we recommend to use the latest version that can be loaded via the provided modules.\nCurrently the latest version available in StarLife is GCC 8.1.0\n\n```\n module load gcc/8.1.0 \n\n```\n\nThe corresponding flags are  CFLAGS=\"-march=skylake-avx512\"\n\nLogin Nodes [#login-nodes]\n\nYou can connect to StarLife using two public login nodes. Please note that only incoming connections are allowed in the whole cluster. The logins are:\n\n```\n sl1.bsc.es \n sl2.bsc.es \n\n```"
+}

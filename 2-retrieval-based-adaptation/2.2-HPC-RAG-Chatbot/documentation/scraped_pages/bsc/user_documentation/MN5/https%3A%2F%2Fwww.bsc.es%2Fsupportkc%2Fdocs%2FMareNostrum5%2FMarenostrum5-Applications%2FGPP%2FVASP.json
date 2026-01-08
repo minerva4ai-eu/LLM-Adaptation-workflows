@@ -1,0 +1,496 @@
+{
+  "General-Purpose Partition Applications": [],
+  "VASP [#vasp]": [],
+  "Overview [#overview]": [
+    {
+      "p": [
+        "The Vienna Ab initio Simulation Package, better known as VASP, is a package written primarily in Fortran for performing ab initio quantum mechanical calculations using either Vanderbilt pseudopotentials, or the projector augmented wave method, and a plane wave basis set."
+      ]
+    }
+  ],
+  "Test Datasets [#test-datasets]": [
+    {
+      "p": [
+        "In our performance evaluation, we used the following input dataset:"
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "em": "Si256_VJT_HSE06"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "p": [
+        "Dataset characteristics:"
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "navstr": "Vacancy in Si ( 5200 3)"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "255 Si atoms (1020 e)"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "DFT/HF-hybrid functional"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "Conjugate gradient"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "Test Case: Si256_VJT_HSE06 [#test-case-si256_vjt_hse06]": [],
+  "Sample Job Script [#sample-job-script]": [
+    {
+      "p": [
+        "Below is a sample job script for running VASP with the Si256_VJT_HSE06 input file:"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "#!/bin/bash"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "#SBATCH --job-name=vasp_run"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "#SBATCH --nodes=1"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "#SBATCH --ntasks-per-node=112  # Number of MPI ranks per node"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "#SBATCH --cpus-per-task=1     # Number of OpenMP threads per MPI rank"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "#SBATCH --time=02:00:00"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "#SBATCH --output=vasp_out.out"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "#SBATCH --error=vasp_out.err"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "#SBATCH --account=xxxx        # Specify the account"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "#SBATCH --partition=gpp       # Running on the GPP partition"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "#SBATCH --qos=xxxxx           # Define the appropriate QoS"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "# Load required modules"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "module purge"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "module load intel impi mkl vasp/6.5.1"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "# Set environment variables"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "export"
+        },
+        {
+          "span": " "
+        },
+        {
+          "span": "SRUN_CPUS_PER_TASK"
+        },
+        {
+          "span": "="
+        },
+        {
+          "span": "$SLURM_CPUS_PER_TASK"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "# Run VASP simulation"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "srun vasp_std"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    }
+  ],
+  "Single Node Performance Results [#single-node-performance-results]": [
+    [
+      {
+        "navstr": "The table below shows performance results for different "
+      },
+      {
+        "em": "MPI rank  OpenMP thread"
+      },
+      {
+        "navstr": " configurations on a single GPP node (112 cores total). Lower values of WallTime(s) indicate better performance."
+      }
+    ],
+    {
+      "table": [
+        [
+          "Nodes",
+          "ntasks_per_node",
+          "cpus_per_task",
+          "WallTime_Result(s)"
+        ],
+        [
+          "1",
+          "16",
+          "7",
+          "5348.744"
+        ],
+        [
+          "1",
+          "28",
+          "4",
+          "2751.967"
+        ],
+        [
+          "1",
+          "56",
+          "2",
+          "2319.294"
+        ],
+        [
+          "\u00f0\u009f\u008f\u00861",
+          "112",
+          "1",
+          "1886.423"
+        ]
+      ]
+    },
+    [
+      {
+        "em": "Optimal Configuration"
+      },
+      {
+        "navstr": ": 112 MPI ranks  1 OpenMP thread per rank And (NCORE = 16)"
+      }
+    ]
+  ],
+  "Performance Visualization [#performance-visualization]": [
+    {
+      "p": [
+        "The chart below illustrates the performance of GROMACS with different MPI and OpenMP configurations on a single node:"
+      ]
+    },
+    {
+      "p": [
+        ""
+      ]
+    }
+  ],
+  "Multi-Node Scaling Results [#multi-node-scaling-results]": [
+    {
+      "p": [
+        "Using the optimal configuration (112 MPI ranks  1 OpenMP thread), we tested strong scaling from 1 to 16 nodes:"
+      ]
+    },
+    {
+      "table": [
+        [
+          "Nodes",
+          "ntasks",
+          "ntasks_per_node",
+          "cpus_per_task",
+          "WallTime_Result(s)",
+          "Speedup"
+        ],
+        [
+          "1",
+          "112",
+          "112",
+          "1",
+          "1886.423",
+          "1.00"
+        ],
+        [
+          "2",
+          "224",
+          "112",
+          "1",
+          "1000.318",
+          "1.89"
+        ],
+        [
+          "4",
+          "448",
+          "112",
+          "1",
+          "533.07",
+          "3.54"
+        ],
+        [
+          "8",
+          "896",
+          "112",
+          "1",
+          "327.337",
+          "5.76"
+        ],
+        [
+          "16",
+          "1792",
+          "112",
+          "1",
+          "222.061",
+          "8.49"
+        ]
+      ]
+    }
+  ],
+  "Multi-Node Performance Visualization [#multi-node-performance-visualization]": [
+    {
+      "p": [
+        "The chart below shows the scaling performance across multiple nodes:"
+      ]
+    },
+    {
+      "p": [
+        ""
+      ]
+    },
+    {
+      "p": [
+        "This benchmark shows consistent scaling with increasing node count. While not achieving perfect linear speedup, it reaches over 8 speedup at 16 nodes, indicating efficient parallelization. The drop in parallel efficiency beyond 8 nodes suggests some communication or load imbalance overhead, but the overall scalability remains solid."
+      ]
+    },
+    [
+      {
+        "navstr": "To visualize the "
+      },
+      {
+        "em": "VASP output"
+      },
+      {
+        "navstr": ", you can use the following command:"
+      }
+    ],
+    {
+      "code-block": [
+        {
+          "span": "module load EB/apps ASE/3.24.0-gfbf-2024a"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "ase gui CONTCAR"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "p": [
+        "The output shown below was obtained from a run using 16 nodes and 112 MPI processes:"
+      ]
+    },
+    {
+      "p": [
+        ""
+      ]
+    }
+  ],
+  "page_text": "General-Purpose Partition Applications\n\nVASP [#vasp]\n\nOverview [#overview]\n\nThe Vienna Ab initio Simulation Package, better known as VASP, is a package written primarily in Fortran for performing ab initio quantum mechanical calculations using either Vanderbilt pseudopotentials, or the projector augmented wave method, and a plane wave basis set.\n\nTest Datasets [#test-datasets]\n\nIn our performance evaluation, we used the following input dataset:\n\n\t*  Si256_VJT_HSE06\nDataset characteristics:\n\n\t*  Vacancy in Si ( 5200 3)\n\t*  255 Si atoms (1020 e)\n\t*  DFT/HF-hybrid functional\n\t*  Conjugate gradient\n\nTest Case: Si256_VJT_HSE06 [#test-case-si256_vjt_hse06]\n\nSample Job Script [#sample-job-script]\n\nBelow is a sample job script for running VASP with the Si256_VJT_HSE06 input file:\n\n```\n #!/bin/bash  \n  \n  #SBATCH --job-name=vasp_run  \n  #SBATCH --nodes=1  \n  #SBATCH --ntasks-per-node=112  # Number of MPI ranks per node  \n  #SBATCH --cpus-per-task=1     # Number of OpenMP threads per MPI rank  \n  #SBATCH --time=02:00:00  \n  #SBATCH --output=vasp_out.out  \n  #SBATCH --error=vasp_out.err  \n  #SBATCH --account=xxxx        # Specify the account  \n  #SBATCH --partition=gpp       # Running on the GPP partition  \n  #SBATCH --qos=xxxxx           # Define the appropriate QoS  \n  \n  # Load required modules  \n module purge \n module load intel impi mkl vasp/6.5.1 \n  \n  # Set environment variables  \n  export   SRUN_CPUS_PER_TASK = $SLURM_CPUS_PER_TASK  \n  \n  # Run VASP simulation  \n srun vasp_std \n  \n\n```\n\nSingle Node Performance Results [#single-node-performance-results]\n\nThe table below shows performance results for different  MPI rank  OpenMP thread  configurations on a single GPP node (112 cores total). Lower values of WallTime(s) indicate better performance.\n\n<table>\n\tNodes | ntasks_per_node | cpus_per_task | WallTime_Result(s)\n\t1 | 16 | 7 | 5348.744\n\t1 | 28 | 4 | 2751.967\n\t1 | 56 | 2 | 2319.294\n\t\u00f0\u009f\u008f\u00861 | 112 | 1 | 1886.423\n</table>\n\nOptimal Configuration : 112 MPI ranks  1 OpenMP thread per rank And (NCORE = 16)\n\nPerformance Visualization [#performance-visualization]\n\nThe chart below illustrates the performance of GROMACS with different MPI and OpenMP configurations on a single node:\n\nMulti-Node Scaling Results [#multi-node-scaling-results]\n\nUsing the optimal configuration (112 MPI ranks  1 OpenMP thread), we tested strong scaling from 1 to 16 nodes:\n\n<table>\n\tNodes | ntasks | ntasks_per_node | cpus_per_task | WallTime_Result(s) | Speedup\n\t1 | 112 | 112 | 1 | 1886.423 | 1.00\n\t2 | 224 | 112 | 1 | 1000.318 | 1.89\n\t4 | 448 | 112 | 1 | 533.07 | 3.54\n\t8 | 896 | 112 | 1 | 327.337 | 5.76\n\t16 | 1792 | 112 | 1 | 222.061 | 8.49\n</table>\n\nMulti-Node Performance Visualization [#multi-node-performance-visualization]\n\nThe chart below shows the scaling performance across multiple nodes:\n\nThis benchmark shows consistent scaling with increasing node count. While not achieving perfect linear speedup, it reaches over 8 speedup at 16 nodes, indicating efficient parallelization. The drop in parallel efficiency beyond 8 nodes suggests some communication or load imbalance overhead, but the overall scalability remains solid.\nTo visualize the  VASP output , you can use the following command:\n\n```\n module load EB/apps ASE/3.24.0-gfbf-2024a \n ase gui CONTCAR \n\n```\n\nThe output shown below was obtained from a run using 16 nodes and 112 MPI processes:"
+}

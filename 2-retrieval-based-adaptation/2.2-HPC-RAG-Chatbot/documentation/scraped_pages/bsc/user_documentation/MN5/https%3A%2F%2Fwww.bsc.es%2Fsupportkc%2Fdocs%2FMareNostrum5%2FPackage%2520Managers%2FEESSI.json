@@ -1,0 +1,496 @@
+{
+  "MareNostrum 5 (mn5)": [],
+  "EESSI [#eessi]": [
+    [
+      {
+        "em": "EESSI"
+      },
+      {
+        "navstr": " (European Environment for Scientific Software Installations) is a collaborative project aimed at providing a unified, high-performance scientific software stack for HPC systems. The project\nemphasizes performance, automation, reproducibility and cross-site collaboration and it supports multiple CPU architectures and Linux distributions. "
+      }
+    ]
+  ],
+  "EESSI Setup [#eessi-setup]": [
+    {
+      "p": [
+        "We have deployed the EESSI repository version 2025.06 on an internal virtual machine (VM). To keep the software stack up-to-date, a daily rsync synchronizes the content from this VM to transfer1 (Storage5)."
+      ]
+    },
+    [
+      {
+        "navstr": "The environment modules are configured to point to "
+      },
+      {
+        "code-inline": "/cvmfs/software.eessi.io"
+      },
+      {
+        "navstr": ". To handle this, we have created a symbolic link from "
+      },
+      {
+        "code-inline": "/cvmfs/software.eessi.io"
+      },
+      {
+        "navstr": " to "
+      },
+      {
+        "code-inline": "/gpfs/apps/EESSI"
+      },
+      {
+        "navstr": " on the HPC system, ensuring smooth access to the software installations."
+      }
+    ]
+  ],
+  "Modules usage [#modules-usage]": [],
+  "Step 1: Load EESSI mode [#step-1-load-eessi-mode]": [
+    {
+      "p": [
+        "Before accessing any software installed via EESSI, load the EESSI module by running the following command:"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "module load eessi"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    }
+  ],
+  "Step 2: Partition-Based Modules [#step-2-partition-based-modules]": [
+    {
+      "p": [
+        "Depending on the partition, different module paths are used:"
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "p": [
+                "GPP partition (glogin nodes 1-4): Modules are loaded from the CPU-only path: "
+              ]
+            },
+            {
+              "p": [
+                {
+                  "navstr": " "
+                },
+                {
+                  "code-inline": "/gpfs/apps/EESSI/versions/2023.06/software/linux/x86_64/intel/sapphirerapids/modules/all"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                "ACC partition (alogin nodes 1-4): The same CPU-only modules are also loaded from there. Additionally, since EESSI detects the presence of H100 GPUs, it loads extra GPU-optimized modules from: "
+              ]
+            },
+            {
+              "p": [
+                {
+                  "navstr": " "
+                },
+                {
+                  "code-inline": "/gpfs/apps/EESSI/versions/2023.06/software/linux/x86_64/intel/sapphirerapids/accel/nvidia/cc90/modules/all"
+                },
+                {
+                  "navstr": " "
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "p": [
+        "Currently, only a limited number of modules are available for this GPU architecture, but the EESSI project is actively working to expand support."
+      ]
+    }
+  ],
+  "Step 3: Loading Specific Modules [#step-3-loading-specific-modules]": [
+    {
+      "p": [
+        "EESSI uses EasyBuild to compile and manage its software stack. As a result, the module naming and organization follow the same conventions as EasyBuild. "
+      ]
+    },
+    [
+      {
+        "navstr": "The naming convention follows the pattern "
+      },
+      {
+        "code-inline": "<name>/<version>"
+      },
+      {
+        "navstr": " . When invoked by "
+      },
+      {
+        "code-inline": "name"
+      },
+      {
+        "navstr": " alone, the default module version is loaded, typically the most recent stable and recommended. So always specify both the software name and its version to ensure the correct module is loaded."
+      }
+    ],
+    [
+      {
+        "navstr": "Invoking by "
+      },
+      {
+        "code-inline": "name/version"
+      },
+      {
+        "navstr": " loads the specified version of the application. An example is shown below:"
+      }
+    ],
+    {
+      "code-block": [
+        {
+          "span": "module load GROMACS/2024.1-foss-2023b"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "navstr": "If you  use the softwares name only like "
+            },
+            {
+              "em": "(module load GROMACS)"
+            },
+            {
+              "navstr": ", the default version will be loaded which is normally the default module installed in the system, which may not be the one you intend to use."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "p": [
+        "The commonly used commands for modules include the following:"
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "p": [
+                "List all available modules:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "module avail / module av"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            },
+            {
+              "p": [
+                {
+                  "navstr": "The command "
+                },
+                {
+                  "code-inline": "module avail"
+                },
+                {
+                  "navstr": " shows all modules provided by EESSI, plus any additional modules that are already set up by the partition environment."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                "Load one or more modules:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "module load "
+                },
+                {
+                  "span": "{"
+                },
+                {
+                  "span": "module1-name/version"
+                },
+                {
+                  "span": "}"
+                },
+                {
+                  "span": " "
+                },
+                {
+                  "span": "{"
+                },
+                {
+                  "span": "module2-name/version"
+                },
+                {
+                  "span": "}"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            },
+            {
+              "div-alert": [
+                {
+                  "div": [
+                    {
+                      "span": ""
+                    },
+                    {
+                      "navstr": "REMARK"
+                    }
+                  ]
+                },
+                {
+                  "div": [
+                    {
+                      "list": [
+                        {
+                          "li": [
+                            {
+                              "navstr": "It will set the necessary environment variables for the selected modules."
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                "Unload one or more modules: "
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "module unload "
+                },
+                {
+                  "span": "{"
+                },
+                {
+                  "span": "module1-name/version"
+                },
+                {
+                  "span": "}"
+                },
+                {
+                  "span": " "
+                },
+                {
+                  "span": "{"
+                },
+                {
+                  "span": "module2-name/version"
+                },
+                {
+                  "span": "}"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            },
+            {
+              "div-alert": [
+                {
+                  "div": [
+                    {
+                      "span": ""
+                    },
+                    {
+                      "navstr": "REMARK"
+                    }
+                  ]
+                },
+                {
+                  "div": [
+                    {
+                      "list": [
+                        {
+                          "li": [
+                            {
+                              "navstr": "It will undo any environment modifications applied during the loading of the chosen modules."
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                "Display all loaded modules:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "module list"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                "Remove/unload all loaded modules:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "module purge"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                "Swap out a currently loaded module (module1) with another one (module2):"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "module switch "
+                },
+                {
+                  "span": "{"
+                },
+                {
+                  "span": "module1"
+                },
+                {
+                  "span": "}"
+                },
+                {
+                  "span": " "
+                },
+                {
+                  "span": "{"
+                },
+                {
+                  "span": "module2"
+                },
+                {
+                  "span": "}"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            },
+            {
+              "div-alert": [
+                {
+                  "div": [
+                    {
+                      "span": ""
+                    },
+                    {
+                      "navstr": "note"
+                    }
+                  ]
+                },
+                {
+                  "div": [
+                    {
+                      "list": [
+                        {
+                          "li": [
+                            {
+                              "navstr": "This can be handy, for instance, when testing multiple versions of the same software."
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "p": [
+        "For more detailed instructions on using modules , you can refer to the module(1) manpage for more detailed information or use the command:"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "module "
+        },
+        {
+          "span": "help"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    [
+      {
+        "navstr": "Don't hesitate to "
+      },
+      {
+        "link": "contact us[/supportkc/FAQ#howwhen-may-i-contact-support-team]"
+      },
+      {
+        "navstr": " for additional software information;\nwe will gladly assist you with the installation process."
+      }
+    ]
+  ],
+  "page_text": "MareNostrum 5 (mn5)\n\nEESSI [#eessi]\n\nEESSI  (European Environment for Scientific Software Installations) is a collaborative project aimed at providing a unified, high-performance scientific software stack for HPC systems. The project\nemphasizes performance, automation, reproducibility and cross-site collaboration and it supports multiple CPU architectures and Linux distributions.\n\nEESSI Setup [#eessi-setup]\n\nWe have deployed the EESSI repository version 2025.06 on an internal virtual machine (VM). To keep the software stack up-to-date, a daily rsync synchronizes the content from this VM to transfer1 (Storage5).\nThe environment modules are configured to point to   ``` /cvmfs/software.eessi.io ```  . To handle this, we have created a symbolic link from   ``` /cvmfs/software.eessi.io ```   to   ``` /gpfs/apps/EESSI ```   on the HPC system, ensuring smooth access to the software installations.\n\nModules usage [#modules-usage]\n\nStep 1: Load EESSI mode [#step-1-load-eessi-mode]\n\nBefore accessing any software installed via EESSI, load the EESSI module by running the following command:\n\n```\n module load eessi \n\n```\n\nStep 2: Partition-Based Modules [#step-2-partition-based-modules]\n\nDepending on the partition, different module paths are used:\n\n\t*  GPP partition (glogin nodes 1-4): Modules are loaded from the CPU-only path:   ``` /gpfs/apps/EESSI/versions/2023.06/software/linux/x86_64/intel/sapphirerapids/modules/all ```\n\t*  ACC partition (alogin nodes 1-4): The same CPU-only modules are also loaded from there. Additionally, since EESSI detects the presence of H100 GPUs, it loads extra GPU-optimized modules from:   ``` /gpfs/apps/EESSI/versions/2023.06/software/linux/x86_64/intel/sapphirerapids/accel/nvidia/cc90/modules/all ```\nCurrently, only a limited number of modules are available for this GPU architecture, but the EESSI project is actively working to expand support.\n\nStep 3: Loading Specific Modules [#step-3-loading-specific-modules]\n\nEESSI uses EasyBuild to compile and manage its software stack. As a result, the module naming and organization follow the same conventions as EasyBuild. \nThe naming convention follows the pattern   ``` <name>/<version> ```   . When invoked by   ``` name ```   alone, the default module version is loaded, typically the most recent stable and recommended. So always specify both the software name and its version to ensure the correct module is loaded.\nInvoking by   ``` name/version ```   loads the specified version of the application. An example is shown below:\n\n```\n module load GROMACS/2024.1-foss-2023b \n\n```\n\n\t*  If you  use the softwares name only like (module load GROMACS), the default version will be loaded which is normally the default module installed in the system, which may not be the one you intend to use.\nThe commonly used commands for modules include the following:\n\n\t*  List all available modules:\n```\n module avail / module av \n```\nThe command  ``` module avail ```  shows all modules provided by EESSI, plus any additional modules that are already set up by the partition environment.\n\t*  Load one or more modules:\n```\n module load  { module1-name/version }   { module2-name/version } \n```\n!IMPORTANT! REMARK \n\t*  It will set the necessary environment variables for the selected modules.\n\t*  Unload one or more modules: \n```\n module unload  { module1-name/version }   { module2-name/version } \n```\n!IMPORTANT! REMARK \n\t*  It will undo any environment modifications applied during the loading of the chosen modules.\n\t*  Display all loaded modules:\n```\n module list \n```\n\t*  Remove/unload all loaded modules:\n```\n module purge \n```\n\t*  Swap out a currently loaded module (module1) with another one (module2):\n```\n module switch  { module1 }   { module2 } \n```\n!IMPORTANT! note \n\t*  This can be handy, for instance, when testing multiple versions of the same software.\nFor more detailed instructions on using modules , you can refer to the module(1) manpage for more detailed information or use the command:\n\n```\n module  help \n\n```\n\nDon't hesitate to  <link>contact us[/supportkc/FAQ#howwhen-may-i-contact-support-team]</link>  for additional software information;\nwe will gladly assist you with the installation process."
+}

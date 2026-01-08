@@ -1,0 +1,440 @@
+{
+  "MareNostrum 5 (mn5)": [],
+  "System overview [#system-overview]": [
+    [
+      {
+        "em": "MareNostrum 5 (mn5)"
+      },
+      {
+        "navstr": " is a pre-exascale EuroHPC supercomputer supplied by Bull SAS that\ncombines Lenovo ThinkSystem SD650 V3 and Eviden BullSequana XH3000 architectures,\nproviding "
+      },
+      {
+        "em": "two partitions"
+      },
+      {
+        "navstr": " with different technical characteristics."
+      }
+    ]
+  ],
+  "MareNostrum 5 (mn5) GPP (General Purpose Partition) [#marenostrum-5-gpp-general-purpose-partition]": [
+    {
+      "p": [
+        "The MareNostrum 5 (mn5) GPP, a general-purpose system,  houses 6,408 nodes based on\nIntel Sapphire Rapids (4th Generation Intel Xeon Scalable Processors), along\nwith an additional 72 nodes featuring Intel Sapphire Rapids HBM (High Bandwidth Memory)."
+      ]
+    },
+    {
+      "p": [
+        "This configuration results in a total count of 726,880 processor cores and 1.75PB of main memory,\nas arranged in the table below:"
+      ]
+    },
+    [
+      {
+        "div": [
+          {
+            "span": ""
+          },
+          {
+            "navstr": "Caution"
+          }
+        ]
+      },
+      {
+        "div": [
+          {
+            "p": [
+              "In every node, there's a small amount of memory reserved for the operating system and GPFS, so there are limits at a Slurm level of how much memory is assigned to every core in a job, which can be see in the last column of the table below."
+            ]
+          }
+        ]
+      }
+    ],
+    {
+      "table": [
+        [
+          "Node type",
+          "Node count",
+          "Cores per node",
+          "Main memory per node",
+          "Usable memory per core"
+        ],
+        [
+          "GPP",
+          "6,192",
+          "112",
+          "256 GiB",
+          "2 GB"
+        ],
+        [
+          "GPP-HighMem",
+          "216",
+          "112",
+          "1,024 GiB",
+          "9 GB"
+        ],
+        [
+          "GPP-Data",
+          "10",
+          "112",
+          "2,048 GiB",
+          "18 GB"
+        ],
+        [
+          "GPP-HBM",
+          "72",
+          "112",
+          "128 GiB",
+          "1 GB"
+        ]
+      ]
+    },
+    [
+      {
+        "em": "GPP"
+      },
+      {
+        "navstr": ", "
+      },
+      {
+        "em": "GPP-HighMem"
+      },
+      {
+        "navstr": " and "
+      },
+      {
+        "em": "GPP-Data"
+      },
+      {
+        "navstr": " nodes are mainly equipped with the following:"
+      }
+    ],
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "em": "GPP, GPP-HighMem:"
+            },
+            {
+              "sublist": [
+                "",
+                {
+                  "list": [
+                    {
+                      "li": [
+                        {
+                          "navstr": "2x Intel Xeon Platinum 8480+ 56C 2GHz"
+                        }
+                      ]
+                    },
+                    {
+                      "li": [
+                        {
+                          "navstr": "16x DIMM 16GB 4800MHz DDR5 "
+                        },
+                        {
+                          "em": "(GPP)"
+                        }
+                      ]
+                    },
+                    {
+                      "li": [
+                        {
+                          "navstr": "16x DIMM 64GB 4800MHz DDR5 "
+                        },
+                        {
+                          "em": "(GPP-HighMem)"
+                        }
+                      ]
+                    },
+                    {
+                      "li": [
+                        {
+                          "navstr": "960GB NVMe local storage"
+                        }
+                      ]
+                    },
+                    {
+                      "li": [
+                        {
+                          "navstr": "ConnectX-7 NDR200 InfiniBand (shared by two nodes, "
+                        },
+                        {
+                          "em": "100Gb/s bandwidth per node"
+                        },
+                        {
+                          "navstr": ")"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "em": "GPP-Data:"
+            },
+            {
+              "sublist": [
+                "",
+                {
+                  "list": [
+                    {
+                      "li": [
+                        {
+                          "navstr": "2x Intel Xeon Platinum 8480+ 56C 2GHz"
+                        }
+                      ]
+                    },
+                    {
+                      "li": [
+                        {
+                          "navstr": "32x DIMM 64GB 4800MHz DDR5"
+                        }
+                      ]
+                    },
+                    {
+                      "li": [
+                        {
+                          "navstr": "960GB NVMe local storage"
+                        }
+                      ]
+                    },
+                    {
+                      "li": [
+                        {
+                          "navstr": "ConnectX-7 NDR200 InfiniBand ("
+                        },
+                        {
+                          "em": "200Gb/s bandwidth per node"
+                        },
+                        {
+                          "navstr": ")"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    [
+      {
+        "div": [
+          {
+            "span": ""
+          },
+          {
+            "navstr": "Information"
+          }
+        ]
+      },
+      {
+        "div": [
+          {
+            "p": [
+              "Memory units are written as \"GB\" for simplicity, but they are in fact GiB, a GPP node has 263812180 kB of memory."
+            ]
+          }
+        ]
+      }
+    ]
+  ],
+  "Underlying topology of a GPP node [#underlying-topology-of-a-gpp-node]": [
+    {
+      "p": [
+        ""
+      ]
+    },
+    [
+      {
+        "navstr": "Additionally, "
+      },
+      {
+        "em": "GPP-HBM"
+      },
+      {
+        "navstr": " nodes are provided with:"
+      }
+    ],
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "navstr": "2x Intel Xeon CPU Max 9480 56C 1.9GHz"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "8x Die 16GB 3200MHz HBM2"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "960GB NVMe local storage"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "ConnectX-7 NDR200 InfiniBand (shared by two nodes, "
+            },
+            {
+              "em": "100Gb/s bandwidth per node"
+            },
+            {
+              "navstr": ")"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "Underlying topology of a GPP-HBM node [#underlying-topology-of-a-gpp-hbm-node]": [
+    {
+      "p": [
+        ""
+      ]
+    }
+  ],
+  "MareNostrum 5 (mn5) ACC (Accelerated Partition) [#marenostrum-5-acc-accelerated-partition]": [
+    {
+      "p": [
+        "The MareNostrum 5 (mn5) ACC accelerated block comprises 1,120 nodes based on\nIntel Xeon Sapphire Rapids processors and NVIDIA Hopper GPUs, offering a total (CPUs + GPUs) of\n680,960 compute units."
+      ]
+    },
+    [
+      {
+        "em": "ACC nodes"
+      },
+      {
+        "navstr": " are chiefly equipped with the following:"
+      }
+    ],
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "navstr": "2x Intel Xeon Platinum 8460Y+ 40C 2GHz ("
+            },
+            {
+              "em": "80 cores per node"
+            },
+            {
+              "navstr": ")"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "4x NVIDIA Hopper H100 64GB HBM2"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "16x DIMM 32GB 4800MHz DDR5 ("
+            },
+            {
+              "em": "512GB main memory per node"
+            },
+            {
+              "navstr": ", 6.25GB usable per core)"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "480GB NVMe local storage"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "4x ConnectX-7 NDR200 InfiniBand ("
+            },
+            {
+              "em": "800Gb/s bandwidth per node"
+            },
+            {
+              "navstr": ")"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "Underlying topology of an ACC node [#underlying-topology-of-an-acc-node]": [
+    {
+      "p": [
+        ""
+      ]
+    }
+  ],
+  "Infiniband connection [#infiniband-connection]": [
+    {
+      "p": [
+        "The MareNostrum 5 (mn5) infiniband topology is a three-layer fat-tree with a total of 324 switches (model QM9790). It has an implementation of 3 GPP islands, 1 storage island and 7 ACC islands. The layer levels are as follows:"
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "p": [
+                "Layer 1: the switches that are directed to the nodes"
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                "Layer 2: connects the node switches to the switch cores"
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                "Layer 3: the core switches"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "p": [
+        ""
+      ]
+    },
+    {
+      "p": [
+        "There are two types of configuration: advanced routing and adaptive routing. Up/Down routing with fault tolerance is used."
+      ]
+    }
+  ],
+  "page_text": "MareNostrum 5 (mn5)\n\nSystem overview [#system-overview]\n\nMareNostrum 5 (mn5)  is a pre-exascale EuroHPC supercomputer supplied by Bull SAS that\ncombines Lenovo ThinkSystem SD650 V3 and Eviden BullSequana XH3000 architectures,\nproviding  two partitions  with different technical characteristics.\n\nMareNostrum 5 (mn5) GPP (General Purpose Partition) [#marenostrum-5-gpp-general-purpose-partition]\n\nThe MareNostrum 5 (mn5) GPP, a general-purpose system,  houses 6,408 nodes based on\nIntel Sapphire Rapids (4th Generation Intel Xeon Scalable Processors), along\nwith an additional 72 nodes featuring Intel Sapphire Rapids HBM (High Bandwidth Memory).\nThis configuration results in a total count of 726,880 processor cores and 1.75PB of main memory,\nas arranged in the table below:\nCaution In every node, there's a small amount of memory reserved for the operating system and GPFS, so there are limits at a Slurm level of how much memory is assigned to every core in a job, which can be see in the last column of the table below.\n\n<table>\n\tNode type | Node count | Cores per node | Main memory per node | Usable memory per core\n\tGPP | 6,192 | 112 | 256 GiB | 2 GB\n\tGPP-HighMem | 216 | 112 | 1,024 GiB | 9 GB\n\tGPP-Data | 10 | 112 | 2,048 GiB | 18 GB\n\tGPP-HBM | 72 | 112 | 128 GiB | 1 GB\n</table>\n\nGPP ,  GPP-HighMem  and  GPP-Data  nodes are mainly equipped with the following:\n\n\t*  GPP, GPP-HighMem:\n\t\t**  2x Intel Xeon Platinum 8480+ 56C 2GHz\n\t\t**  16x DIMM 16GB 4800MHz DDR5 \t(GPP)\n\t\t**  16x DIMM 64GB 4800MHz DDR5 \t(GPP-HighMem)\n\t\t**  960GB NVMe local storage\n\t\t**  ConnectX-7 NDR200 InfiniBand (shared by two nodes, \t100Gb/s bandwidth per node\t)\n\t*  GPP-Data:\n\t\t**  2x Intel Xeon Platinum 8480+ 56C 2GHz\n\t\t**  32x DIMM 64GB 4800MHz DDR5\n\t\t**  960GB NVMe local storage\n\t\t**  ConnectX-7 NDR200 InfiniBand (\t200Gb/s bandwidth per node\t)\nInformation Memory units are written as \"GB\" for simplicity, but they are in fact GiB, a GPP node has 263812180 kB of memory.\n\nUnderlying topology of a GPP node [#underlying-topology-of-a-gpp-node]\n\nAdditionally,  GPP-HBM  nodes are provided with:\n\n\t*  2x Intel Xeon CPU Max 9480 56C 1.9GHz\n\t*  8x Die 16GB 3200MHz HBM2\n\t*  960GB NVMe local storage\n\t*  ConnectX-7 NDR200 InfiniBand (shared by two nodes, 100Gb/s bandwidth per node)\n\nUnderlying topology of a GPP-HBM node [#underlying-topology-of-a-gpp-hbm-node]\n\nMareNostrum 5 (mn5) ACC (Accelerated Partition) [#marenostrum-5-acc-accelerated-partition]\n\nThe MareNostrum 5 (mn5) ACC accelerated block comprises 1,120 nodes based on\nIntel Xeon Sapphire Rapids processors and NVIDIA Hopper GPUs, offering a total (CPUs + GPUs) of\n680,960 compute units.\nACC nodes  are chiefly equipped with the following:\n\n\t*  2x Intel Xeon Platinum 8460Y+ 40C 2GHz (80 cores per node)\n\t*  4x NVIDIA Hopper H100 64GB HBM2\n\t*  16x DIMM 32GB 4800MHz DDR5 (512GB main memory per node, 6.25GB usable per core)\n\t*  480GB NVMe local storage\n\t*  4x ConnectX-7 NDR200 InfiniBand (800Gb/s bandwidth per node)\n\nUnderlying topology of an ACC node [#underlying-topology-of-an-acc-node]\n\nInfiniband connection [#infiniband-connection]\n\nThe MareNostrum 5 (mn5) infiniband topology is a three-layer fat-tree with a total of 324 switches (model QM9790). It has an implementation of 3 GPP islands, 1 storage island and 7 ACC islands. The layer levels are as follows:\n\n\t*  Layer 1: the switches that are directed to the nodes\n\t*  Layer 2: connects the node switches to the switch cores\n\t*  Layer 3: the core switches\n\nThere are two types of configuration: advanced routing and adaptive routing. Up/Down routing with fault tolerance is used."
+}

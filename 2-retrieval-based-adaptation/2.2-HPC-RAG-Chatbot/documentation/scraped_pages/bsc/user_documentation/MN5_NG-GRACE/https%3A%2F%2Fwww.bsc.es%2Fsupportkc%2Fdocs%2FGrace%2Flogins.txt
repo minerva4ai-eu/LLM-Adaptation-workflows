@@ -1,0 +1,78 @@
+NG-GRACE
+
+IMPORTANT Please be aware that accounts are designated for personal and non-transferable use. If the project requires access
+from someone else or an increase in allocated resources, the project manager is responsible for making such requests.
+
+Logging in [#logging-in]
+
+You can connect to NG-GRACE using the  <link>Public login nodes[#public-login-nodes]</link> . All connections must be
+done through  SSH (Secure SHell) , for example:
+
+```
+ mylaptop$ >   ssh   { username } @grace1.bsc.es 
+
+```
+
+Public login nodes [#public-login-nodes]
+
+```
+ grace1.bsc.es 
+ grace2.bsc.es 
+
+```
+
+```
+ transfer1.bsc.es 
+ transfer2.bsc.es 
+ transfer3.bsc.es 
+ transfer4.bsc.es 
+
+```
+
+info 
+	*  Equivalents to the preceding dt01.bsc.es in MareNostrum 4
+
+Extra (restricted) login node [#extra-restricted-login-node]
+
+```
+ grace4.bsc.es 
+
+```
+
+info 
+	*  Restricted to BSC staff only
+	*  Accessible only from the BSC internal network or the Virtual Private Network (VPN)
+	*  Provided with outbound internet connectivity
+
+Accessing from/to the outside [#accessing-fromto-the-outside]
+
+The login nodes are the only nodes accessible from external networks, and  no connections from the cluster
+to the outside world are permitted  for security reasons.
+IMPORTANT All file transfers from/to the outside must be executed from your local machine
+and not within the cluster.
+
+Examples [#examples]
+
+	*  Copying files or directories from NG-GRACE to an external machine:
+```
+ mylaptop$> scp -r {username}@transfer1.bsc.es:"NG_GRACE_SOURCE_dir" "mylaptop_DEST_dir" 
+```
+	*  Copying files or directories from an external machine to NG-GRACE:
+```
+ mylaptop$> scp -r "mylaptop_SOURCE_dir" {username}@transfer1.bsc.es:"NG_GRACE_DEST_dir" 
+```
+
+Password change [#password-change]
+
+IMPORTANT For security reasons, you must change the first password.
+To change the password:
+
+	*  Log in to the transfer1 machine (use the same username and password as in the cluster):
+```
+ mylaptop$> ssh {username}@transfer1.bsc.es 
+```
+	*  Run the passwd command and set a new password:
+```
+ transfer1$> passwd 
+```
+	*  The new password should become effective about 5 minutes after the change.

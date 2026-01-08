@@ -1,0 +1,1591 @@
+{
+  "GREASY User Guide": [],
+  "Introduction [#introduction]": [
+    {
+      "p": [
+        "Greasy is a tool designed to make easier the deployment of\nembarrassingly parallel simulations in any environment. It is able to\nrun in parallel a list of different tasks, schedule them and run them\nusing the available resources. It is the perfect tool to use, for\nexample, when your application is a serial program, and you need to run\na large number of instances with different parameters. Greasy packs all\nthese separate runs and uses the resources granted to run as many tasks\nas possible in parallel. As this tasks finish, Greasy will continue\nstarting the tasks that were waiting for resources."
+      ]
+    },
+    {
+      "p": [
+        "Since one of the main principles of Greasy is to keep it simple for the\nuser, the list of tasks is just that: a list of tasks in a text file.\nThen, each line in the file becomes a task to be run by Greasy. It is\nable to manage dependencies between tasks, or to rerun a task in case of\nfailure if desired."
+      ]
+    },
+    {
+      "p": [
+        "Greasy can be easily configured by default with a configuration file,\nand can be also customized for each particular execution using\nenvironment variables. It also provides a log system where all greasy\nactions will be recorded to keep track of what is the progress of your\nrun."
+      ]
+    }
+  ],
+  "Installation [#installation]": [],
+  "How to install Greasy [#howtoinstallgreasy]": [
+    {
+      "p": [
+        "Greasy can be installed in any Linux machine or cluster. However,\nadditional requirements may be necessary depending on the features\ndesired:"
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "navstr": "SLURM: If available, Greasy can use it to spawn tasks to remote\nnodes inside a job."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "SSH: If available, Greasy can use it to spawn tasks to remote nodes."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "MPI: If available, Greasy comes with an engine working over MPI that\nmay be used to run the tasks in a cluster."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "p": [
+        "If none of these packages is available and usable, Greasy will only be\nable to run tasks using the local node. The standard installation\nprocedure is:"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "tar xvzf greasy-X.Y.tar.gz"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "cd greasy-X.Y"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "./configure --prefix=<path-to-greasy-installation-dir>"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "make"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "make install"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "p": [
+        "Additional configuration options may be specified to configure in order\nto enable the additional engines to the greasy runtime. See ./configure\n--help for details."
+      ]
+    }
+  ],
+  "Installation structure [#installationstructure]": [
+    [
+      {
+        "navstr": "We will call GREASY"
+      },
+      {
+        "navstr": ""
+      },
+      {
+        "navstr": "_"
+      },
+      {
+        "navstr": ""
+      },
+      {
+        "navstr": "HOME to the root directory of the installation.\nOnce installed, a Greasy installation will contain the following files\nunder this directory structure:"
+      }
+    ],
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "p": [
+                {
+                  "em": "bin"
+                },
+                {
+                  "navstr": "/"
+                }
+              ]
+            },
+            {
+              "sublist": [
+                "",
+                {
+                  "list": [
+                    {
+                      "li": [
+                        {
+                          "em": "greasy"
+                        },
+                        {
+                          "navstr": ": The program wrapper that runs greasy."
+                        }
+                      ]
+                    },
+                    {
+                      "li": [
+                        {
+                          "em": "greasybin"
+                        },
+                        {
+                          "navstr": ": The actual binary. It must not be called\ndirectly, but from the wrapper greasy."
+                        }
+                      ]
+                    },
+                    {
+                      "li": [
+                        {
+                          "em": "greasycolorlog"
+                        },
+                        {
+                          "navstr": ": Utility script to give some color to the\ngreasy logfiles."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                {
+                  "em": "etc"
+                },
+                {
+                  "navstr": "/"
+                }
+              ]
+            },
+            {
+              "sublist": [
+                "",
+                {
+                  "list": [
+                    {
+                      "li": [
+                        {
+                          "em": "greasy.conf"
+                        },
+                        {
+                          "navstr": ": Global configuration file."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                {
+                  "em": "doc"
+                },
+                {
+                  "navstr": "/"
+                }
+              ]
+            },
+            {
+              "sublist": [
+                "",
+                {
+                  "list": [
+                    {
+                      "li": [
+                        {
+                          "em": "greasy _ userguide.pdf"
+                        },
+                        {
+                          "navstr": ": This file."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                {
+                  "em": "example"
+                },
+                {
+                  "navstr": "/"
+                }
+              ]
+            },
+            {
+              "sublist": [
+                "",
+                {
+                  "list": [
+                    {
+                      "li": [
+                        {
+                          "em": "bsc _ greasy. * .job"
+                        },
+                        {
+                          "navstr": ": An example of job scripts to submit\nGreasy to the batch system. It is also valid to run Greasy\ninteractively in any machine."
+                        }
+                      ]
+                    },
+                    {
+                      "li": [
+                        {
+                          "em": "short-example.txt"
+                        },
+                        {
+                          "navstr": ": a very short example of task file."
+                        }
+                      ]
+                    },
+                    {
+                      "li": [
+                        {
+                          "em": "example.txt"
+                        },
+                        {
+                          "navstr": ": an example of task file containing both valid\nand invalid tasks."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "Greasy Usage [#greasyusage]": [],
+  "Writing the task file [#writingthetaskfile]": [
+    {
+      "p": [
+        "The task file is the most important element, as here the user defines\nthe tasks to be executed. As mentioned before, each line of the file\nbecomes a task from Greasy's point of view. This way, each line contains\nexactly what you want to execute, for example, the path to the binary\nfollowed by the arguments with the necessary redirections. The line\nnumber corresponds to what we call the task ID. This task ID is useful\nto understand the log file and when dependencies are needed."
+      ]
+    },
+    [
+      {
+        "navstr": "Lines starting with "
+      },
+      {
+        "navstr": ""
+      },
+      {
+        "navstr": "#"
+      },
+      {
+        "navstr": ""
+      },
+      {
+        "navstr": " are treated as comments, and are not processed,\nbut still reserve an ID. That means, for example, if you have the first\nline commented and the second line contains a valid task, then this task\nwill have ID=2. This way, it is easy to use an editor to show the file\nline numbers (ie: vim), and address any task through its task ID just\njumping into the corresponding file line number."
+      }
+    ],
+    [
+      {
+        "navstr": "Working directory is specified at the beginning of the line, preceding\nthe task command and between "
+      },
+      {
+        "navstr": ""
+      },
+      {
+        "navstr": "["
+      },
+      {
+        "navstr": ""
+      },
+      {
+        "navstr": "@ and @"
+      },
+      {
+        "navstr": ""
+      },
+      {
+        "navstr": "]"
+      },
+      {
+        "navstr": ""
+      },
+      {
+        "navstr": ". This syntax allows to execute\nthe task in the directory specified. As an example:"
+      }
+    ],
+    {
+      "code-block": [
+        {
+          "span": "task 1 # executed on the directory which greasy has been launched from"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "[@ /home/user/greasy @] task 2 # executes cd /home/user/greasy && task 2"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    [
+      {
+        "navstr": "Dependencies are specified at the beginning of the line, right before\nthe task and between "
+      },
+      {
+        "em": "[ #"
+      },
+      {
+        "navstr": " and "
+      },
+      {
+        "em": "# ]"
+      },
+      {
+        "navstr": ". All tasks that must end\nbefore the current task must be included here, and more than one task\nmay be included as a dependency. The best way to understand dependency\nsyntax is through an example. This is an example task file with some\ndependencies among tasks:"
+      }
+    ],
+    {
+      "code-block": [
+        {
+          "span": "task 1"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "[# 1 #] task 2"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "[# -2, 2 #] task 3"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "task 4"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "[# 2-4 #] task 5"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "p": [
+        "In this case, tasks 1 and 4 do not have any dependencies. Task 2 depends\non task 1, and task 3 depends on tasks 1 and 2. Note that with the \"-2\"\nwe specify a relative dependency: the parent task is the one 2 lines\nabove, which is task 1. And finally, task 5 depends on tasks 2, 3 and 4.\nIn this case, we specified the dependencies as a range. Remember that\nyou can add more dependencies separating the elements with commas, as in\ntask 3."
+      ]
+    },
+    {
+      "p": [
+        "It is important to point out that only backward dependencies are\nallowed. That means that you can only add dependencies to tasks with ID\nless than the current task ID. In other words, you can only add\ndependencies to tasks defined in previous lines in the task file."
+      ]
+    },
+    {
+      "p": [
+        "In summary, when writing a Greasy task file, just keep in mind these\nsimple rules:"
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "p": [
+                "Each line is a task"
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                {
+                  "navstr": "Lines starting with "
+                },
+                {
+                  "em": "#"
+                },
+                {
+                  "navstr": " are comments."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                "There is a one-to-one correspondence between the file line number\nand the task ID."
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                {
+                  "navstr": "It is possible to specify the working directory for each task with\n"
+                },
+                {
+                  "navstr": ""
+                },
+                {
+                  "navstr": "["
+                },
+                {
+                  "navstr": ""
+                },
+                {
+                  "navstr": "@ \\<path"
+                },
+                {
+                  "navstr": ""
+                },
+                {
+                  "navstr": ">"
+                },
+                {
+                  "navstr": ""
+                },
+                {
+                  "navstr": " @"
+                },
+                {
+                  "navstr": ""
+                },
+                {
+                  "navstr": "]"
+                },
+                {
+                  "navstr": ""
+                },
+                {
+                  "navstr": "."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                {
+                  "navstr": "Use tasks ID to express dependencies at the beginning of the line,\nand between brackets and sharps "
+                },
+                {
+                  "em": "[ #  \\<"
+                },
+                {
+                  "navstr": "list of dependencies goes\nhere"
+                },
+                {
+                  "em": ">   # ]"
+                },
+                {
+                  "navstr": " ."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                "And regarding dependencies, remember:"
+              ]
+            },
+            {
+              "sublist": [
+                "",
+                {
+                  "list": [
+                    {
+                      "li": [
+                        {
+                          "navstr": "Only backward dependencies are allowed."
+                        }
+                      ]
+                    },
+                    {
+                      "li": [
+                        {
+                          "navstr": "Use \",\" to separate dependencies."
+                        }
+                      ]
+                    },
+                    {
+                      "li": [
+                        {
+                          "navstr": "Use \""
+                        },
+                        {
+                          "em": "-"
+                        },
+                        {
+                          "navstr": "\" to express a rank of dependencies. i.e.: "
+                        },
+                        {
+                          "navstr": ""
+                        },
+                        {
+                          "navstr": "["
+                        },
+                        {
+                          "navstr": ""
+                        },
+                        {
+                          "navstr": "#"
+                        },
+                        {
+                          "navstr": ""
+                        },
+                        {
+                          "navstr": " 3--6\n"
+                        },
+                        {
+                          "navstr": ""
+                        },
+                        {
+                          "navstr": "#"
+                        },
+                        {
+                          "navstr": ""
+                        },
+                        {
+                          "navstr": "]"
+                        },
+                        {
+                          "navstr": ""
+                        },
+                        {
+                          "navstr": " means that the current task depends on task 3 though 6\n(including both)."
+                        }
+                      ]
+                    },
+                    {
+                      "li": [
+                        {
+                          "navstr": "Use \""
+                        },
+                        {
+                          "em": "-"
+                        },
+                        {
+                          "navstr": "\" also to express relative dependencies. i.e.: "
+                        },
+                        {
+                          "navstr": ""
+                        },
+                        {
+                          "navstr": "["
+                        },
+                        {
+                          "navstr": ""
+                        },
+                        {
+                          "navstr": "#"
+                        },
+                        {
+                          "navstr": ""
+                        },
+                        {
+                          "navstr": " -1\n"
+                        },
+                        {
+                          "navstr": ""
+                        },
+                        {
+                          "navstr": "#"
+                        },
+                        {
+                          "navstr": ""
+                        },
+                        {
+                          "navstr": "]"
+                        },
+                        {
+                          "navstr": ""
+                        },
+                        {
+                          "navstr": " means that the current task depends on the previous task."
+                        }
+                      ]
+                    },
+                    {
+                      "li": [
+                        {
+                          "navstr": "You can combine \""
+                        },
+                        {
+                          "em": ","
+                        },
+                        {
+                          "navstr": "\" and \"-\" as you want to separate tokens."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                "A reference example (example/example.txt) of the syntax could be the\nfollowing:"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "    # this line is a comment"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "    /bin/sleep 2"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "    # the following task is 4. Tasks IDs 1 and 3 do not exist."
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "    /bin/sleep 4"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "    /bin/sleep 5"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "    /bin/sleep 6"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "    /bin/sleep 7"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "    # the following task will be run after completion of the \"sleep 5\""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "    [# 5 #] /bin/sleep 9"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "    # the following task will be run after completion of the \"sleep 9\""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "    [# -2 #] /bin/sleep 11"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "    # the following task is invalid because tasks 1 and 3 do not exist"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "    [#1-3#] /bin/sleep 13"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "    # the following task will be run after completion of tasks 2, 5, 6 and 7"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "    [#2, 5 - 7 #] /bin/sleep 15"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "    # the following task will be executed on the directory /tmp/scratch"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "    [@ /tmp/scratch @] pwd"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "    # it is possible to combine dependencies and working directory for a task"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "    [@ /tmp/scratch @][# -2 #] echo It works!"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    }
+  ],
+  "Configuring Greasy [#configuringgreasy]": [
+    [
+      {
+        "navstr": "Greasy is configured using two different methods when it is executed:\nthe configuration file and environment variables. It is mandatory to\nhave a valid configuration file with the basic parameters set, and is\nlocated at GREASY"
+      },
+      {
+        "navstr": ""
+      },
+      {
+        "navstr": "_"
+      },
+      {
+        "navstr": ""
+      },
+      {
+        "navstr": "HOME/etc/greasy.conf."
+      }
+    ],
+    {
+      "p": [
+        "In addition to the file, these parameters can be defined or overridden\nby the environment variables. That means that a parameter defined both\nin the configuration file and the environment will take the value of the\nlatter."
+      ]
+    },
+    {
+      "p": [
+        "Here is a brief summary of the different parameters:"
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "p": [
+                {
+                  "em": "GreasyEngine"
+                },
+                {
+                  "navstr": ": Specify the engine to use to schedule and run the\njobs. Default is basic."
+                }
+              ]
+            },
+            {
+              "sublist": [
+                "",
+                {
+                  "list": [
+                    {
+                      "li": [
+                        {
+                          "em": "basic"
+                        },
+                        {
+                          "navstr": ": It is the standard implementation of the engine. It\nonly allows local runs unless ssh or Slurm are available in the\nsystem (See BasicRemoteMethod)."
+                        }
+                      ]
+                    },
+                    {
+                      "li": [
+                        {
+                          "em": "mpi"
+                        },
+                        {
+                          "navstr": ": MPI implementation of the scheduler. Only available if\nMPI is present and enabled at build time. When using this mode,\none cpu will be reserved only for scheduling tasks at runtime."
+                        }
+                      ]
+                    },
+                    {
+                      "li": [
+                        {
+                          "em": "thread"
+                        },
+                        {
+                          "navstr": ": thread implementation for shared memory computers. It\nonly works in a single node."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                {
+                  "em": "BasicRemoteMethod"
+                },
+                {
+                  "navstr": ": Spawn method for the Basic engine. Values are\n"
+                },
+                {
+                  "em": "ssh"
+                },
+                {
+                  "navstr": ", "
+                },
+                {
+                  "em": "srun"
+                },
+                {
+                  "navstr": " or "
+                },
+                {
+                  "em": "none"
+                },
+                {
+                  "navstr": ". If none is set, Basic engine will only\nsupport local runs."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                {
+                  "em": "StrictCheck"
+                },
+                {
+                  "navstr": ": This variable controls whether greasy will continue\nor stop if any error is found in the tasks file. For example, there\ncould be syntax errors or tasks with bad dependencies, etc. In such\ncases greasy can keep on running and execute the rest of valid\ntasks. Of course, these tasks will be marked as invalid and they\nwill be reported as such at the end. Possible values: "
+                },
+                {
+                  "em": "yes"
+                },
+                {
+                  "navstr": " or "
+                },
+                {
+                  "em": "no"
+                },
+                {
+                  "navstr": "."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                {
+                  "em": "MaxRetries"
+                },
+                {
+                  "navstr": ": Maximum number of retries of a task in case of\nfailure. If value is 0 or it is not set, then no retries will be\nattempted if any task fails. Possible values: a number "
+                },
+                {
+                  "navstr": ""
+                },
+                {
+                  "navstr": ">"
+                },
+                {
+                  "navstr": ""
+                },
+                {
+                  "navstr": "= 0."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                {
+                  "em": "LogFile"
+                },
+                {
+                  "navstr": ": Path to the file where the log will be written. If not\nset or empty, the log entries will be printed out to standard error."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                {
+                  "em": "LogLevel"
+                },
+                {
+                  "navstr": ": Verbosity of the log. The higher the number is, the\nmore verbose the output will be. Each level includes the previous\nones. Level 3 is recommended for most cases. Possible values are:"
+                }
+              ]
+            },
+            {
+              "sublist": [
+                "",
+                {
+                  "list": [
+                    {
+                      "li": [
+                        {
+                          "em": "0"
+                        },
+                        {
+                          "navstr": " : Silent mode. No log information will be recorded.."
+                        }
+                      ]
+                    },
+                    {
+                      "li": [
+                        {
+                          "em": "1"
+                        },
+                        {
+                          "navstr": " : Error mode. Only fatal errors will be recorded."
+                        }
+                      ]
+                    },
+                    {
+                      "li": [
+                        {
+                          "em": "2"
+                        },
+                        {
+                          "navstr": " : Warning mode. All errors and warnings will be recorded."
+                        }
+                      ]
+                    },
+                    {
+                      "li": [
+                        {
+                          "em": "3"
+                        },
+                        {
+                          "navstr": " : Information mode. Standard information, warnings and\nerrors will be recorded."
+                        }
+                      ]
+                    },
+                    {
+                      "li": [
+                        {
+                          "em": "4"
+                        },
+                        {
+                          "navstr": " : Debug mode. Information mode + some debug information."
+                        }
+                      ]
+                    },
+                    {
+                      "li": [
+                        {
+                          "em": "5"
+                        },
+                        {
+                          "navstr": " : Developer mode. Debug mode + developer information about\nthe internals of Greasy. Not recommended for normal use."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                {
+                  "em": "Nworkers"
+                },
+                {
+                  "navstr": ": The number of concurrent tasks that will run in\nparallel. It is better if defined using environment, as it is much\nmore flexible across different Greasy executions. At least one\nworker has to be defined in order to run Greasy."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                {
+                  "em": "NodeList"
+                },
+                {
+                  "navstr": ": The list of nodes where Greasy will run tasks for the\nbasic engine. It has to be at least Nworkers nodes separated by\ncommas. If not set, Greasy will run only in the local node. Note\nthat if multiple workers have to run in the same node, that node has\nto be in the list as many times as that number of workers per node.\nFor example, with quad-core nodes, each node in the list should\nappear 4 times."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "p": [
+        "There are some considerations regarding the configuration of Greasy:"
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "navstr": "Greasy has native support for Slurm clusters. If Greasy detects that\nit is running inside a Slurm job, it will automatically set Nworkers\nand NodeList parameters according to the job resources, and will\nredirect the log file to greasy-\\<jobid"
+            },
+            {
+              "navstr": ""
+            },
+            {
+              "navstr": ">"
+            },
+            {
+              "navstr": ""
+            },
+            {
+              "navstr": ".log."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "In order to set any parameter via environment, the name of the\nvariable will be "
+            },
+            {
+              "em": "GREASY _"
+            },
+            {
+              "navstr": " followed by the name of the parameter in\nuppercase. For example, to change the "
+            },
+            {
+              "em": "LogFile"
+            },
+            {
+              "navstr": " parameter, the\ncorresponding environment variable would be "
+            },
+            {
+              "em": "GREASY _ LOGFILE"
+            },
+            {
+              "navstr": "."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "Running Greasy [#runninggreasy]": [
+    [
+      {
+        "navstr": "There is an example of script to run greasy under "
+      },
+      {
+        "em": "example"
+      },
+      {
+        "navstr": " directory in\n"
+      },
+      {
+        "em": "GREASY _ HOME"
+      },
+      {
+        "navstr": ". The best way to get started with Greasy is copying this\nexample directory to the place where you want to work, and then use the\nprovided templates to set up your Greasy execution."
+      }
+    ],
+    [
+      {
+        "navstr": "Greasy can be run interactively or using a batch system. There is an\nexample script called "
+      },
+      {
+        "em": "bsc _ greasy.job"
+      },
+      {
+        "navstr": ", which can be adapted to work in\nboth ways. If run interactively, the following changes are needed before\nlaunching the script:"
+      }
+    ],
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "navstr": "Set FILE to the path of your task file."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "Set the GREASY"
+            },
+            {
+              "navstr": ""
+            },
+            {
+              "navstr": "_"
+            },
+            {
+              "navstr": ""
+            },
+            {
+              "navstr": "NWORKERS and GREASY"
+            },
+            {
+              "navstr": ""
+            },
+            {
+              "navstr": "_"
+            },
+            {
+              "navstr": ""
+            },
+            {
+              "navstr": "NODELIST to the desired values."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "Optionally, modify the GREASY"
+            },
+            {
+              "navstr": ""
+            },
+            {
+              "navstr": "_"
+            },
+            {
+              "navstr": ""
+            },
+            {
+              "navstr": "LOGFILE if you want the log to be\nwritten in another file."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "p": [
+        "As mentioned above, the script is also prepared to be submitted as a BSC\n/ RES job using mnsubmit. In this case, some additional modifications to\nthe script are necessary:"
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "navstr": "Set the total"
+            },
+            {
+              "navstr": ""
+            },
+            {
+              "navstr": "_"
+            },
+            {
+              "navstr": ""
+            },
+            {
+              "navstr": "tasks directive to the number of workers in the job\n(plus one if using MPI engine)."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "Set the wall"
+            },
+            {
+              "navstr": ""
+            },
+            {
+              "navstr": "_"
+            },
+            {
+              "navstr": ""
+            },
+            {
+              "navstr": "clock"
+            },
+            {
+              "navstr": ""
+            },
+            {
+              "navstr": "_"
+            },
+            {
+              "navstr": ""
+            },
+            {
+              "navstr": "limit directive to the estimate amount of time\nto run the entire task file."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "There is no need to set GREASY"
+            },
+            {
+              "navstr": ""
+            },
+            {
+              "navstr": "_"
+            },
+            {
+              "navstr": ""
+            },
+            {
+              "navstr": "NWORKERS or GREASY"
+            },
+            {
+              "navstr": ""
+            },
+            {
+              "navstr": "_"
+            },
+            {
+              "navstr": ""
+            },
+            {
+              "navstr": "NODELIST in this\ncase, since the values will be automatically inferred from job\nconfiguration."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "Understanding the log file [#understandingthelogfile]": [
+    {
+      "p": [
+        "While Greasy is still running or after its execution, it is a good idea\nto check the log. The log provides information of what is being done at\nany time, when and where the tasks are executed, and possible errors or\nproblems occurred during the execution. LogLevel 3 (Information mode) is\nrecommended as it generates only the minimum useful information. Here is\nan example of log records extracted from an execution of the\nshort-example.txt with 3 workers:"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "[2012-02-14 16:50:15] Start greasing short-example.txt"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "[2012-02-14 16:50:15] INFO: BASIC engine is ready to run with 3 workers"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "[2012-02-14 16:50:15] INFO: Allocating task 1"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "[2012-02-14 16:50:15] INFO: Allocating task 2"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "[2012-02-14 16:50:15] INFO: Allocating task 3"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "[2012-02-14 16:50:20] INFO: Task 3 completed successfully on node lnx.site. Elapsed: 00:00:05"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "[2012-02-14 16:50:25] INFO: Task 2 completed successfully on node lnx.site. Elapsed: 00:00:10"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "[2012-02-14 16:50:35] INFO: Task 1 completed successfully on node lnx.site. Elapsed: 00:00:20"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "[2012-02-14 16:50:35] INFO: BASIC engine finished"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "[2012-02-14 16:50:35] INFO: Summary of 3 tasks: 3 OK, 0 FAILED, 0 CANCELLED, 0 INVALID."
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "[2012-02-14 16:50:35] INFO: Total time: 00:00:20"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "[2012-02-14 16:50:35] INFO: Resource Utilization: 58.33%"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "[2012-02-14 16:50:35] Finished greasing short-example.txt"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    [
+      {
+        "navstr": "As you can see, every record comes with a timestamp as a prefix, making\neasier to understand the behaviour of Greasy and the task scheduling\nthroughout the whole execution. Having a quick look at the log, we see\nthat the program started at 16:50:15 and finished at 16:50:35. We can\nalso observe that the engine used is the default "
+      },
+      {
+        "em": "basic"
+      },
+      {
+        "navstr": " and that it is\nconfigured with 3 workers."
+      }
+    ],
+    {
+      "p": [
+        "Since there are only 3 tasks to allocate and 3 workers, Greasy allocates\nall the tasks to all workers at the beginning. Later, Greasy records\ntasks completions reporting success or error, the node where the task\nwas launched and the time it took to run."
+      ]
+    },
+    {
+      "p": [
+        "Finally, when all tasks have been executed, Greasy shows some statistics\nabout the execution, such as the tasks completed successfully, the\nfailures or the canceled tasks. It is also very useful to check the\nglobal elapsed time and the resource utilization. The higher this latter\nvalue is, the more efficiently Greasy used the resources available to\nrun the tasks. If you feel that this number is too low, consider\nchanging the number of workers in order to have them busy the maximum\ntime possible."
+      ]
+    }
+  ],
+  "Something went wrong: the restart file [#somethingwentwrong:therestartfile]": [
+    {
+      "p": [
+        "Sometimes things do not work as expected, and it is possible that some\ntasks or even the entire Greasy execution finishes abnormally. When that\nhappens, Greasy generates a restart file containing those tasks that\nhave failed, have been canceled or have just not been executed. The\nrestart file is a valid task file for Greasy, so it can be used to run\nthe tasks that could not run properly the first time. Here is an example\nof the restart file, running example.txt:"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "# "
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "# Greasy restart file generated at 2012-02-14 16:53:50"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "# Original task file: example.txt"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "# Log file: greasy.log"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "#"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "# Warning: Task 2 failed"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "/usr/bin/hostname"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "# Warning: Task 13 was cancelled due to a dependency failure"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "[# 8 #] /bin/sleep 13"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "# Warning: Task 15 failed"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "/usr/bin/hostname"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "# Warning: Task 22 failed"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "[ 1 ] /bin/sleep 22"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "# Warning: Task 24 failed"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "[ 1 #] /bin/sleep 24"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "# Invalid tasks were found. Check these lines on example.txt:"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "# 23, 26, 27, 29, 31, 32"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "# End of restart file"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "p": [
+        "There is a little header which provides information about the restart\nitself: when it was created, the task file that was being executed and\nthe log file of the execution. This information is very useful to link\nthe tasks in the restart with the original execution and figure out what\nhappened."
+      ]
+    },
+    {
+      "p": [
+        "When a task was failed or cancelled, Greasy adds a comment identifying\nthe task in the original file and telling the reason why it is in the\nrestart. If the task was not able to run because Greasy was told to quit\nbefore, then there will be no comment added. Finally, At the end of the\nrestart file, if there were invalid tasks in the original task file,\nbecause there were syntax or semantic errors, they are listed with their\ncorresponding IDs."
+      ]
+    }
+  ],
+  "Support & Contact [#supportcontact]": [
+    [
+      {
+        "navstr": "For any question, doubt or bug report about Greasy, please "
+      },
+      {
+        "link": "contact us[/supportkc/contact]"
+      }
+    ],
+    {
+      "p": [
+        "Greasy is in continuous process of development, so if you feel that you\nhave an idea to improve greasy with new features, or just want to\nprovide some feedback, do not hesitate to contact to the address above.\nWe will be delighted to receive your comments and suggestions to make\nGreasy even more useful and powerful."
+      ]
+    }
+  ],
+  "page_text": "GREASY User Guide\n\nIntroduction [#introduction]\n\nGreasy is a tool designed to make easier the deployment of\nembarrassingly parallel simulations in any environment. It is able to\nrun in parallel a list of different tasks, schedule them and run them\nusing the available resources. It is the perfect tool to use, for\nexample, when your application is a serial program, and you need to run\na large number of instances with different parameters. Greasy packs all\nthese separate runs and uses the resources granted to run as many tasks\nas possible in parallel. As this tasks finish, Greasy will continue\nstarting the tasks that were waiting for resources.\nSince one of the main principles of Greasy is to keep it simple for the\nuser, the list of tasks is just that: a list of tasks in a text file.\nThen, each line in the file becomes a task to be run by Greasy. It is\nable to manage dependencies between tasks, or to rerun a task in case of\nfailure if desired.\nGreasy can be easily configured by default with a configuration file,\nand can be also customized for each particular execution using\nenvironment variables. It also provides a log system where all greasy\nactions will be recorded to keep track of what is the progress of your\nrun.\n\nInstallation [#installation]\n\nHow to install Greasy [#howtoinstallgreasy]\n\nGreasy can be installed in any Linux machine or cluster. However,\nadditional requirements may be necessary depending on the features\ndesired:\n\n\t*  SLURM: If available, Greasy can use it to spawn tasks to remote\nnodes inside a job.\n\t*  SSH: If available, Greasy can use it to spawn tasks to remote nodes.\n\t*  MPI: If available, Greasy comes with an engine working over MPI that\nmay be used to run the tasks in a cluster.\nIf none of these packages is available and usable, Greasy will only be\nable to run tasks using the local node. The standard installation\nprocedure is:\n\n```\n tar xvzf greasy-X.Y.tar.gz \n cd greasy-X.Y \n ./configure --prefix=<path-to-greasy-installation-dir> \n make \n make install \n\n```\n\nAdditional configuration options may be specified to configure in order\nto enable the additional engines to the greasy runtime. See ./configure\n--help for details.\n\nInstallation structure [#installationstructure]\n\nWe will call GREASY  _  HOME to the root directory of the installation.\nOnce installed, a Greasy installation will contain the following files\nunder this directory structure:\n\n\t*  bin/\n\t\t**  greasy\t: The program wrapper that runs greasy.\n\t\t**  greasybin\t: The actual binary. It must not be called\ndirectly, but from the wrapper greasy.\n\t\t**  greasycolorlog\t: Utility script to give some color to the\ngreasy logfiles.\n\t*  etc/\n\t\t**  greasy.conf\t: Global configuration file.\n\t*  doc/\n\t\t**  greasy _ userguide.pdf\t: This file.\n\t*  example/\n\t\t**  bsc _ greasy. * .job\t: An example of job scripts to submit\nGreasy to the batch system. It is also valid to run Greasy\ninteractively in any machine.\n\t\t**  short-example.txt\t: a very short example of task file.\n\t\t**  example.txt\t: an example of task file containing both valid\nand invalid tasks.\n\nGreasy Usage [#greasyusage]\n\nWriting the task file [#writingthetaskfile]\n\nThe task file is the most important element, as here the user defines\nthe tasks to be executed. As mentioned before, each line of the file\nbecomes a task from Greasy's point of view. This way, each line contains\nexactly what you want to execute, for example, the path to the binary\nfollowed by the arguments with the necessary redirections. The line\nnumber corresponds to what we call the task ID. This task ID is useful\nto understand the log file and when dependencies are needed.\nLines starting with   #   are treated as comments, and are not processed,\nbut still reserve an ID. That means, for example, if you have the first\nline commented and the second line contains a valid task, then this task\nwill have ID=2. This way, it is easy to use an editor to show the file\nline numbers (ie: vim), and address any task through its task ID just\njumping into the corresponding file line number.\nWorking directory is specified at the beginning of the line, preceding\nthe task command and between   [  @ and @  ]  . This syntax allows to execute\nthe task in the directory specified. As an example:\n\n```\n task 1 # executed on the directory which greasy has been launched from \n [@ /home/user/greasy @] task 2 # executes cd /home/user/greasy && task 2 \n\n```\n\nDependencies are specified at the beginning of the line, right before\nthe task and between  [ #  and  # ] . All tasks that must end\nbefore the current task must be included here, and more than one task\nmay be included as a dependency. The best way to understand dependency\nsyntax is through an example. This is an example task file with some\ndependencies among tasks:\n\n```\n task 1 \n [# 1 #] task 2 \n [# -2, 2 #] task 3 \n task 4 \n [# 2-4 #] task 5 \n\n```\n\nIn this case, tasks 1 and 4 do not have any dependencies. Task 2 depends\non task 1, and task 3 depends on tasks 1 and 2. Note that with the \"-2\"\nwe specify a relative dependency: the parent task is the one 2 lines\nabove, which is task 1. And finally, task 5 depends on tasks 2, 3 and 4.\nIn this case, we specified the dependencies as a range. Remember that\nyou can add more dependencies separating the elements with commas, as in\ntask 3.\nIt is important to point out that only backward dependencies are\nallowed. That means that you can only add dependencies to tasks with ID\nless than the current task ID. In other words, you can only add\ndependencies to tasks defined in previous lines in the task file.\nIn summary, when writing a Greasy task file, just keep in mind these\nsimple rules:\n\n\t*  Each line is a task\n\t*  Lines starting with # are comments.\n\t*  There is a one-to-one correspondence between the file line number\nand the task ID.\n\t*  It is possible to specify the working directory for each task with\n[@ \\<path> @].\n\t*  Use tasks ID to express dependencies at the beginning of the line,\nand between brackets and sharps [ #  \\<list of dependencies goes\nhere>   # ] .\n\t*  And regarding dependencies, remember:\n\t\t**  Only backward dependencies are allowed.\n\t\t**  Use \",\" to separate dependencies.\n\t\t**  Use \"\t-\t\" to express a rank of dependencies. i.e.: \t\t[\t\t#\t\t 3--6\n\t\t#\t\t]\t\t means that the current task depends on task 3 though 6\n(including both).\n\t\t**  Use \"\t-\t\" also to express relative dependencies. i.e.: \t\t[\t\t#\t\t -1\n\t\t#\t\t]\t\t means that the current task depends on the previous task.\n\t\t**  You can combine \"\t,\t\" and \"-\" as you want to separate tokens.\n\t*  A reference example (example/example.txt) of the syntax could be the\nfollowing:\n\n```\n     # this line is a comment \n     /bin/sleep 2 \n     # the following task is 4. Tasks IDs 1 and 3 do not exist. \n     /bin/sleep 4 \n     /bin/sleep 5 \n     /bin/sleep 6 \n     /bin/sleep 7 \n     # the following task will be run after completion of the \"sleep 5\" \n     [# 5 #] /bin/sleep 9 \n     # the following task will be run after completion of the \"sleep 9\" \n     [# -2 #] /bin/sleep 11 \n     # the following task is invalid because tasks 1 and 3 do not exist \n     [#1-3#] /bin/sleep 13 \n     # the following task will be run after completion of tasks 2, 5, 6 and 7 \n     [#2, 5 - 7 #] /bin/sleep 15 \n     # the following task will be executed on the directory /tmp/scratch \n     [@ /tmp/scratch @] pwd \n     # it is possible to combine dependencies and working directory for a task \n     [@ /tmp/scratch @][# -2 #] echo It works! \n\n```\n\nConfiguring Greasy [#configuringgreasy]\n\nGreasy is configured using two different methods when it is executed:\nthe configuration file and environment variables. It is mandatory to\nhave a valid configuration file with the basic parameters set, and is\nlocated at GREASY  _  HOME/etc/greasy.conf.\nIn addition to the file, these parameters can be defined or overridden\nby the environment variables. That means that a parameter defined both\nin the configuration file and the environment will take the value of the\nlatter.\nHere is a brief summary of the different parameters:\n\n\t*  GreasyEngine: Specify the engine to use to schedule and run the\njobs. Default is basic.\n\t\t**  basic\t: It is the standard implementation of the engine. It\nonly allows local runs unless ssh or Slurm are available in the\nsystem (See BasicRemoteMethod).\n\t\t**  mpi\t: MPI implementation of the scheduler. Only available if\nMPI is present and enabled at build time. When using this mode,\none cpu will be reserved only for scheduling tasks at runtime.\n\t\t**  thread\t: thread implementation for shared memory computers. It\nonly works in a single node.\n\t*  BasicRemoteMethod: Spawn method for the Basic engine. Values are\nssh, srun or none. If none is set, Basic engine will only\nsupport local runs.\n\t*  StrictCheck: This variable controls whether greasy will continue\nor stop if any error is found in the tasks file. For example, there\ncould be syntax errors or tasks with bad dependencies, etc. In such\ncases greasy can keep on running and execute the rest of valid\ntasks. Of course, these tasks will be marked as invalid and they\nwill be reported as such at the end. Possible values: yes or no.\n\t*  MaxRetries: Maximum number of retries of a task in case of\nfailure. If value is 0 or it is not set, then no retries will be\nattempted if any task fails. Possible values: a number >= 0.\n\t*  LogFile: Path to the file where the log will be written. If not\nset or empty, the log entries will be printed out to standard error.\n\t*  LogLevel: Verbosity of the log. The higher the number is, the\nmore verbose the output will be. Each level includes the previous\nones. Level 3 is recommended for most cases. Possible values are:\n\t\t**  0\t : Silent mode. No log information will be recorded..\n\t\t**  1\t : Error mode. Only fatal errors will be recorded.\n\t\t**  2\t : Warning mode. All errors and warnings will be recorded.\n\t\t**  3\t : Information mode. Standard information, warnings and\nerrors will be recorded.\n\t\t**  4\t : Debug mode. Information mode + some debug information.\n\t\t**  5\t : Developer mode. Debug mode + developer information about\nthe internals of Greasy. Not recommended for normal use.\n\t*  Nworkers: The number of concurrent tasks that will run in\nparallel. It is better if defined using environment, as it is much\nmore flexible across different Greasy executions. At least one\nworker has to be defined in order to run Greasy.\n\t*  NodeList: The list of nodes where Greasy will run tasks for the\nbasic engine. It has to be at least Nworkers nodes separated by\ncommas. If not set, Greasy will run only in the local node. Note\nthat if multiple workers have to run in the same node, that node has\nto be in the list as many times as that number of workers per node.\nFor example, with quad-core nodes, each node in the list should\nappear 4 times.\nThere are some considerations regarding the configuration of Greasy:\n\n\t*  Greasy has native support for Slurm clusters. If Greasy detects that\nit is running inside a Slurm job, it will automatically set Nworkers\nand NodeList parameters according to the job resources, and will\nredirect the log file to greasy-\\<jobid>.log.\n\t*  In order to set any parameter via environment, the name of the\nvariable will be GREASY _ followed by the name of the parameter in\nuppercase. For example, to change the LogFile parameter, the\ncorresponding environment variable would be GREASY _ LOGFILE.\n\nRunning Greasy [#runninggreasy]\n\nThere is an example of script to run greasy under  example  directory in\n GREASY _ HOME . The best way to get started with Greasy is copying this\nexample directory to the place where you want to work, and then use the\nprovided templates to set up your Greasy execution.\nGreasy can be run interactively or using a batch system. There is an\nexample script called  bsc _ greasy.job , which can be adapted to work in\nboth ways. If run interactively, the following changes are needed before\nlaunching the script:\n\n\t*  Set FILE to the path of your task file.\n\t*  Set the GREASY_NWORKERS and GREASY_NODELIST to the desired values.\n\t*  Optionally, modify the GREASY_LOGFILE if you want the log to be\nwritten in another file.\nAs mentioned above, the script is also prepared to be submitted as a BSC\n/ RES job using mnsubmit. In this case, some additional modifications to\nthe script are necessary:\n\n\t*  Set the total_tasks directive to the number of workers in the job\n(plus one if using MPI engine).\n\t*  Set the wall_clock_limit directive to the estimate amount of time\nto run the entire task file.\n\t*  There is no need to set GREASY_NWORKERS or GREASY_NODELIST in this\ncase, since the values will be automatically inferred from job\nconfiguration.\n\nUnderstanding the log file [#understandingthelogfile]\n\nWhile Greasy is still running or after its execution, it is a good idea\nto check the log. The log provides information of what is being done at\nany time, when and where the tasks are executed, and possible errors or\nproblems occurred during the execution. LogLevel 3 (Information mode) is\nrecommended as it generates only the minimum useful information. Here is\nan example of log records extracted from an execution of the\nshort-example.txt with 3 workers:\n\n```\n [2012-02-14 16:50:15] Start greasing short-example.txt \n [2012-02-14 16:50:15] INFO: BASIC engine is ready to run with 3 workers \n [2012-02-14 16:50:15] INFO: Allocating task 1 \n [2012-02-14 16:50:15] INFO: Allocating task 2 \n [2012-02-14 16:50:15] INFO: Allocating task 3 \n [2012-02-14 16:50:20] INFO: Task 3 completed successfully on node lnx.site. Elapsed: 00:00:05 \n [2012-02-14 16:50:25] INFO: Task 2 completed successfully on node lnx.site. Elapsed: 00:00:10 \n [2012-02-14 16:50:35] INFO: Task 1 completed successfully on node lnx.site. Elapsed: 00:00:20 \n [2012-02-14 16:50:35] INFO: BASIC engine finished \n [2012-02-14 16:50:35] INFO: Summary of 3 tasks: 3 OK, 0 FAILED, 0 CANCELLED, 0 INVALID. \n [2012-02-14 16:50:35] INFO: Total time: 00:00:20 \n [2012-02-14 16:50:35] INFO: Resource Utilization: 58.33% \n [2012-02-14 16:50:35] Finished greasing short-example.txt \n\n```\n\nAs you can see, every record comes with a timestamp as a prefix, making\neasier to understand the behaviour of Greasy and the task scheduling\nthroughout the whole execution. Having a quick look at the log, we see\nthat the program started at 16:50:15 and finished at 16:50:35. We can\nalso observe that the engine used is the default  basic  and that it is\nconfigured with 3 workers.\nSince there are only 3 tasks to allocate and 3 workers, Greasy allocates\nall the tasks to all workers at the beginning. Later, Greasy records\ntasks completions reporting success or error, the node where the task\nwas launched and the time it took to run.\nFinally, when all tasks have been executed, Greasy shows some statistics\nabout the execution, such as the tasks completed successfully, the\nfailures or the canceled tasks. It is also very useful to check the\nglobal elapsed time and the resource utilization. The higher this latter\nvalue is, the more efficiently Greasy used the resources available to\nrun the tasks. If you feel that this number is too low, consider\nchanging the number of workers in order to have them busy the maximum\ntime possible.\n\nSomething went wrong: the restart file [#somethingwentwrong:therestartfile]\n\nSometimes things do not work as expected, and it is possible that some\ntasks or even the entire Greasy execution finishes abnormally. When that\nhappens, Greasy generates a restart file containing those tasks that\nhave failed, have been canceled or have just not been executed. The\nrestart file is a valid task file for Greasy, so it can be used to run\nthe tasks that could not run properly the first time. Here is an example\nof the restart file, running example.txt:\n\n```\n #  \n # Greasy restart file generated at 2012-02-14 16:53:50 \n # Original task file: example.txt \n # Log file: greasy.log \n # \n # Warning: Task 2 failed \n /usr/bin/hostname \n # Warning: Task 13 was cancelled due to a dependency failure \n [# 8 #] /bin/sleep 13 \n # Warning: Task 15 failed \n /usr/bin/hostname \n # Warning: Task 22 failed \n [ 1 ] /bin/sleep 22 \n # Warning: Task 24 failed \n [ 1 #] /bin/sleep 24 \n # Invalid tasks were found. Check these lines on example.txt: \n # 23, 26, 27, 29, 31, 32 \n # End of restart file \n\n```\n\nThere is a little header which provides information about the restart\nitself: when it was created, the task file that was being executed and\nthe log file of the execution. This information is very useful to link\nthe tasks in the restart with the original execution and figure out what\nhappened.\nWhen a task was failed or cancelled, Greasy adds a comment identifying\nthe task in the original file and telling the reason why it is in the\nrestart. If the task was not able to run because Greasy was told to quit\nbefore, then there will be no comment added. Finally, At the end of the\nrestart file, if there were invalid tasks in the original task file,\nbecause there were syntax or semantic errors, they are listed with their\ncorresponding IDs.\n\nSupport & Contact [#supportcontact]\n\nFor any question, doubt or bug report about Greasy, please  <link>contact us[/supportkc/contact]</link>\nGreasy is in continuous process of development, so if you feel that you\nhave an idea to improve greasy with new features, or just want to\nprovide some feedback, do not hesitate to contact to the address above.\nWe will be delighted to receive your comments and suggestions to make\nGreasy even more useful and powerful."
+}

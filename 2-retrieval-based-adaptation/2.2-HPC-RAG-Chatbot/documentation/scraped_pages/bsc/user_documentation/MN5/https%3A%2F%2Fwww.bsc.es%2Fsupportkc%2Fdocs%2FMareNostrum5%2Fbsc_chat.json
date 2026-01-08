@@ -1,0 +1,466 @@
+{
+  "MareNostrum 5 (mn5)": [],
+  "BSC Chatbot on MN5 [#bsc-chatbot-on-mn5]": [],
+  "Usage [#usage]": [
+    [
+      {
+        "navstr": "A command line interface, developed and maintained by the "
+      },
+      {
+        "em": "AI Support team"
+      },
+      {
+        "navstr": ", is available on "
+      },
+      {
+        "em": "MareNostrum5"
+      },
+      {
+        "navstr": " to interact with a selection of powerful generative AI models. The tool is called "
+      },
+      {
+        "code-inline": "bsc_chat"
+      },
+      {
+        "navstr": " and is part of the "
+      },
+      {
+        "code-inline": "bsc"
+      },
+      {
+        "navstr": " environment module."
+      }
+    ],
+    [
+      {
+        "navstr": "The "
+      },
+      {
+        "code-inline": "bsc_chat"
+      },
+      {
+        "navstr": " tool is "
+      },
+      {
+        "em": "only available on the login nodes"
+      },
+      {
+        "navstr": " of MN5. You must access one of the following nodes to use the chatbot:"
+      }
+    ],
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "navstr": "GPP:"
+            },
+            {
+              "sublist": [
+                "",
+                {
+                  "list": [
+                    {
+                      "li": [
+                        {
+                          "code-inline": "glogin1"
+                        },
+                        {
+                          "navstr": " & "
+                        },
+                        {
+                          "code-inline": "glogin2"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "ACC:"
+            },
+            {
+              "sublist": [
+                "",
+                {
+                  "list": [
+                    {
+                      "li": [
+                        {
+                          "code-inline": "alogin1"
+                        },
+                        {
+                          "navstr": " & "
+                        },
+                        {
+                          "code-inline": "alogin2"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    [
+      {
+        "navstr": " "
+      },
+      {
+        "em": "Note:"
+      },
+      {
+        "navstr": " "
+      },
+      {
+        "code-inline": "bsc_chat"
+      },
+      {
+        "navstr": " is not available on "
+      },
+      {
+        "code-inline": "glogin4"
+      },
+      {
+        "navstr": " or "
+      },
+      {
+        "code-inline": "alogin4"
+      },
+      {
+        "navstr": "."
+      }
+    ],
+    {
+      "p": [
+        "Make sure you are connected to one of these nodes before proceeding."
+      ]
+    }
+  ],
+  "Start a Chat Session [#start-a-chat-session]": [
+    {
+      "p": [
+        "To launch the chatbot interface, simply run:"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "module load bsc"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "bsc_chat"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "p": [
+        "Once executed, the system will present you with a list of available and healthy models. Example:"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "$bsc_chat"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "    Welcome to the interactive Chatbot"
+        },
+        {
+          "span": "!"
+        },
+        {
+          "span": " Choose one of the available healthy models: "
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "            "
+        },
+        {
+          "span": "0"
+        },
+        {
+          "span": ": Knowledge-support "
+        },
+        {
+          "span": "("
+        },
+        {
+          "span": "Text2Text"
+        },
+        {
+          "span": ")"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "            "
+        },
+        {
+          "span": "1"
+        },
+        {
+          "span": ": Llama-3.3-70B-Instruct "
+        },
+        {
+          "span": "("
+        },
+        {
+          "span": "Text2Text"
+        },
+        {
+          "span": ")"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "    Select a model by entering the number: "
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "p": [
+        "After selecting a model, an interactive chat session will begin directly in your terminal."
+      ]
+    }
+  ],
+  "How to interact [#how-to-interact]": [],
+  "Supported Models [#supported-models]": [
+    {
+      "table": [
+        [
+          "Model Name",
+          "Parameters",
+          "Input Types",
+          "Description"
+        ],
+        [
+          "Knowledge-Support",
+          "70B",
+          "Text",
+          "RAG using the BSC Support Documentation."
+        ],
+        [
+          "Llama-70B-Instruct",
+          "70B",
+          "Text",
+          "General-purpose language model for code, writing, and Q&A."
+        ]
+      ]
+    }
+  ],
+  "Getting help [#getting-help]": [
+    [
+      {
+        "navstr": "If you would like to view the full manual page for "
+      },
+      {
+        "code-inline": "bsc_chat"
+      },
+      {
+        "navstr": ", including options and descriptions, run:"
+      }
+    ],
+    {
+      "code-block": [
+        {
+          "span": "man"
+        },
+        {
+          "span": " bsc_chat"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "p": [
+        "This will display detailed information about the command and how it can be used within the MareNostrum 5 (mn5) environment."
+      ]
+    }
+  ],
+  "Limitations and Hallucinations [#limitations-and-hallucinations]": [
+    [
+      {
+        "navstr": "While AI language models, like those available via "
+      },
+      {
+        "code-inline": "bsc_chat"
+      },
+      {
+        "navstr": ", are powerful tools, they are "
+      },
+      {
+        "em": "not infallible"
+      },
+      {
+        "navstr": ". The AI may occasionally produce "
+      },
+      {
+        "em": "incorrect, misleading, or nonsensical information"
+      },
+      {
+        "navstr": ", a phenomenon often referred to as \"hallucination.\" This can happen in various forms, such as the AI generating responses that sound plausible but are factually incorrect, exhibiting logical inconsistencies, or providing answers that are overconfident yet wrong. In many cases, the AI may present information that appears convincing but requires further verification to ensure its accuracy."
+      }
+    ],
+    [
+      {
+        "navstr": " "
+      },
+      {
+        "em": "Recommendation:"
+      },
+      {
+        "navstr": " Please "
+      },
+      {
+        "em": "verify any important information the chatbot provides"
+      },
+      {
+        "navstr": ", especially when applying it in critical contexts such as research, production systems, or technical projects. Always cross-check any factual claims or suggestions with trusted sources before integrating them into your work or decision-making processes."
+      }
+    ]
+  ],
+  "Data Privacy and Usage [#data-privacy-and-usage]": [
+    [
+      {
+        "navstr": "To ensure the chatbot evolves and becomes more effective, "
+      },
+      {
+        "em": "all chat interactions are logged"
+      },
+      {
+        "navstr": " for analysis. These logs are used exclusively to "
+      },
+      {
+        "em": "understand usage patterns and improve the quality"
+      },
+      {
+        "navstr": " of the service over time. This allows the AI Support Team to monitor the tool's performance and make necessary adjustments to its capabilities."
+      }
+    ],
+    {
+      "p": [
+        "Key Points about Data Privacy:"
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "p": [
+                {
+                  "em": "Chat logs are not used for training models:"
+                },
+                {
+                  "navstr": " The logged data will not be fed back into the AI system for training or retraining purposes. The data is kept strictly for performance analysis and improving the user experience."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                {
+                  "em": "Sensitive or proprietary information:"
+                },
+                {
+                  "navstr": " If youre working with sensitive, confidential, or proprietary data, we recommend that you avoid entering this information into the chatbot. While we take privacy seriously, storing any such information in logs may pose a security risk depending on your organization's policies."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    [
+      {
+        "div": [
+          {
+            "span": ""
+          },
+          {
+            "navstr": "REMINDER"
+          }
+        ]
+      },
+      {
+        "div": [
+          {
+            "p": [
+              "While we strive to protect your data and maintain security, please use caution when inputting sensitive or confidential material. We strongly recommend that you refrain from sharing personal or highly sensitive information in the chatbot."
+            ]
+          }
+        ]
+      }
+    ]
+  ],
+  "Reporting Issues [#reporting-issues]": [
+    {
+      "p": [
+        "If you experience bugs or unexpected behavior, or have suggestions for improvement, please contact:"
+      ]
+    },
+    [
+      {
+        "navstr": "Barcelona Supercomputing Center (BSC) Support Team ("
+      },
+      {
+        "link": "support@bsc.es[mailto:support@bsc.es]"
+      },
+      {
+        "navstr": ")."
+      }
+    ]
+  ],
+  "License [#license]": [
+    {
+      "p": [
+        "This tool is developed and maintained by the Barcelona Supercomputing Center (BSC) and is intended for internal use within the MareNostrum 5 (mn5) HPC facilites."
+      ]
+    },
+    {
+      "p": [
+        "All rights reserved  Barcelona Supercomputing Center, 2025."
+      ]
+    }
+  ],
+  "page_text": "MareNostrum 5 (mn5)\n\nBSC Chatbot on MN5 [#bsc-chatbot-on-mn5]\n\nUsage [#usage]\n\nA command line interface, developed and maintained by the  AI Support team , is available on  MareNostrum5  to interact with a selection of powerful generative AI models. The tool is called   ``` bsc_chat ```   and is part of the   ``` bsc ```   environment module.\nThe   ``` bsc_chat ```   tool is  only available on the login nodes  of MN5. You must access one of the following nodes to use the chatbot:\n\n\t*  GPP:\n\t\t**  ``` glogin1 ``` \t & \t ``` glogin2 ```\n\t*  ACC:\n\t\t**  ``` alogin1 ``` \t & \t ``` alogin2 ```\nNote:    ``` bsc_chat ```   is not available on   ``` glogin4 ```   or   ``` alogin4 ```  .\nMake sure you are connected to one of these nodes before proceeding.\n\nStart a Chat Session [#start-a-chat-session]\n\nTo launch the chatbot interface, simply run:\n\n```\n module load bsc \n bsc_chat \n\n```\n\nOnce executed, the system will present you with a list of available and healthy models. Example:\n\n```\n $bsc_chat  \n     Welcome to the interactive Chatbot !  Choose one of the available healthy models:  \n              0 : Knowledge-support  ( Text2Text )  \n              1 : Llama-3.3-70B-Instruct  ( Text2Text )  \n     Select a model by entering the number:  \n\n```\n\nAfter selecting a model, an interactive chat session will begin directly in your terminal.\n\nHow to interact [#how-to-interact]\n\nSupported Models [#supported-models]\n\n<table>\n\tModel Name | Parameters | Input Types | Description\n\tKnowledge-Support | 70B | Text | RAG using the BSC Support Documentation.\n\tLlama-70B-Instruct | 70B | Text | General-purpose language model for code, writing, and Q&A.\n</table>\n\nGetting help [#getting-help]\n\nIf you would like to view the full manual page for   ``` bsc_chat ```  , including options and descriptions, run:\n\n```\n man  bsc_chat \n\n```\n\nThis will display detailed information about the command and how it can be used within the MareNostrum 5 (mn5) environment.\n\nLimitations and Hallucinations [#limitations-and-hallucinations]\n\nWhile AI language models, like those available via   ``` bsc_chat ```  , are powerful tools, they are  not infallible . The AI may occasionally produce  incorrect, misleading, or nonsensical information , a phenomenon often referred to as \"hallucination.\" This can happen in various forms, such as the AI generating responses that sound plausible but are factually incorrect, exhibiting logical inconsistencies, or providing answers that are overconfident yet wrong. In many cases, the AI may present information that appears convincing but requires further verification to ensure its accuracy.\nRecommendation:  Please  verify any important information the chatbot provides , especially when applying it in critical contexts such as research, production systems, or technical projects. Always cross-check any factual claims or suggestions with trusted sources before integrating them into your work or decision-making processes.\n\nData Privacy and Usage [#data-privacy-and-usage]\n\nTo ensure the chatbot evolves and becomes more effective,  all chat interactions are logged  for analysis. These logs are used exclusively to  understand usage patterns and improve the quality  of the service over time. This allows the AI Support Team to monitor the tool's performance and make necessary adjustments to its capabilities.\nKey Points about Data Privacy:\n\n\t*  Chat logs are not used for training models: The logged data will not be fed back into the AI system for training or retraining purposes. The data is kept strictly for performance analysis and improving the user experience.\n\t*  Sensitive or proprietary information: If youre working with sensitive, confidential, or proprietary data, we recommend that you avoid entering this information into the chatbot. While we take privacy seriously, storing any such information in logs may pose a security risk depending on your organization's policies.\nREMINDER While we strive to protect your data and maintain security, please use caution when inputting sensitive or confidential material. We strongly recommend that you refrain from sharing personal or highly sensitive information in the chatbot.\n\nReporting Issues [#reporting-issues]\n\nIf you experience bugs or unexpected behavior, or have suggestions for improvement, please contact:\nBarcelona Supercomputing Center (BSC) Support Team ( <link>support@bsc.es[mailto:support@bsc.es]</link> ).\n\nLicense [#license]\n\nThis tool is developed and maintained by the Barcelona Supercomputing Center (BSC) and is intended for internal use within the MareNostrum 5 (mn5) HPC facilites.\nAll rights reserved  Barcelona Supercomputing Center, 2025."
+}

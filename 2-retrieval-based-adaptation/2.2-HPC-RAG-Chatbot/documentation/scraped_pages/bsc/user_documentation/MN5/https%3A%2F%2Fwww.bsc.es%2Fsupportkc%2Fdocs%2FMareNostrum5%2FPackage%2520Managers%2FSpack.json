@@ -1,0 +1,627 @@
+{
+  "MareNostrum 5 (mn5)": [],
+  "Package Managers [#package-managers]": [],
+  "Spack [#spack]": [
+    {
+      "p": [
+        "Spack is an intuitive package manager that streamlines the process of\ninstalling scientific software. It enables users to select the optimal\ncompiler, version, and dependencies for their needs."
+      ]
+    },
+    [
+      {
+        "navstr": "We recommend reviewing the comprehensive how-to documentation for\n"
+      },
+      {
+        "link": "BSC Users[#bsc-users]"
+      },
+      {
+        "navstr": " and "
+      },
+      {
+        "link": "Other Users[#other-users]"
+      }
+    ],
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "navstr": "Load the spack module: "
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "module load spack"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    }
+  ],
+  "Spack Basics [#spack-basics]": [
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "navstr": "List all installed packages: "
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "spack "
+        },
+        {
+          "span": "find"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "navstr": "List all avaliable compilers: "
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "spack compilers"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "navstr": "Load/Unload a package: "
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "spack "
+        },
+        {
+          "span": "("
+        },
+        {
+          "span": "un"
+        },
+        {
+          "span": ")"
+        },
+        {
+          "span": "load "
+        },
+        {
+          "span": "<"
+        },
+        {
+          "span": "package_name"
+        },
+        {
+          "span": ">"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "navstr": "List loaded packages: "
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "spack "
+        },
+        {
+          "span": "find"
+        },
+        {
+          "span": " --loaded"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    }
+  ],
+  "BSC Users [#bsc-users]": [
+    {
+      "p": [
+        "BSC Users have access to the glogin4 node, which has an internet connection.\nThis allows them to have their own Spack installation and install packages in\ntheir home/projects/scratch directories, as well as use the system Spack as a secondary library."
+      ]
+    },
+    {
+      "p": [
+        "To do this, BSC Users wishing to install software with their own Spack will need to download and install it at their Home."
+      ]
+    }
+  ],
+  "Install Spack in your Home [#install-spack-in-your-home]": [
+    [
+      {
+        "link": "Download the new version of Spack[https://github.com/spack/spack/releases]"
+      },
+      {
+        "navstr": " and\n"
+      },
+      {
+        "link": "Follow the official Spack guide[https://spack.readthedocs.io/en/latest/]"
+      }
+    ],
+    [
+      {
+        "navstr": "Now you should have working Spack installation in your home, using the default system python, making sure to "
+      },
+      {
+        "code-inline": "module unload"
+      },
+      {
+        "navstr": " any python modules you might have"
+      }
+    ]
+  ],
+  "Chaining Spack Installation [#chaining-spack-installation]": [
+    [
+      {
+        "navstr": "Create the "
+      },
+      {
+        "code-inline": "upstreams.yaml"
+      },
+      {
+        "navstr": " in accordance with the example below for the GPP partition in your Spack: "
+      }
+    ],
+    {
+      "p": [
+        "$HOME/spack/etc/spack/defaults/upstreams.yaml"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "upstreams"
+        },
+        {
+          "span": ":"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "  "
+        },
+        {
+          "span": "system_spack"
+        },
+        {
+          "span": ":"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "    "
+        },
+        {
+          "span": "install_tree"
+        },
+        {
+          "span": ":"
+        },
+        {
+          "span": " /apps/GPP/SPACK/0.21.2/opt/spack"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "p": [
+        "Same for the ACC partition:"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "upstreams"
+        },
+        {
+          "span": ":"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "  "
+        },
+        {
+          "span": "system_spack"
+        },
+        {
+          "span": ":"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "    "
+        },
+        {
+          "span": "install_tree"
+        },
+        {
+          "span": ":"
+        },
+        {
+          "span": " /apps/ACC/SPACK/0.21.2/opt/spack"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    [
+      {
+        "navstr": "If you use "
+      },
+      {
+        "code-inline": "spack find"
+      },
+      {
+        "navstr": " you will be able to view all packages of the Spack system using your home Spack"
+      }
+    ]
+  ],
+  "Installing with Spack [#installing-with-spack]": [
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "navstr": "List all avaliable packages: "
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "spack list"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "navstr": "Check all the information about a package: "
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "spack info "
+        },
+        {
+          "span": "<"
+        },
+        {
+          "span": "package_name"
+        },
+        {
+          "span": ">"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "navstr": "See what packages are going to be used for an installation: "
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "spack spec "
+        },
+        {
+          "span": "<"
+        },
+        {
+          "span": "package_name"
+        },
+        {
+          "span": ">"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "navstr": "Install/Uninstall a package: "
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "spack "
+        },
+        {
+          "span": "("
+        },
+        {
+          "span": "un"
+        },
+        {
+          "span": ")"
+        },
+        {
+          "span": "install "
+        },
+        {
+          "span": "<"
+        },
+        {
+          "span": "package_name"
+        },
+        {
+          "span": ">"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    [
+      {
+        "div": [
+          {
+            "span": ""
+          },
+          {
+            "navstr": "info"
+          }
+        ]
+      },
+      {
+        "div": [
+          {
+            "list": [
+              {
+                "li": [
+                  {
+                    "navstr": "When undertaking a specification/installation, it is possible to utilise the\nconstraints offered by Spack to ensure that an installation is carried out in\naccordance with your needs."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "p": [
+              {
+                "navstr": "spack spec/install <package_name> "
+              },
+              {
+                "code-inline": "%<compiler>"
+              }
+            ]
+          },
+          {
+            "p": [
+              {
+                "navstr": "spack spec/install <package_name> "
+              },
+              {
+                "code-inline": "@<version>"
+              }
+            ]
+          },
+          {
+            "p": [
+              {
+                "navstr": "spack spec/install <package_name> "
+              },
+              {
+                "code-inline": "^<package_name>"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  ],
+  "Other Users [#other-users]": [
+    {
+      "p": [
+        "Other Users are unable to access the glogin4 node and lack of internet connection.\nAs a result, they are unable to install new packages in Spack."
+      ]
+    },
+    {
+      "p": [
+        "Before requesting the installation of a new package, please ensure that it is\navailable and specify the version, compiler and constraints. If it is not provided,\nthe default version will be installed."
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "navstr": "List all avaliable packages: "
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "spack list"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "navstr": "Check all the information about a package: "
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "spack info "
+        },
+        {
+          "span": "<"
+        },
+        {
+          "span": "package_name"
+        },
+        {
+          "span": ">"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    [
+      {
+        "div": [
+          {
+            "span": ""
+          },
+          {
+            "navstr": "info"
+          }
+        ]
+      },
+      {
+        "div": [
+          {
+            "list": [
+              {
+                "li": [
+                  {
+                    "navstr": "Specify the constraints offered by Spack to ensure that an installation is carried out in\naccordance with your needs."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "p": [
+              {
+                "navstr": "spack spec/install <package_name> "
+              },
+              {
+                "code-inline": "%<compiler>"
+              }
+            ]
+          },
+          {
+            "p": [
+              {
+                "navstr": "spack spec/install <package_name> "
+              },
+              {
+                "code-inline": "@<version>"
+              }
+            ]
+          },
+          {
+            "p": [
+              {
+                "navstr": "spack spec/install <package_name> "
+              },
+              {
+                "code-inline": "^<package_name>"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  ],
+  "page_text": "MareNostrum 5 (mn5)\n\nPackage Managers [#package-managers]\n\nSpack [#spack]\n\nSpack is an intuitive package manager that streamlines the process of\ninstalling scientific software. It enables users to select the optimal\ncompiler, version, and dependencies for their needs.\nWe recommend reviewing the comprehensive how-to documentation for\n <link>BSC Users[#bsc-users]</link>  and  <link>Other Users[#other-users]</link>\n\n\t*  Load the spack module:\n\n```\n module load spack \n\n```\n\nSpack Basics [#spack-basics]\n\n\t*  List all installed packages:\n\n```\n spack  find \n\n```\n\n\t*  List all avaliable compilers:\n\n```\n spack compilers \n\n```\n\n\t*  Load/Unload a package:\n\n```\n spack  ( un ) load  < package_name > \n\n```\n\n\t*  List loaded packages:\n\n```\n spack  find  --loaded \n\n```\n\nBSC Users [#bsc-users]\n\nBSC Users have access to the glogin4 node, which has an internet connection.\nThis allows them to have their own Spack installation and install packages in\ntheir home/projects/scratch directories, as well as use the system Spack as a secondary library.\nTo do this, BSC Users wishing to install software with their own Spack will need to download and install it at their Home.\n\nInstall Spack in your Home [#install-spack-in-your-home]\n\n<link>Download the new version of Spack[https://github.com/spack/spack/releases]</link>  and\n <link>Follow the official Spack guide[https://spack.readthedocs.io/en/latest/]</link>\nNow you should have working Spack installation in your home, using the default system python, making sure to   ``` module unload ```   any python modules you might have\n\nChaining Spack Installation [#chaining-spack-installation]\n\nCreate the   ``` upstreams.yaml ```   in accordance with the example below for the GPP partition in your Spack:\n$HOME/spack/etc/spack/defaults/upstreams.yaml\n\n```\n upstreams :  \n    system_spack :  \n      install_tree :  /apps/GPP/SPACK/0.21.2/opt/spack \n\n```\n\nSame for the ACC partition:\n\n```\n upstreams :  \n    system_spack :  \n      install_tree :  /apps/ACC/SPACK/0.21.2/opt/spack \n\n```\n\nIf you use   ``` spack find ```   you will be able to view all packages of the Spack system using your home Spack\n\nInstalling with Spack [#installing-with-spack]\n\n\t*  List all avaliable packages:\n\n```\n spack list \n\n```\n\n\t*  Check all the information about a package:\n\n```\n spack info  < package_name > \n\n```\n\n\t*  See what packages are going to be used for an installation:\n\n```\n spack spec  < package_name > \n\n```\n\n\t*  Install/Uninstall a package:\n\n```\n spack  ( un ) install  < package_name > \n\n```\n\ninfo \n\t*  When undertaking a specification/installation, it is possible to utilise the\nconstraints offered by Spack to ensure that an installation is carried out in\naccordance with your needs. spack spec/install <package_name>  ``` %<compiler> ```  spack spec/install <package_name>  ``` @<version> ```  spack spec/install <package_name>  ``` ^<package_name> ```\n\nOther Users [#other-users]\n\nOther Users are unable to access the glogin4 node and lack of internet connection.\nAs a result, they are unable to install new packages in Spack.\nBefore requesting the installation of a new package, please ensure that it is\navailable and specify the version, compiler and constraints. If it is not provided,\nthe default version will be installed.\n\n\t*  List all avaliable packages:\n\n```\n spack list \n\n```\n\n\t*  Check all the information about a package:\n\n```\n spack info  < package_name > \n\n```\n\ninfo \n\t*  Specify the constraints offered by Spack to ensure that an installation is carried out in\naccordance with your needs. spack spec/install <package_name>  ``` %<compiler> ```  spack spec/install <package_name>  ``` @<version> ```  spack spec/install <package_name>  ``` ^<package_name> ```"
+}

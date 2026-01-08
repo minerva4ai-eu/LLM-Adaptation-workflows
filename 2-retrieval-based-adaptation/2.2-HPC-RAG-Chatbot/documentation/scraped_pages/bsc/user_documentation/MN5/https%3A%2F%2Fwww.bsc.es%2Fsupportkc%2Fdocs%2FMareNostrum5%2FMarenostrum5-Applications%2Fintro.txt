@@ -1,0 +1,26 @@
+MareNostrum 5 (mn5)
+
+Applications Overview [#applications-overview]
+
+This section showcases examples of widely used scientific applications on  MareNostrum 5 (mn5) . These examples can help you understand how applications scale and perform on different partitions of the system.
+The selected applications include:
+
+	*  CP2K
+	*  GROMACS
+	*  NAMD
+	*  QuantumESPRESSO
+	*  VASP
+Each of these applications has been executed and benchmarked on both the  General Purpose Partition (GPP)  and the  Accelerated Partition (ACC) . Example job scripts are also provided to help you run similar workloads. You can explore the results and configurations by selecting one of the partitions below.
+
+ Execution Results [#-execution-results]
+
+All execution results, including output logs, and performance data, are organized by  partition  and  application .
+You can find them in the following directories:
+
+	*  ``` /apps/GPP/<application>/example ```
+	*  ``` /apps/ACC/<application>/example ```
+Each directory contains:
+
+	*  Output logs and results
+	*  Performance metrics (e.g., WallTime, Performance)
+Please choose the appropriate partition and application to explore detailed execution results and benchmarks.

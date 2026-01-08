@@ -1,0 +1,133 @@
+{
+  "Nord4": [],
+  "System Overview [#system-overview]": [
+    {
+      "p": [
+        "Nord4 is a supercomputer based on Intel Xeon Platinum processors from the Skylake generation, and a part of the old MareNostrum 4 cluster."
+      ]
+    },
+    {
+      "p": [
+        "It is a Lenovo system composed of SD530 Compute Racks, an Intel Omni-Path high performance network interconnect and running SuSE Linux Enterprise Server as operating system."
+      ]
+    },
+    {
+      "p": [
+        "This general-purpose block consists of 1 rack housing 72 nodes with a grand total of 3456 processor cores.\nCompute nodes are equipped with:"
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "navstr": "2 socket Intel Xeon Platinum 8160 CPU with 24 cores each @ 2.10GHz for a total of "
+            },
+            {
+              "em": "48 cores per node"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "L1d 32K; L1i cache 32K; L2 cache 1024K; L3 cache 33792K"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "96 GB of main memory "
+            },
+            {
+              "em": "1.880 GB/core"
+            },
+            {
+              "navstr": ", 12x 8GB 2667Mhz DIMM (216 nodes high memory, 10368 cores with 7.928 GB/core)"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "100 Gbit/s Intel Omni-Path HFI Silicon 100 Series PCI-E adapter"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "10 Gbit Ethernet"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "200 GB local SSD available as temporary storage during jobs ($TMPDIR=/scratch/tmp/"
+            },
+            {
+              "navstr": ""
+            },
+            {
+              "navstr": "[jobid]"
+            },
+            {
+              "navstr": ""
+            },
+            {
+              "navstr": ")"
+            }
+          ]
+        }
+      ]
+    },
+    [
+      {
+        "navstr": "The processors support well-known vectorization instructions such as SSE, AVX up to "
+      },
+      {
+        "link": "AVX-512[https://software.intel.com/en-us/blogs/2013/avx-512-instructions]"
+      },
+      {
+        "navstr": "."
+      }
+    ],
+    {
+      "p": [
+        "Remember that the BIOS and kernel reserves memory, so the actual total usable RAM that commands like \"free\" or \"lstopo\" report will be slighlty lower than 96GB (~94GB)."
+      ]
+    }
+  ],
+  "Login Nodes [#login-nodes]": [
+    {
+      "p": [
+        "You can connect to Nord4 using three public login nodes. Please note that only incoming connections are allowed in the whole cluster. The logins are:"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "n4login1.bsc.es"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "n4login2.bsc.es"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "n4login3.bsc.es"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    }
+  ],
+  "page_text": "Nord4\n\nSystem Overview [#system-overview]\n\nNord4 is a supercomputer based on Intel Xeon Platinum processors from the Skylake generation, and a part of the old MareNostrum 4 cluster.\nIt is a Lenovo system composed of SD530 Compute Racks, an Intel Omni-Path high performance network interconnect and running SuSE Linux Enterprise Server as operating system.\nThis general-purpose block consists of 1 rack housing 72 nodes with a grand total of 3456 processor cores.\nCompute nodes are equipped with:\n\n\t*  2 socket Intel Xeon Platinum 8160 CPU with 24 cores each @ 2.10GHz for a total of 48 cores per node\n\t*  L1d 32K; L1i cache 32K; L2 cache 1024K; L3 cache 33792K\n\t*  96 GB of main memory 1.880 GB/core, 12x 8GB 2667Mhz DIMM (216 nodes high memory, 10368 cores with 7.928 GB/core)\n\t*  100 Gbit/s Intel Omni-Path HFI Silicon 100 Series PCI-E adapter\n\t*  10 Gbit Ethernet\n\t*  200 GB local SSD available as temporary storage during jobs ($TMPDIR=/scratch/tmp/[jobid])\nThe processors support well-known vectorization instructions such as SSE, AVX up to  <link>AVX-512[https://software.intel.com/en-us/blogs/2013/avx-512-instructions]</link> .\nRemember that the BIOS and kernel reserves memory, so the actual total usable RAM that commands like \"free\" or \"lstopo\" report will be slighlty lower than 96GB (~94GB).\n\nLogin Nodes [#login-nodes]\n\nYou can connect to Nord4 using three public login nodes. Please note that only incoming connections are allowed in the whole cluster. The logins are:\n\n```\n n4login1.bsc.es \n n4login2.bsc.es \n n4login3.bsc.es \n\n```"
+}

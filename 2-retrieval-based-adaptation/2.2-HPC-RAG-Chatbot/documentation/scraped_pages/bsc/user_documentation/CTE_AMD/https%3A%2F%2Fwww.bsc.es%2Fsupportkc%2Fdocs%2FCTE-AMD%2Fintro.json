@@ -1,0 +1,20 @@
+{
+  "CTE-AMD": [
+    {
+      "p": [
+        "This users guide for the CTE-AMD cluster is intended to provide the minimum amount of information needed by a new user of this system. As such, it assumes that the user is familiar with many of the standard features of supercomputing as the Unix operating system."
+      ]
+    },
+    {
+      "p": [
+        "Here you can find most of the information you need to use our computing resources and the technical documentation about the machine. Please read carefully this document and if any doubt arises do not hesitate to contact us."
+      ]
+    },
+    {
+      "p": [
+        "Also, you can find a Quick Guide in Spanish and English."
+      ]
+    }
+  ],
+  "page_text": "CTE-AMD\n\nThis users guide for the CTE-AMD cluster is intended to provide the minimum amount of information needed by a new user of this system. As such, it assumes that the user is familiar with many of the standard features of supercomputing as the Unix operating system.\nHere you can find most of the information you need to use our computing resources and the technical documentation about the machine. Please read carefully this document and if any doubt arises do not hesitate to contact us.\nAlso, you can find a Quick Guide in Spanish and English."
+}

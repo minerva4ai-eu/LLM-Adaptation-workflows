@@ -1,0 +1,487 @@
+{
+  "Accelerated Partition Applications": [],
+  "QuantumESPRESSO [#quantumespresso]": [],
+  "Overview [#overview]": [
+    {
+      "p": [
+        "Quantum ESPRESSO is an integrated suite of Open-Source computer codes for electronic-structure calculations and materials modeling at the nanoscale. It is based on density-functional theory, plane waves, and pseudopotentials. "
+      ]
+    }
+  ],
+  "Test Datasets [#test-datasets]": [
+    {
+      "p": [
+        "In our performance evaluation, we used the following input dataset:"
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "em": "Ta2O5-2x2xz-552.in"
+            }
+          ]
+        }
+      ]
+    },
+    [
+      {
+        "navstr": "This input file is extracted from the "
+      },
+      {
+        "navstr": ""
+      },
+      {
+        "navstr": "[Unified European Applications Benchmark Suite (UEABS)]"
+      }
+    ],
+    {
+      "p": [
+        "QuantumESPRESSO Dataset"
+      ]
+    },
+    {
+      "p": [
+        "Dataset characteristics:"
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "navstr": "Tantalum oxide(TA2O5)"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "Test Case: lignocellulose-rf.tpr [#test-case-lignocellulose-rftpr]": [],
+  "Sample Job Script [#sample-job-script]": [
+    {
+      "p": [
+        "Below is a sample job script for running GROMACS with the Ta2O5-2x2xz-552.in input file:"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "#!/bin/bash"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "#SBATCH --job-name=qe_run"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "#SBATCH --nodes=1"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "#SBATCH --ntasks-per-node=4  # Number of MPI ranks per node"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "#SBATCH --cpus-per-task=20     # Number of OpenMP threads per MPI rank"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "#SBATCH --time=04:00:00"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "#SBATCH --output=qe_out.out"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "#SBATCH --error=qe_out.err"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "#SBATCH --gres=gpu:4          # Specify the number of GPUs to be used for each node"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "#SBATCH --account=xxxx        # Specify the account"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "#SBATCH --partition=acc       # Running on the ACC partition"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "#SBATCH --qos=xxxxx           # Define the appropriate QoS"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "# Load required modules"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "module purge"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "module load nvidia-hpc-sdk libxc/7.0.0-nvidia quantumespresso/7.4-nvidia-nvhpcx"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "# Set environment variables"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "export"
+        },
+        {
+          "span": " "
+        },
+        {
+          "span": "SLURM_CPU_BIND"
+        },
+        {
+          "span": "="
+        },
+        {
+          "span": "none"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "# Run QuantumESPRESSO simulation"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "mpirun --bind-to none -x "
+        },
+        {
+          "span": "OMP_NUM_THREADS"
+        },
+        {
+          "span": "="
+        },
+        {
+          "span": "$SLURM_CPUS_PER_TASK"
+        },
+        {
+          "span": " wrapper.sh pw.x -input Ta2O5-2x2xz-552.in"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    }
+  ],
+  "Single Node Performance Results [#single-node-performance-results]": [
+    [
+      {
+        "navstr": "The table below shows performance results for different "
+      },
+      {
+        "em": "MPI rank  OpenMP thread"
+      },
+      {
+        "navstr": " configurations on a single ACC node (80 cores total, 4 GPUs). Lower values of WallTime(s) indicate better performance."
+      }
+    ],
+    {
+      "table": [
+        [
+          "Nodes",
+          "ntasks_per_node",
+          "cpus_per_task",
+          "WallTime_Result(s)"
+        ],
+        [
+          "1",
+          "1",
+          "80",
+          "5100"
+        ],
+        [
+          "1",
+          "2",
+          "40",
+          "2681.15"
+        ],
+        [
+          "\u00f0\u009f\u008f\u00861",
+          "4",
+          "20",
+          "1586.21"
+        ],
+        [
+          "1",
+          "8",
+          "10",
+          "2738.84"
+        ],
+        [
+          "1",
+          "10",
+          "8",
+          "3720"
+        ]
+      ]
+    },
+    [
+      {
+        "em": "Optimal Configuration"
+      },
+      {
+        "navstr": ": 4 MPI ranks  20 OpenMP thread per rank"
+      }
+    ]
+  ],
+  "Performance Visualization [#performance-visualization]": [
+    {
+      "p": [
+        "The chart below illustrates the performance of QuantumESPRESSO with different MPI and OpenMP configurations on a single node: "
+      ]
+    },
+    {
+      "p": [
+        ""
+      ]
+    }
+  ],
+  "Multi-Node Scaling Results [#multi-node-scaling-results]": [
+    {
+      "p": [
+        "Using the optimal configuration (4 MPI ranks  20 OpenMP thread), we tested strong scaling from 1 to 16 nodes:"
+      ]
+    },
+    {
+      "table": [
+        [
+          "Nodes",
+          "ntasks",
+          "ntasks_per_node",
+          "cpus_per_task",
+          "WallTime_Result(s)",
+          "Speedup"
+        ],
+        [
+          "1",
+          "4",
+          "4",
+          "20",
+          "1586.21",
+          "1.00"
+        ],
+        [
+          "2",
+          "8",
+          "4",
+          "20",
+          "807.34",
+          "1.96"
+        ],
+        [
+          "4",
+          "16",
+          "4",
+          "20",
+          "672.23",
+          "2.36"
+        ],
+        [
+          "8",
+          "32",
+          "4",
+          "20",
+          "699.43",
+          "2.27"
+        ],
+        [
+          "16",
+          "64",
+          "4",
+          "20",
+          "663.66",
+          "2.39"
+        ]
+      ]
+    }
+  ],
+  "Multi-Node Performance Visualization [#multi-node-performance-visualization]": [
+    {
+      "p": [
+        "The chart below shows the scaling performance across multiple nodes:"
+      ]
+    },
+    {
+      "p": [
+        ""
+      ]
+    },
+    {
+      "p": [
+        "Quantum ESPRESSO with the lignocellulose-rf.tpr test case shows good scalability up to 4 nodes, but performance plateaus beyond that, with minor variation. This suggests either a communication bottleneck, I/O limitations, or the test case being too small to benefit from more parallelism. Further tuning or a larger test case might be needed for improved scaling."
+      ]
+    }
+  ],
+  "page_text": "Accelerated Partition Applications\n\nQuantumESPRESSO [#quantumespresso]\n\nOverview [#overview]\n\nQuantum ESPRESSO is an integrated suite of Open-Source computer codes for electronic-structure calculations and materials modeling at the nanoscale. It is based on density-functional theory, plane waves, and pseudopotentials. \n\nTest Datasets [#test-datasets]\n\nIn our performance evaluation, we used the following input dataset:\n\n\t*  Ta2O5-2x2xz-552.in\nThis input file is extracted from the   [Unified European Applications Benchmark Suite (UEABS)]\nQuantumESPRESSO Dataset\nDataset characteristics:\n\n\t*  Tantalum oxide(TA2O5)\n\nTest Case: lignocellulose-rf.tpr [#test-case-lignocellulose-rftpr]\n\nSample Job Script [#sample-job-script]\n\nBelow is a sample job script for running GROMACS with the Ta2O5-2x2xz-552.in input file:\n\n```\n #!/bin/bash  \n  \n  #SBATCH --job-name=qe_run  \n  #SBATCH --nodes=1  \n  #SBATCH --ntasks-per-node=4  # Number of MPI ranks per node  \n  #SBATCH --cpus-per-task=20     # Number of OpenMP threads per MPI rank  \n  #SBATCH --time=04:00:00  \n  #SBATCH --output=qe_out.out  \n  #SBATCH --error=qe_out.err  \n  #SBATCH --gres=gpu:4          # Specify the number of GPUs to be used for each node  \n  #SBATCH --account=xxxx        # Specify the account  \n  #SBATCH --partition=acc       # Running on the ACC partition  \n  #SBATCH --qos=xxxxx           # Define the appropriate QoS  \n  \n  # Load required modules  \n module purge \n module load nvidia-hpc-sdk libxc/7.0.0-nvidia quantumespresso/7.4-nvidia-nvhpcx \n  \n  \n  # Set environment variables  \n  export   SLURM_CPU_BIND = none \n  \n  # Run QuantumESPRESSO simulation  \n mpirun --bind-to none -x  OMP_NUM_THREADS = $SLURM_CPUS_PER_TASK  wrapper.sh pw.x -input Ta2O5-2x2xz-552.in \n  \n\n```\n\nSingle Node Performance Results [#single-node-performance-results]\n\nThe table below shows performance results for different  MPI rank  OpenMP thread  configurations on a single ACC node (80 cores total, 4 GPUs). Lower values of WallTime(s) indicate better performance.\n\n<table>\n\tNodes | ntasks_per_node | cpus_per_task | WallTime_Result(s)\n\t1 | 1 | 80 | 5100\n\t1 | 2 | 40 | 2681.15\n\t\u00f0\u009f\u008f\u00861 | 4 | 20 | 1586.21\n\t1 | 8 | 10 | 2738.84\n\t1 | 10 | 8 | 3720\n</table>\n\nOptimal Configuration : 4 MPI ranks  20 OpenMP thread per rank\n\nPerformance Visualization [#performance-visualization]\n\nThe chart below illustrates the performance of QuantumESPRESSO with different MPI and OpenMP configurations on a single node: \n\nMulti-Node Scaling Results [#multi-node-scaling-results]\n\nUsing the optimal configuration (4 MPI ranks  20 OpenMP thread), we tested strong scaling from 1 to 16 nodes:\n\n<table>\n\tNodes | ntasks | ntasks_per_node | cpus_per_task | WallTime_Result(s) | Speedup\n\t1 | 4 | 4 | 20 | 1586.21 | 1.00\n\t2 | 8 | 4 | 20 | 807.34 | 1.96\n\t4 | 16 | 4 | 20 | 672.23 | 2.36\n\t8 | 32 | 4 | 20 | 699.43 | 2.27\n\t16 | 64 | 4 | 20 | 663.66 | 2.39\n</table>\n\nMulti-Node Performance Visualization [#multi-node-performance-visualization]\n\nThe chart below shows the scaling performance across multiple nodes:\n\nQuantum ESPRESSO with the lignocellulose-rf.tpr test case shows good scalability up to 4 nodes, but performance plateaus beyond that, with minor variation. This suggests either a communication bottleneck, I/O limitations, or the test case being too small to benefit from more parallelism. Further tuning or a larger test case might be needed for improved scaling."
+}

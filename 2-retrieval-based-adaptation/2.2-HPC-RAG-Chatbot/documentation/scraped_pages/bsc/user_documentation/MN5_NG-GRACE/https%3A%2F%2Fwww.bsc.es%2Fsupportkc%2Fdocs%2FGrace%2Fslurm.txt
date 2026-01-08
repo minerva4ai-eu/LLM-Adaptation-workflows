@@ -1,0 +1,430 @@
+NG-GRACE
+
+Running jobs [#running-jobs]
+
+Slurm  is the utility used for batch processing support,
+so all jobs must be run through it.
+This section provides information for getting started with
+job execution at the cluster.
+
+Submitting jobs [#submitting-jobs]
+
+The method for submitting jobs is to use the Slurm  batch  directives.
+To access more detailed information:
+
+```
+ man  sbatch 
+  man  srun 
+  man  salloc 
+
+```
+
+SBATCH commands [#sbatch-commands]
+
+The basic Slurm directives for submitting and overseeing jobs using  sbatch  include the following
+(refer to  <link>Job directives[#job-directives]</link>  for additional options):
+
+	*  Submit a job script to the queue system:
+```
+ sbatch -A, --account = { account }  -q, --qos = { qos }   { job_script }   [ args ] 
+```
+
+Example  [#example]
+```
+ sbatch -A bsc21 -q acc_bsccase myjob.sh 
+```
+!IMPORTANT! WARNING The system will generate specific error messages if an attempt is made to submit a job without specifying
+a Slurm account and/or queue (QoS): 
+	*   
+```
+ salloc: error: No account specified, please specify an account 
+ salloc: error: Job submit/allocate failed: Unspecified error 
+```
+ 
+	*   
+```
+ salloc: error: No QoS specified, please specify a QoS 
+ salloc: error: Job submit/allocate failed: Unspecified error 
+```
+	*  Display all submitted jobs (from all your current accounts/projects):
+```
+ squeue 
+```
+	*  Display all submitted jobs from a specific account or project:
+```
+ squeue -A, --account = { account } 
+```
+	*  Remove a job from the queue system, canceling the execution of the processes (if they were still running):
+```
+ scancel  { jobid } 
+```
+
+Queues (QoS) [#queues-qos]
+
+Several queues are present in the machines,
+and users may access different queues.
+Queues have unlike limits regarding the number
+of cores and duration for the jobs.
+Anytime you can  check all queues  you have access to
+and their limits by using:
+
+```
+ bsc_queues 
+
+```
+
+Standard queues [#standard-queues]
+
+Standard queues (QoS) limits are as follows:
+
+<table>
+	Queue | Max. number of nodes (cores) | Wallclock | Slurm QoS name | Slurm partition name
+	BSC | 102 (14,688) | 48h | ngp_bsc{case,cs,es,ls} | ngpp
+	Debug | 20 (2,880) | 2h | ngp_debug | ngpp
+	EuroHPC | 102 (14,688) | 72h | ngp_ehpc | ngpp
+	Interactive | 1 (48) | 2h | ngp_interactive | interactive
+	RES Class A | 102 (14,688) | 72h | ngp_resa | ngpp
+	RES Class B | 102 (14,688) | 48h | ngp_resb | ngpp
+	RES Class C | 20 (2,880) | 24h | ngp_resc | ngpp
+	Training | 20 (2,880) | 48h | ngp_training | ngpp
+</table>
+
+Special queues [#special-queues]
+
+Additionally, special/extra queues can be provided for extended or larger executions,
+subject to demonstrating the scalability and performance of the application,
+taking into account factors such as demand and the current workload of the machine,
+among other conditions.
+To request access to these specialized queues, please
+ <link>get in touch with us[/supportkc/FAQ#howwhen-may-i-contact-support-team]</link> .
+
+Interactive jobs [#interactive-jobs]
+
+Allocation of an interactive session has to be done through Slurm:
+
+```
+ salloc -A, --account = { account }  -q, --qos = { qos }   [  OPTIONS  ] 
+
+```
+
+Here are some of the parameters you can use with  salloc  (see also  <link>Job directives[#job-directives]</link> ):
+
+```
+ -J, --job-name = { name }  
+ -q, --qos = { name }  
+ -p, --partition = { name }  
+  
+ -t, --time = { time }  
+ -n, --ntasks = { number }  
+ -c, --cpus-per-task = { number }  
+ -N, --nodes = { number }  
+  
+ --exclusive 
+ --x11 
+
+```
+
+Examples [#examples]
+
+	*  Request an interactive session for 10 minutes, 1 task, 4 CPUs (cores) per task, in the "interactive" partition:
+```
+ salloc -A bsc21 -t 00:10:00 -n  1  -c  4  -q ngp_interactive -J myjob 
+```
+	*  Request an interactive session on a compute node in exclusive mode (without sharing resources):
+```
+ salloc -A bsc21 -q ngp_debug --exclusive 
+ salloc -A bsc21 -q ngp_bsccase --exclusive 
+```
+
+Job directives [#job-directives]
+
+A job script must include a set of directives to convey the job's characteristics to the batch system. These directives
+appear as comments within the job script and must adhere to the syntax specified for  sbatch . Additionally, the job script
+may contain a set of commands to execute.
+sbatch  syntax is of the form:
+
+```
+ #SBATCH --directive=value 
+
+```
+
+Below are some of the most frequently used directives.
+
+Resource reservation [#resource-reservation]
+
+	*  Request the queue for the job:
+```
+ #SBATCH --qos={qos} 
+```
+!IMPORTANT! REMARK 
+	*  Remember that this parameter is mandatory when submitting jobs in the
+current MareNostrum 5 (mn5) configuration.
+	*  Set a time limit for the total runtime of the job:
+```
+ #SBATCH --time={time} #DD-HH:MM:SS 
+```
+!IMPORTANT! caution 
+	*  This field is mandatory, and you should set it to a value greater than the execution time needed for your application while
+staying within the time limit of the chosen queue.
+	*  Please be aware that your job will be terminated once the specified time has elapsed.
+	*  Set the number of processes to start:
+```
+ #SBATCH --ntasks={number} 
+```
+	*  Optionally, you can specify the number of threads each process will launch with the following directive:
+```
+ #SBATCH --cpus-per-task={number} 
+```
+!IMPORTANT! REMARK 
+	*  The total number of cores allocated to the job will be calculated as the product of ntasks and cpus-per-task.
+	*  Set the number of tasks assigned to a node:
+```
+ #SBATCH --ntasks-per-node={number} 
+```
+	*  Set the number of tasks assigned to a socket:
+```
+ #SBATCH --ntasks-per-socket={number} 
+```
+	*  Request exclusive use of assigned nodes without sharing resources with other users:
+```
+ #SBATCH --exclusive 
+```
+!IMPORTANT! REMARKS 
+	*  This condition applies only to jobs that request a single node.
+	*  However, multi-node jobs will automatically utilize
+all requested nodes in exclusive mode.
+	*  Specify the number of nodes requested:
+```
+ #SBATCH --nodes={number} 
+```
+!IMPORTANT! REMARK 
+	*  Remember that if you request more than one node, this parameter will apply exclusivity to all nodes.
+Example 1  [#example-1]
+For instance, let's say we specify only one node with this parameter, but we only want to use two tasks
+that use only one core each:
+```
+ #SBATCH -N 1 
+ #SBATCH -n 2 
+ #SBATCH -c 1 
+```
+This will only request using the total resources, just two cores. The remaining resources of the used
+node will be left available for other users.
+Example 2  [#example-2]
+If we request more than one node (keeping the other parameters unchanged), as follows:
+```
+ #SBATCH -N 2 
+ #SBATCH -n 2 
+ #SBATCH -c 1 
+```
+It will demand exclusivity for both nodes, implying a request for the total resources of both nodes without sharing
+them with other users. In NG-GRACE, each node has 144 cores, so in this example, it will request 288 cores.!IMPORTANT! IMPORTANT It's essential to be aware of this behaviour because it will allocate the CPU time of all 288 cores to your computation
+time budget (if applicable), even if you specify the usage of only two cores.
+	*  Sometimes, node reservations may be approved for executions exclusive to specific accounts, which is particularly beneficial for educational courses. To specify the reservation name for job allocation, assuming your account has access to that reservation:
+```
+ #SBATCH --reservation={name} 
+```
+
+Job arrays [#job-arrays]
+
+	*  Submit a job array for the execution of multiple jobs with identical parameters:
+```
+ #SBATCH --array={indexes} 
+```
+!IMPORTANT! REMARKS 
+	*  The index specification determines which array index values to utilize.
+	*  Multiple values can be indicated using a comma-separated list and/or a range of values with a "-" separator.Job arrays will include the configuration of two additional environment variables:
+		**  ``` SLURM_ARRAY_JOB_ID ``` 	: will be assigned the initial job ID of the array.
+		**  ``` SLURM_ARRAY_TASK_ID ``` 	: will be assigned the job array index value.
+Example  [#example-3]
+```
+ sbatch --array = 1 -3 job.cmd 
+ Submitted batch job  36 
+```
+Will create a job array consisting of three jobs, and subsequently, the environment variables will be configured as follows:
+```
+ # Job 1  
+  SLURM_JOB_ID = 36  
+  SLURM_ARRAY_JOB_ID = 36  
+  SLURM_ARRAY_TASK_ID = 1  
+  
+  # Job 2  
+  SLURM_JOB_ID = 37  
+  SLURM_ARRAY_JOB_ID = 36  
+  SLURM_ARRAY_TASK_ID = 2  
+  
+  # Job 3  
+  SLURM_JOB_ID = 38  
+  SLURM_ARRAY_JOB_ID = 36  
+  SLURM_ARRAY_TASK_ID = 3 
+```
+
+Working directory and job output/error files [#working-directory-and-job-outputerror-files]
+
+	*  Establish the working directory for your job, indicating the location where the job will be executed:
+```
+ #SBATCH --chdir={pathname} 
+```
+!IMPORTANT! caution 
+	*  If not explicitly specified, it defaults to the current working directory when the job is submitted.
+	*  Specify the filenames to which to redirect the job's standard output (stdout) and standard error output (stderr):
+```
+ #SBATCH --output={filename} 
+ #SBATCH --error={filename} 
+```
+
+Email notifications [#email-notifications]
+
+	*  These two directives are presented together as they should be utilized simultaneously. They activate email notifications, which are triggered when a job commences its execution (begin), concludes its execution (end), or both (all):
+```
+ #SBATCH --mail-type={begin|end|all|none} 
+ #SBATCH --mail-user={email} 
+```
+
+Example (notified at the end of the job execution)  [#example-notified-at-the-end-of-the-job-execution]
+```
+ #SBATCH --mail-type=end 
+ #SBATCH --mail-user=brucespringsteen@bsc.es 
+```
+!IMPORTANT! REMARKS 
+	*  The  ``` none ```  option doesn't trigger any e-mail; it is the same as not putting the directives.
+	*  The only requirement is that the specified email is valid and matches the one you use for the HPC User Portal
+(you may wonder, what is the HPC User Portal? An excellent question; you can find more information <link>here[/supportkc/docs-utilities/hpc_portal]</link>).
+
+Some useful Slurm's environment variables [#some-useful-slurms-environment-variables]
+
+<table>
+	Variable | Meaning
+	SLURM_JOBID | Specifies the job ID of the executing job
+	SLURM_NPROCS | Specifies the total number of processes in the job
+	SLURM_NNODES | Is the actual number of nodes assigned to run your job
+	SLURM_PROCID | Specifies the MPI rank (or relative process ID) for the current process. The range is from 0-(SLURM_NPROCS-1)
+	SLURM_NODEID | Specifies relative node ID of the current job. The range is from 0-(SLURM_NNODES-1)
+	SLURM_LOCALID | Specifies the node-local task ID for the process within a job
+</table>
+
+Job examples [#job-examples]
+
+Sequential job [#sequential-job]
+
+	*  Executing a sequential job:
+```
+ #!/bin/bash 
+ #SBATCH --job-name=seq_job 
+ #SBATCH --chdir=. 
+ #SBATCH --output=serial_%j.out 
+ #SBATCH --error=serial_%j.err 
+ #SBATCH --ntasks=1 
+ #SBATCH --time=00:02:00 
+  
+ ./serial_binary 
+```
+
+Parallel jobs [#parallel-jobs]
+
+	*  Running an OpenMP job on a single node utilizing 144 cores within the 'ngp_debug' queue:
+```
+ #!/bin/bash 
+ #SBATCH --job-name=omp_job 
+ #SBATCH --chdir=. 
+ #SBATCH --output=omp_%j.out 
+ #SBATCH --error=omp_%j.err 
+ #SBATCH --cpus-per-task=144 
+ #SBATCH --ntasks=1 
+ #SBATCH --time=00:10:00 
+ #SBATCH --qos=ngp_debug 
+  
+ export SRUN_CPUS_PER_TASK=${SLURM_CPUS_PER_TASK} 
+  
+ ./openmp_binary 
+```
+	*  Running a pure MPI job on two complete nodes:
+```
+ #!/bin/bash 
+ #SBATCH --job-name=mpi_job 
+ #SBATCH --output=mpi_%j.out 
+ #SBATCH --error=mpi_%j.err 
+ #SBATCH --ntasks=288 
+  
+ srun ./mpi_binary 
+```
+	*  Running a hybrid MPI+OpenMP job on two complete nodes with 72 MPI tasks (36 per node), each using 4 cores via OpenMP:
+```
+ #!/bin/bash 
+ #SBATCH --job-name=hybrid_job 
+ #SBATCH --chdir=. 
+ #SBATCH --output=mpi_%j.out 
+ #SBATCH --error=mpi_%j.err 
+ #SBATCH --ntasks=72 
+ #SBATCH --cpus-per-task=4 
+ #SBATCH --tasks-per-node=36 
+ #SBATCH --time=00:02:00 
+  
+ export SRUN_CPUS_PER_TASK=${SLURM_CPUS_PER_TASK} 
+  
+ srun ./hybrid_binary 
+```
+
+Understanding job status and reason codes [#understanding-job-status-and-reason-codes]
+
+When using the   ``` squeue ```   command, Slurm provides information about the status of your submitted jobs. If a job is still waiting
+before execution, it will be accompanied by a reason. Slurm employs specific codes to show this information, and the following section
+explains the significance of the most relevant ones.
+
+Job state codes [#job-state-codes]
+
+Common state codes for submitted jobs include:
+
+	*  COMPLETED (CD): The job has completed the execution.
+	*  COMPLETING (CG): The job is finishing, but some processes are still active.
+	*  FAILED (F): The job terminated with a non-zero exit code.
+	*  PENDING (PD): The job is waiting for resource allocation. The most common state after running  ``` sbatch ``` , it will run eventually.
+	*  PREEMPTED (PR): The job was terminated because of preemption by another job.
+	*  RUNNING (R): The job is allocated and running.
+	*  SUSPENDED (S): A running job has been stopped with its cores released to other jobs.
+	*  STOPPED (ST): A running job has been stopped with its cores retained.
+
+Job reason codes [#job-reason-codes]
+
+The following list outlines the most frequently encountered reason codes for jobs that have been submitted
+but have not yet entered the running state:
+
+	*  Priority: One or more higher priority jobs is in queue for running. Your job will eventually run.
+	*  Dependency: This job is waiting for a dependent job to complete and will run afterwards.
+	*  Resources: The job is waiting for resources to become available and will eventually run.
+	*  InvalidAccount: The jobs account is invalid. Cancel the job and resubmit with correct account.
+	*  InvaldQoS: The jobs QoS is invalid. Cancel the job and resubmit with correct account.
+	*  QOSGrpCpuLimit: All CPUs assigned to your jobs specified QoS are in use; job will run eventually.
+	*  QOSGrpMaxJobsLimit: Maximum number of jobs for your jobs QoS have been met; job will run eventually.
+	*  QOSGrpNodeLimit: All nodes assigned to your jobs specified QoS are in use; job will run eventually.
+	*  PartitionCpuLimit: All CPUs assigned to your jobs specified partition are in use; job will run eventually.
+	*  PartitionMaxJobsLimit: Maximum number of jobs for your jobs partition have been met; job will run eventually.
+	*  PartitionNodeLimit: All nodes assigned to your jobs specified partition are in use; job will run eventually.
+	*  AssociationCpuLimit: All CPUs assigned to your jobs specified association are in use; job will run eventually.
+	*  AssociationMaxJobsLimit: Maximum number of jobs for your jobs association have been met; job will run eventually.
+	*  AssociationNodeLimit: All nodes assigned to your jobs specified association are in use; job will run eventually.
+
+Resource usage and job priorities [#resource-usage-and-job-priorities]
+
+Projects will be allocated a specific amount of  compute hours  or  core hours  for utilization. A single core hour represents the computational
+time of one core over one hour. For instance, if a full node with 144 cores runs a job for one hour, it will consume 144 core hours
+from the allocated budget.
+The accounting relies solely on the utilization of compute hours.
+Various factors determine a  job's priority  and subsequent scheduling, the most significant being job size, queue waiting time, and
+fair share among groups:
+
+	*  All BSC clusters are designed to prioritize and favor larger executions, giving higher priority to jobs that utilize more cores.
+	*  The waiting time in queues is also considered, and jobs progressively gain more priority the longer they wait.
+	*  Additionally, our queue system incorporates a fair-share policy among groups. Users with fewer executed jobs and consumed compute
+hours receive higher priority for their jobs compared to groups with increased usage. This ensures a fair distribution of computing time,
+allowing users to run jobs without favouring one group over another.
+You can review your current fair-share score using the command:
+
+```
+ sshare -la 
+
+```
+
+Notifications [#notifications]
+
+Currently, receiving email notifications about job status is not supported. To monitor the execution or completion of your jobs,
+you must connect to the system and manually check their status. Automatic notifications are planned to be enabled in the future.

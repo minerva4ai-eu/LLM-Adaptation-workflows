@@ -1,0 +1,463 @@
+{
+  "Quick guides": [],
+  "English": [],
+  "Index [#index]": [
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "link": "Log in to the cluster[#connectingto]"
+            },
+            {
+              "sublist": [
+                "",
+                {
+                  "list": [
+                    {
+                      "li": [
+                        {
+                          "link": "Login nodes (logins)[#loginnodes]"
+                        }
+                      ]
+                    },
+                    {
+                      "li": [
+                        {
+                          "link": "Password change[#passwordchange]"
+                        }
+                      ]
+                    },
+                    {
+                      "li": [
+                        {
+                          "link": "Access from/to the outside[#outsideconnect]"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "link": "Directories and file systems[#filesystems]"
+            },
+            {
+              "sublist": [
+                "",
+                {
+                  "list": [
+                    {
+                      "li": [
+                        {
+                          "link": "Basic directories under GPFS[#gpfsdirectories]"
+                        }
+                      ]
+                    },
+                    {
+                      "li": [
+                        {
+                          "link": "Storage space limits/quotas[#bscquota]"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "link": "Running jobs[#runningjobs]"
+            },
+            {
+              "sublist": [
+                "",
+                {
+                  "list": [
+                    {
+                      "li": [
+                        {
+                          "link": "Submit to queues[#submittingjobs]"
+                        }
+                      ]
+                    },
+                    {
+                      "li": [
+                        {
+                          "link": "Queue limits[#bscqueues]"
+                        }
+                      ]
+                    },
+                    {
+                      "li": [
+                        {
+                          "link": "Interactive jobs[#interactive]"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "Log in to the cluster [#ToC-connectingto]": [
+    [
+      {
+        "div": [
+          {
+            "span": ""
+          },
+          {
+            "navstr": "IMPORTANT"
+          }
+        ]
+      },
+      {
+        "div": [
+          {
+            "p": [
+              {
+                "em": "The accounts are for personal and non-transferable usage."
+              },
+              {
+                "navstr": " If the project\nrequires someone else's access to the machine or any increase\nin the assigned resources, the project manager will be in charge\nto make this type of request."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  ],
+  "Login nodes [#ToC-loginnodes]": [
+    {
+      "table": [
+        [
+          "Cluster",
+          ""
+        ],
+        [
+          "MareNostrum 5 (mn5) (GP)",
+          "glogin1.bsc.esglogin2.bsc.esglogin4.bsc.es (BSC Only)"
+        ],
+        [
+          "MareNostrum 5 (mn5) (ACC)",
+          "alogin1.bsc.esalogin2.bsc.esalogin4.bsc.es (BSC Only)"
+        ],
+        [
+          "CTE-AMD",
+          "amdlogin1.bsc.es"
+        ],
+        [
+          "Huawei",
+          "hualogin1.bsc.es"
+        ],
+        [
+          "Nord3v2",
+          "nord1.bsc.esnord2.bsc.esnord3.bsc.esnord4.bsc.es"
+        ]
+      ]
+    },
+    {
+      "p": [
+        "All connections must be done through SSH (Secure SHell), for example:"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "mylaptop$> ssh {username}@glogin1.bsc.es"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    }
+  ],
+  "Password change [#ToC-passwordchange]": [
+    {
+      "p": [
+        "For security reasons, you must change the first password."
+      ]
+    },
+    {
+      "p": [
+        "To change your password, you have to login at the Transfer machine:"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "mylaptop$> ssh {username}@transfer1.bsc.es"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "p": [
+        "using the same username and password than in the cluster. Then, you have to\nuse the 'passwd' command."
+      ]
+    },
+    {
+      "p": [
+        "The new password will become effective after about 10 minutes."
+      ]
+    }
+  ],
+  "Access from/to the outside [#ToC-outsideconnect]": [
+    {
+      "p": [
+        "The login nodes are the only nodes accessible from the outside, but no connections\nare allowed from the cluster to the outside world for security reasons."
+      ]
+    },
+    {
+      "p": [
+        "All file transfers from/to the outside must be executed from your local machine\nand not within the cluster:"
+      ]
+    }
+  ],
+  "Example to copy files or directories from MN5 to an external machine: [#example-to-copy-files-or-directories-from-mn5-to-an-external-machine]": [
+    {
+      "code-block": [
+        {
+          "span": " mylaptop$> scp -r {username}@transfer1.bsc.es:\"MN5_SOURCE_dir\" \"mylaptop_DEST_dir\""
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    }
+  ],
+  "Example to copy files or directories from an external machine to MN5: [#example-to-copy-files-or-directories-from-an-external-machine-to-mn5]": [
+    {
+      "code-block": [
+        {
+          "span": " mylaptop$> scp -r \"mylaptop_SOURCE_dir\" {username}@transfer1.bsc.es:\"MN5_DEST_dir\""
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    }
+  ],
+  "Directories and file systems [#ToC-filesystems]": [
+    {
+      "p": [
+        "There are different partitions of disk space. Each area may have specific size limits and usage policies."
+      ]
+    }
+  ],
+  "Basic directories under GPFS [#ToC-gpfsdirectories]": [
+    {
+      "p": [
+        "GPFS (General Parallel File System, a distributed networked filesystem) can be accessed from all the nodes and the Transfer machine (transfer1.bsc.es)."
+      ]
+    },
+    {
+      "p": [
+        "The available GPFS directories and file systems are:"
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "p": [
+                {
+                  "code-inline": "/apps"
+                },
+                {
+                  "navstr": ": In this filesystem reside applications and libraries already installed on the machine for everyday use. Users cannot write to it."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                {
+                  "code-inline": "/gpfs/home"
+                },
+                {
+                  "navstr": ": After logging in, this is the default work area where users can save source code, scripts, and other personal data. The space quota is individual based (with a relatively lessened capacity). "
+                },
+                {
+                  "em": "Not recommended for running jobs; please run your jobs on your groups /gpfs/projects or /gpfs/scratch instead"
+                },
+                {
+                  "navstr": "."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                {
+                  "code-inline": "/gpfs/projects"
+                },
+                {
+                  "navstr": ": It's intended for data sharing between users of the same group or project. All members of the group share the space quota."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                {
+                  "code-inline": "/gpfs/scratch"
+                },
+                {
+                  "navstr": ": Similar to /gpfs/projects, but without backup. Used, for example, to store temporary job files during execution. All members of the group share the space quota."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "Storage space limits/quotas [#ToC-bscquota]": [
+    {
+      "p": [
+        "To check the limits of disk space, as well as the quotas of current use for each file system:"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": " $> bsc_quota"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    }
+  ],
+  "Running jobs [#ToC-runningjobs]": [],
+  "Submit to queues [#ToC-submittingjobs]": [
+    {
+      "p": [
+        "Jobs submission to the queue system have to be done through the Slurm directives,\nfor example:"
+      ]
+    }
+  ],
+  "To submit a job: [#to-submit-a-job]": [
+    {
+      "code-block": [
+        {
+          "span": " $> sbatch {job_script}"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    }
+  ],
+  "To show all the submitted jobs: [#to-show-all-the-submitted-jobs]": [
+    {
+      "code-block": [
+        {
+          "span": " $> squeue"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    }
+  ],
+  "To cancel a job: [#to-cancel-a-job]": [
+    {
+      "code-block": [
+        {
+          "span": " $> scancel {job_id}"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    }
+  ],
+  "Queue limits [#ToC-bscqueues]": [
+    {
+      "p": [
+        "To check the limits for the queues (QoS) assigned to the project, you can run:"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": " $> bsc_queues"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    }
+  ],
+  "Interactive jobs [#ToC-interactive]": [],
+  "Interactive sessions [#interactive-sessions]": [
+    {
+      "p": [
+        "Allocation of an interactive session has to be done through Slurm, for example:"
+      ]
+    }
+  ],
+  "To request an interactive session on a compute node: [#to-request-an-interactive-session-on-a-compute-node]": [
+    {
+      "code-block": [
+        {
+          "span": " $> salloc -A {group} -q {queue} -n 1 -c 4  # example to request 1 task, 4 CPU (cores) per task"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    }
+  ],
+  "To request an interactive session on a non-shared (exclusive) compute node: [#to-request-an-interactive-session-on-a-non-shared-exclusive-compute-node]": [
+    {
+      "code-block": [
+        {
+          "span": " $> salloc -A {group} -q {queue} --exclusive"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    }
+  ],
+  "To request an interactive session on a compute node using GPUs: [#to-request-an-interactive-session-on-a-compute-node-using-gpus]": [
+    {
+      "code-block": [
+        {
+          "span": " $> salloc -A {group} -q {queue} -c 80 --gres=gpu:2  # example to request 80 CPU (cores) + 2 GPU"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    }
+  ],
+  "page_text": "Quick guides\n\nEnglish\n\nIndex [#index]\n\n\t*  <link>Log in to the cluster[#connectingto]</link>\n\t\t**  <link>Login nodes (logins)[#loginnodes]</link>\n\t\t**  <link>Password change[#passwordchange]</link>\n\t\t**  <link>Access from/to the outside[#outsideconnect]</link>\n\t*  <link>Directories and file systems[#filesystems]</link>\n\t\t**  <link>Basic directories under GPFS[#gpfsdirectories]</link>\n\t\t**  <link>Storage space limits/quotas[#bscquota]</link>\n\t*  <link>Running jobs[#runningjobs]</link>\n\t\t**  <link>Submit to queues[#submittingjobs]</link>\n\t\t**  <link>Queue limits[#bscqueues]</link>\n\t\t**  <link>Interactive jobs[#interactive]</link>\n\nLog in to the cluster [#ToC-connectingto]\n\nIMPORTANT The accounts are for personal and non-transferable usage. If the project\nrequires someone else's access to the machine or any increase\nin the assigned resources, the project manager will be in charge\nto make this type of request.\n\nLogin nodes [#ToC-loginnodes]\n\n<table>\n\tCluster | \n\tMareNostrum 5 (mn5) (GP) | glogin1.bsc.esglogin2.bsc.esglogin4.bsc.es (BSC Only)\n\tMareNostrum 5 (mn5) (ACC) | alogin1.bsc.esalogin2.bsc.esalogin4.bsc.es (BSC Only)\n\tCTE-AMD | amdlogin1.bsc.es\n\tHuawei | hualogin1.bsc.es\n\tNord3v2 | nord1.bsc.esnord2.bsc.esnord3.bsc.esnord4.bsc.es\n</table>\n\nAll connections must be done through SSH (Secure SHell), for example:\n\n```\n mylaptop$> ssh {username}@glogin1.bsc.es \n\n```\n\nPassword change [#ToC-passwordchange]\n\nFor security reasons, you must change the first password.\nTo change your password, you have to login at the Transfer machine:\n\n```\n mylaptop$> ssh {username}@transfer1.bsc.es \n\n```\n\nusing the same username and password than in the cluster. Then, you have to\nuse the 'passwd' command.\nThe new password will become effective after about 10 minutes.\n\nAccess from/to the outside [#ToC-outsideconnect]\n\nThe login nodes are the only nodes accessible from the outside, but no connections\nare allowed from the cluster to the outside world for security reasons.\nAll file transfers from/to the outside must be executed from your local machine\nand not within the cluster:\n\nExample to copy files or directories from MN5 to an external machine: [#example-to-copy-files-or-directories-from-mn5-to-an-external-machine]\n\n```\n  mylaptop$> scp -r {username}@transfer1.bsc.es:\"MN5_SOURCE_dir\" \"mylaptop_DEST_dir\" \n\n```\n\nExample to copy files or directories from an external machine to MN5: [#example-to-copy-files-or-directories-from-an-external-machine-to-mn5]\n\n```\n  mylaptop$> scp -r \"mylaptop_SOURCE_dir\" {username}@transfer1.bsc.es:\"MN5_DEST_dir\" \n\n```\n\nDirectories and file systems [#ToC-filesystems]\n\nThere are different partitions of disk space. Each area may have specific size limits and usage policies.\n\nBasic directories under GPFS [#ToC-gpfsdirectories]\n\nGPFS (General Parallel File System, a distributed networked filesystem) can be accessed from all the nodes and the Transfer machine (transfer1.bsc.es).\nThe available GPFS directories and file systems are:\n\n\t*  ``` /apps ``` : In this filesystem reside applications and libraries already installed on the machine for everyday use. Users cannot write to it.\n\t*  ``` /gpfs/home ``` : After logging in, this is the default work area where users can save source code, scripts, and other personal data. The space quota is individual based (with a relatively lessened capacity). Not recommended for running jobs; please run your jobs on your groups /gpfs/projects or /gpfs/scratch instead.\n\t*  ``` /gpfs/projects ``` : It's intended for data sharing between users of the same group or project. All members of the group share the space quota.\n\t*  ``` /gpfs/scratch ``` : Similar to /gpfs/projects, but without backup. Used, for example, to store temporary job files during execution. All members of the group share the space quota.\n\nStorage space limits/quotas [#ToC-bscquota]\n\nTo check the limits of disk space, as well as the quotas of current use for each file system:\n\n```\n  $> bsc_quota \n\n```\n\nRunning jobs [#ToC-runningjobs]\n\nSubmit to queues [#ToC-submittingjobs]\n\nJobs submission to the queue system have to be done through the Slurm directives,\nfor example:\n\nTo submit a job: [#to-submit-a-job]\n\n```\n  $> sbatch {job_script} \n\n```\n\nTo show all the submitted jobs: [#to-show-all-the-submitted-jobs]\n\n```\n  $> squeue \n\n```\n\nTo cancel a job: [#to-cancel-a-job]\n\n```\n  $> scancel {job_id} \n\n```\n\nQueue limits [#ToC-bscqueues]\n\nTo check the limits for the queues (QoS) assigned to the project, you can run:\n\n```\n  $> bsc_queues \n\n```\n\nInteractive jobs [#ToC-interactive]\n\nInteractive sessions [#interactive-sessions]\n\nAllocation of an interactive session has to be done through Slurm, for example:\n\nTo request an interactive session on a compute node: [#to-request-an-interactive-session-on-a-compute-node]\n\n```\n  $> salloc -A {group} -q {queue} -n 1 -c 4  # example to request 1 task, 4 CPU (cores) per task \n\n```\n\nTo request an interactive session on a non-shared (exclusive) compute node: [#to-request-an-interactive-session-on-a-non-shared-exclusive-compute-node]\n\n```\n  $> salloc -A {group} -q {queue} --exclusive \n\n```\n\nTo request an interactive session on a compute node using GPUs: [#to-request-an-interactive-session-on-a-compute-node-using-gpus]\n\n```\n  $> salloc -A {group} -q {queue} -c 80 --gres=gpu:2  # example to request 80 CPU (cores) + 2 GPU \n\n```"
+}

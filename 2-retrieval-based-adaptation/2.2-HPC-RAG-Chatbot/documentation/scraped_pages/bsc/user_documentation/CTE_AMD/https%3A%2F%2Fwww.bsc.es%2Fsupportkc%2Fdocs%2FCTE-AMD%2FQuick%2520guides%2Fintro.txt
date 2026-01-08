@@ -1,0 +1,3 @@
+Introduction
+
+These Quick Guides are a summarised version of our HPC Documentation, they provide a brief explanation so you can get to start using the machine as soon as possible. You can find them in various languages:

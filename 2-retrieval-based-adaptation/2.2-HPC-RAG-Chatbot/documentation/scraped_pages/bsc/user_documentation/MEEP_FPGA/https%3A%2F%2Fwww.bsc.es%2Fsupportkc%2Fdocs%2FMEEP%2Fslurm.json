@@ -1,0 +1,1201 @@
+{
+  "Running Jobs": [
+    {
+      "p": [
+        "Slurm is the utility used for batch processing support, so all jobs must be run through\nit. This section provides information for getting started with job execution at the Cluster."
+      ]
+    }
+  ],
+  "General considerations for MEEP FPGA cluster [#general-considerations-for-meep-fpga-cluster]": [
+    [
+      {
+        "div": [
+          {
+            "span": ""
+          },
+          {
+            "navstr": "caution"
+          }
+        ]
+      },
+      {
+        "div": [
+          {
+            "p": [
+              "Due to the particularities of this cluster, there are some considerations to have in mind when trying to allocate their resources.\nThis section will briefly cover them, with further details in the following sections."
+            ]
+          }
+        ]
+      }
+    ],
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "em": "Each FPGA node has 8 FPGAs, you are required to allocate all of them when requesting a node"
+            },
+            {
+              "navstr": ". You cannot allocate less than a full node due to the underlying infrastructure particularities of the FPGA setup."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "em": "If you want to allocate FPGA nodes"
+            },
+            {
+              "navstr": ", the mandatory mechanism for it is the \"--constraint="
+            },
+            {
+              "navstr": ""
+            },
+            {
+              "navstr": "[dmadma, dmanone]"
+            },
+            {
+              "navstr": ""
+            },
+            {
+              "navstr": "\" Slurm option, instead of the usual \"--gres\" option of GPU clusters. Please check the job directives section for more information."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "em": "If you want to allocate general purpose compute nodes"
+            },
+            {
+              "navstr": ", you are required to specify the \"--partition=gpp\" Slurm option. Please check the job directives section for more information."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "Interactive Sessions [#interactive-sessions]": [
+    {
+      "p": [
+        "Allocation of an interactive session has to be done through\nSLURM:"
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "navstr": "Interactive session on a general purpose node for 10 minutes, 1 task, 40 CPUs (cores) per task:"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "salloc -t 00:10:00 -n "
+        },
+        {
+          "span": "1"
+        },
+        {
+          "span": " -c "
+        },
+        {
+          "span": "40"
+        },
+        {
+          "span": " --partition"
+        },
+        {
+          "span": "="
+        },
+        {
+          "span": "gpp "
+        },
+        {
+          "span": "["
+        },
+        {
+          "span": " -J "
+        },
+        {
+          "span": "{"
+        },
+        {
+          "span": "job_name"
+        },
+        {
+          "span": "}"
+        },
+        {
+          "span": " "
+        },
+        {
+          "span": "]"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "navstr": "Interactive session on a FPGA node for 10 minutes, 1 node and using the dmadma constraint:"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "salloc -t 00:10:00 -N "
+        },
+        {
+          "span": "1"
+        },
+        {
+          "span": " --constraint"
+        },
+        {
+          "span": "="
+        },
+        {
+          "span": "dmadma  "
+        },
+        {
+          "span": "["
+        },
+        {
+          "span": " -J "
+        },
+        {
+          "span": "{"
+        },
+        {
+          "span": "job_name"
+        },
+        {
+          "span": "}"
+        },
+        {
+          "span": " "
+        },
+        {
+          "span": "]"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "p": [
+        "Also, X11 forwarding can be enabled in interactive session by adding the \"--x11\" flag:"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "salloc "
+        },
+        {
+          "span": "<"
+        },
+        {
+          "span": "slurm_options"
+        },
+        {
+          "span": ">"
+        },
+        {
+          "span": " --x11"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    }
+  ],
+  "Submitting jobs [#submitting-jobs]": [
+    [
+      {
+        "navstr": "The method for submitting jobs is to use the SLURM "
+      },
+      {
+        "em": "sbatch"
+      },
+      {
+        "navstr": " directives directly."
+      }
+    ],
+    {
+      "p": [
+        "A job is the execution unit for SLURM. A job is defined by a text file containing\na set of directives describing the job's requirements, and the commands to execute."
+      ]
+    },
+    [
+      {
+        "navstr": "In order to ensure the proper scheduling of jobs, there are execution limitations\nin the number of nodes and cpus that cna be used at the same time by a group. You\nmay check those limits using command 'bsc"
+      },
+      {
+        "navstr": ""
+      },
+      {
+        "navstr": "_"
+      },
+      {
+        "navstr": ""
+      },
+      {
+        "navstr": "queues'. If you need to run an execution\nbigger than the limits already granted, you may "
+      },
+      {
+        "link": "contact us[/supportkc/contact]"
+      },
+      {
+        "navstr": "."
+      }
+    ]
+  ],
+  "SBATCH commands [#sbatch-commands]": [
+    [
+      {
+        "navstr": "These are the basic directives to submit jobs with "
+      },
+      {
+        "em": "sbatch"
+      },
+      {
+        "navstr": ":"
+      }
+    ],
+    {
+      "code-block": [
+        {
+          "span": "sbatch "
+        },
+        {
+          "span": "<"
+        },
+        {
+          "span": "job_script"
+        },
+        {
+          "span": ">"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    [
+      {
+        "navstr": "Submits a job script to the queue system (see "
+      },
+      {
+        "link": "Job directives[#job-directives]"
+      },
+      {
+        "navstr": ")."
+      }
+    ],
+    {
+      "code-block": [
+        {
+          "span": "squeue"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "p": [
+        "Shows all the submitted jobs."
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "scancel "
+        },
+        {
+          "span": "<"
+        },
+        {
+          "span": "job_id"
+        },
+        {
+          "span": ">"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "p": [
+        "Remove the job from the queue system, canceling the execution of the processes, if they were still\nrunning."
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "salloc --x11"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    [
+      {
+        "navstr": "For an allocating salloc command, if the flag "
+      },
+      {
+        "em": "x11"
+      },
+      {
+        "navstr": " is set the job will be handled as graphical (sets up X11 forwarding on the allocation) and you will be able to execute a graphical command.  Meanwhile you do not close the "
+      },
+      {
+        "em": "current terminal"
+      },
+      {
+        "navstr": " you will get a graphical window."
+      }
+    ]
+  ],
+  "Job directives [#job-directives]": [
+    [
+      {
+        "navstr": "A job must contain a series of directives to inform the batch system about the\ncharacteristics of the job. These directives appear as comments in the job script\nand have to conform to either the "
+      },
+      {
+        "em": "sbatch"
+      },
+      {
+        "navstr": " syntaxes."
+      }
+    ],
+    [
+      {
+        "em": "sbatch"
+      },
+      {
+        "navstr": " syxtax is of the form:"
+      }
+    ],
+    {
+      "code-block": [
+        {
+          "span": "#SBATCH --directive=value"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "p": [
+        "Additionally, the job script may contain a set of commands to execute. If not,\nan external script may be provided with the 'executable' directive. Here you may\nfind the most common directives for both syntaxes:"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "#SBATCH --qos=debug"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "p": [
+        "This partition is only intended for small tests."
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "#SBATCH --time=HH:MM:SS"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "p": [
+        "The limit of wall clock time. This is a mandatory field and you must set it to a value greater than\nreal execution time for your application and smaller than the time limits granted to the user. Notice\nthat your job will be killed after the time has passed."
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "#SBATCH -D pathname"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "p": [
+        "The working directory of your job (i.e. where the job will run). If not specified, it is the current\nworking directory at the time the job was submitted."
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "#SBATCH --error=file"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "p": [
+        "The name of the file to collect the standard error output (stderr) of the job."
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "#SBATCH --output=file"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "p": [
+        "The name of the file to collect the standard output (stdout) of the job."
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "#SBATCH --partition=partition_name"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    [
+      {
+        "navstr": "Which partition to be used for the job. This cluster currently has two partitions, \"main\" and \"gpp\". "
+      },
+      {
+        "em": "If you need to use general purpose compute nodes, the partition to use is \"gpp\"."
+      },
+      {
+        "navstr": "\nThe remaining nodes are allocated in the \"main\" partition."
+      }
+    ],
+    {
+      "code-block": [
+        {
+          "span": "#SBATCH --constraint=[dmadma, dmanone]"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    [
+      {
+        "navstr": "Constraints the job execution to a subset of nodes with those features available. In this specific case, "
+      },
+      {
+        "em": "specifying one of these constraints is mandatory for using a FPGA node."
+      },
+      {
+        "navstr": "\nEach constraint has the following effect:"
+      }
+    ],
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "navstr": "dmadma: enables the QDMA and XDMA drivers for the FPGA."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "dmanone: doesn't enable any DMA driver."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "#SBATCH --ntasks=number"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "p": [
+        "The number of processes to start."
+      ]
+    },
+    {
+      "p": [
+        "Optionally, you can specify how many threads each process would open with the directive:"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "#SBATCH --cpus-per-task=number"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    [
+      {
+        "navstr": "The number of cpus assigned to the job will be the total"
+      },
+      {
+        "navstr": ""
+      },
+      {
+        "navstr": "_"
+      },
+      {
+        "navstr": ""
+      },
+      {
+        "navstr": "tasks number * cpus"
+      },
+      {
+        "navstr": ""
+      },
+      {
+        "navstr": "_"
+      },
+      {
+        "navstr": ""
+      },
+      {
+        "navstr": "per"
+      },
+      {
+        "navstr": ""
+      },
+      {
+        "navstr": "_"
+      },
+      {
+        "navstr": ""
+      },
+      {
+        "navstr": "task number."
+      }
+    ],
+    {
+      "code-block": [
+        {
+          "span": "#SBATCH --ntasks-per-node=number"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "p": [
+        "The number of tasks assigned to a node."
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "#SBATCH --exclusive"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "p": [
+        "To request an exclusive use of a compute node without sharing the resources with other users."
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "#SBATCH --reservation=reservation_name"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "p": [
+        "The reservation where your jobs will be allocated (assuming that your account has access to that reservation). In some ocasions, node reservations can be granted for executions where only a set of accounts can run jobs. Useful for courses."
+      ]
+    }
+  ],
+  "Typical Slurm variables [#typical-slurm-variables]": [
+    {
+      "p": [
+        "When running a job, Slurm creates environment variables that can be accessible from within the job context. These variables can be useful\nfor complex jobs where each task needs to know where is being run. Here is a brief list of the most basic environment variables:"
+      ]
+    },
+    {
+      "table": [
+        [
+          "Variable",
+          "Meaning"
+        ],
+        [
+          "SLURM_JOBID",
+          "Specifies the job ID of the executing job"
+        ],
+        [
+          "SLURM_NPROCS",
+          "Specifies the total number of processes in the job"
+        ],
+        [
+          "SLURM_NNODES",
+          "Is the actual number of nodes assigned to run your job"
+        ],
+        [
+          "SLURM_PROCID",
+          "Specifies the MPI rank (or relative process ID) for the current process. The range is from 0-(SLURM_NPROCS-1)"
+        ],
+        [
+          "SLURM_NODEID",
+          "Specifies relative node ID of the current job. The range is from 0-(SLURM_NNODES-1)"
+        ],
+        [
+          "SLURM_LOCALID",
+          "Specifies the node-local task ID for the process within a job"
+        ]
+      ]
+    }
+  ],
+  "Examples [#examples]": [],
+  "sbatchexamples [#sbatch-examples]": [
+    {
+      "p": [
+        "The following jobs would be submitted using:"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "sbatch "
+        },
+        {
+          "span": "<"
+        },
+        {
+          "span": "your_jobscript"
+        },
+        {
+          "span": ">"
+        },
+        {
+          "span": ".sh"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "p": [
+        "Example for a job on a single general purpose node using 40 cores:"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "#!/bin/bash"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "#SBATCH --job-name=\"test_gpp\""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "#SBATCH -D ."
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "#SBATCH --output=gpp_%j.out"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "#SBATCH --error=gpp_%j.err"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "#SBATCH --ntasks=1"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "#SBATCH --cpus-per-task=40"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "#SBATCH --partition=gpp"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "#SBATCH --time=00:02:00"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "./binary > binary.out"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "p": [
+        "Example for a parallel job on general purpose nodes, using 20 MPI ranks and 10 cores per rank:"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "#!/bin/bash"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "#SBATCH --job-name=test_parallel"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "#SBATCH -D ."
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "#SBATCH --output=mpi_%j.out"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "#SBATCH --error=mpi_%j.err"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "#SBATCH --ntasks=20"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "#SBATCH --cpus-per-task=10"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "#SBATCH --time=00:02:00"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "mpirun ./parallel_binary> parallel.output"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "p": [
+        "Example for a job on a single FPGA node using the QDMA and XDMA drivers:"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "#!/bin/bash"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "#SBATCH --job-name=\"test_gpp\""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "#SBATCH -D ."
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "#SBATCH --output=gpp_%j.out"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "#SBATCH --error=gpp_%j.err"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "#SBATCH --nodes=1"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "#SBATCH --time=00:02:00"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "#SBATCH --constraint=dmadma"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "source /nfs/apps/XILINX/xilinx_22_env.sh"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "# Do FPGA things"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    }
+  ],
+  "Interpreting job status and reason codes [#interpreting-job-status-and-reason-codes]": [
+    {
+      "p": [
+        "When using squeue, Slurm will report back the status of your launched jobs. If they are still waiting to enter execution, they will be followed by the reason. Slurm uses codes to display this information, so in this section we will be covering the meaning of the most relevant ones."
+      ]
+    }
+  ],
+  "Job state codes [#job-state-codes]": [
+    {
+      "p": [
+        "This list contains the usual state codes for jobs that have been submitted:"
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "em": "COMPLETED (CD)"
+            },
+            {
+              "navstr": ": The job has completed the execution."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "em": "COMPLETING (CG)"
+            },
+            {
+              "navstr": ": The job is finishing, but some processes are still active."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "em": "FAILED (F)"
+            },
+            {
+              "navstr": ": The job terminated with a non-zero exit code."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "em": "PENDING (PD)"
+            },
+            {
+              "navstr": ": The job is waiting for resource allocation. The most common state after running \"sbatch\", it will run eventually."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "em": "PREEMPTED (PR)"
+            },
+            {
+              "navstr": ": The job was terminated because of preemption by another job."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "em": "RUNNING (R)"
+            },
+            {
+              "navstr": ": The job is allocated and running."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "em": "SUSPENDED (S)"
+            },
+            {
+              "navstr": ": A running job has been stopped with its cores released to other jobs."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "em": "STOPPED (ST)"
+            },
+            {
+              "navstr": ": A running job has been stopped with its cores retained."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "Job reason codes [#job-reason-codes]": [
+    {
+      "p": [
+        "This list contains the most common reason codes of the jobs that have been submitted and are still not in the running state:"
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "em": "Priority"
+            },
+            {
+              "navstr": ": One or more higher priority jobs is in queue for running. Your job will eventually run."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "em": "Dependency"
+            },
+            {
+              "navstr": ": This job is waiting for a dependent job to complete and will run afterwards."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "em": "Resources"
+            },
+            {
+              "navstr": ": The job is waiting for resources to become available and will eventually run."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "em": "InvalidAccount"
+            },
+            {
+              "navstr": ": The jobs account is invalid. Cancel the job and resubmit with correct account."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "em": "InvaldQoS"
+            },
+            {
+              "navstr": ": The jobs QoS is invalid. Cancel the job and resubmit with correct account."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "em": "QOSGrpCpuLimit"
+            },
+            {
+              "navstr": ": All CPUs assigned to your jobs specified QoS are in use; job will run eventually."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "em": "QOSGrpMaxJobsLimit"
+            },
+            {
+              "navstr": ": Maximum number of jobs for your jobs QoS have been met; job will run eventually."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "em": "QOSGrpNodeLimit"
+            },
+            {
+              "navstr": ": All nodes assigned to your jobs specified QoS are in use; job will run eventually."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "em": "PartitionCpuLimit"
+            },
+            {
+              "navstr": ": All CPUs assigned to your jobs specified partition are in use; job will run eventually."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "em": "PartitionMaxJobsLimit"
+            },
+            {
+              "navstr": ": Maximum number of jobs for your jobs partition have been met; job will run eventually."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "em": "PartitionNodeLimit"
+            },
+            {
+              "navstr": ": All nodes assigned to your jobs specified partition are in use; job will run eventually."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "em": "AssociationCpuLimit"
+            },
+            {
+              "navstr": ": All CPUs assigned to your jobs specified association are in use; job will run eventually."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "em": "AssociationMaxJobsLimit"
+            },
+            {
+              "navstr": ": Maximum number of jobs for your jobs association have been met; job will run eventually."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "em": "AssociationNodeLimit"
+            },
+            {
+              "navstr": ": All nodes assigned to your jobs specified association are in use; job will run eventually."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "page_text": "Running Jobs\n\nSlurm is the utility used for batch processing support, so all jobs must be run through\nit. This section provides information for getting started with job execution at the Cluster.\n\nGeneral considerations for MEEP FPGA cluster [#general-considerations-for-meep-fpga-cluster]\n\ncaution Due to the particularities of this cluster, there are some considerations to have in mind when trying to allocate their resources.\nThis section will briefly cover them, with further details in the following sections.\n\n\t*  Each FPGA node has 8 FPGAs, you are required to allocate all of them when requesting a node. You cannot allocate less than a full node due to the underlying infrastructure particularities of the FPGA setup.\n\t*  If you want to allocate FPGA nodes, the mandatory mechanism for it is the \"--constraint=[dmadma, dmanone]\" Slurm option, instead of the usual \"--gres\" option of GPU clusters. Please check the job directives section for more information.\n\t*  If you want to allocate general purpose compute nodes, you are required to specify the \"--partition=gpp\" Slurm option. Please check the job directives section for more information.\n\nInteractive Sessions [#interactive-sessions]\n\nAllocation of an interactive session has to be done through\nSLURM:\n\n\t*  Interactive session on a general purpose node for 10 minutes, 1 task, 40 CPUs (cores) per task:\n\n```\n salloc -t 00:10:00 -n  1  -c  40  --partition = gpp  [  -J  { job_name }   ] \n\n```\n\n\t*  Interactive session on a FPGA node for 10 minutes, 1 node and using the dmadma constraint:\n\n```\n salloc -t 00:10:00 -N  1  --constraint = dmadma   [  -J  { job_name }   ] \n\n```\n\nAlso, X11 forwarding can be enabled in interactive session by adding the \"--x11\" flag:\n\n```\n salloc  < slurm_options >  --x11 \n\n```\n\nSubmitting jobs [#submitting-jobs]\n\nThe method for submitting jobs is to use the SLURM  sbatch  directives directly.\nA job is the execution unit for SLURM. A job is defined by a text file containing\na set of directives describing the job's requirements, and the commands to execute.\nIn order to ensure the proper scheduling of jobs, there are execution limitations\nin the number of nodes and cpus that cna be used at the same time by a group. You\nmay check those limits using command 'bsc  _  queues'. If you need to run an execution\nbigger than the limits already granted, you may  <link>contact us[/supportkc/contact]</link> .\n\nSBATCH commands [#sbatch-commands]\n\nThese are the basic directives to submit jobs with  sbatch :\n\n```\n sbatch  < job_script > \n\n```\n\nSubmits a job script to the queue system (see  <link>Job directives[#job-directives]</link> ).\n\n```\n squeue \n\n```\n\nShows all the submitted jobs.\n\n```\n scancel  < job_id > \n\n```\n\nRemove the job from the queue system, canceling the execution of the processes, if they were still\nrunning.\n\n```\n salloc --x11 \n\n```\n\nFor an allocating salloc command, if the flag  x11  is set the job will be handled as graphical (sets up X11 forwarding on the allocation) and you will be able to execute a graphical command.  Meanwhile you do not close the  current terminal  you will get a graphical window.\n\nJob directives [#job-directives]\n\nA job must contain a series of directives to inform the batch system about the\ncharacteristics of the job. These directives appear as comments in the job script\nand have to conform to either the  sbatch  syntaxes.\nsbatch  syxtax is of the form:\n\n```\n #SBATCH --directive=value \n\n```\n\nAdditionally, the job script may contain a set of commands to execute. If not,\nan external script may be provided with the 'executable' directive. Here you may\nfind the most common directives for both syntaxes:\n\n```\n #SBATCH --qos=debug \n\n```\n\nThis partition is only intended for small tests.\n\n```\n #SBATCH --time=HH:MM:SS \n\n```\n\nThe limit of wall clock time. This is a mandatory field and you must set it to a value greater than\nreal execution time for your application and smaller than the time limits granted to the user. Notice\nthat your job will be killed after the time has passed.\n\n```\n #SBATCH -D pathname \n\n```\n\nThe working directory of your job (i.e. where the job will run). If not specified, it is the current\nworking directory at the time the job was submitted.\n\n```\n #SBATCH --error=file \n\n```\n\nThe name of the file to collect the standard error output (stderr) of the job.\n\n```\n #SBATCH --output=file \n\n```\n\nThe name of the file to collect the standard output (stdout) of the job.\n\n```\n #SBATCH --partition=partition_name \n\n```\n\nWhich partition to be used for the job. This cluster currently has two partitions, \"main\" and \"gpp\".  If you need to use general purpose compute nodes, the partition to use is \"gpp\". \nThe remaining nodes are allocated in the \"main\" partition.\n\n```\n #SBATCH --constraint=[dmadma, dmanone] \n\n```\n\nConstraints the job execution to a subset of nodes with those features available. In this specific case,  specifying one of these constraints is mandatory for using a FPGA node. \nEach constraint has the following effect:\n\n\t*  dmadma: enables the QDMA and XDMA drivers for the FPGA.\n\t*  dmanone: doesn't enable any DMA driver.\n\n```\n #SBATCH --ntasks=number \n\n```\n\nThe number of processes to start.\nOptionally, you can specify how many threads each process would open with the directive:\n\n```\n #SBATCH --cpus-per-task=number \n\n```\n\nThe number of cpus assigned to the job will be the total  _  tasks number * cpus  _  per  _  task number.\n\n```\n #SBATCH --ntasks-per-node=number \n\n```\n\nThe number of tasks assigned to a node.\n\n```\n #SBATCH --exclusive \n\n```\n\nTo request an exclusive use of a compute node without sharing the resources with other users.\n\n```\n #SBATCH --reservation=reservation_name \n\n```\n\nThe reservation where your jobs will be allocated (assuming that your account has access to that reservation). In some ocasions, node reservations can be granted for executions where only a set of accounts can run jobs. Useful for courses.\n\nTypical Slurm variables [#typical-slurm-variables]\n\nWhen running a job, Slurm creates environment variables that can be accessible from within the job context. These variables can be useful\nfor complex jobs where each task needs to know where is being run. Here is a brief list of the most basic environment variables:\n\n<table>\n\tVariable | Meaning\n\tSLURM_JOBID | Specifies the job ID of the executing job\n\tSLURM_NPROCS | Specifies the total number of processes in the job\n\tSLURM_NNODES | Is the actual number of nodes assigned to run your job\n\tSLURM_PROCID | Specifies the MPI rank (or relative process ID) for the current process. The range is from 0-(SLURM_NPROCS-1)\n\tSLURM_NODEID | Specifies relative node ID of the current job. The range is from 0-(SLURM_NNODES-1)\n\tSLURM_LOCALID | Specifies the node-local task ID for the process within a job\n</table>\n\nExamples [#examples]\n\nsbatchexamples [#sbatch-examples]\n\nThe following jobs would be submitted using:\n\n```\n sbatch  < your_jobscript > .sh \n\n```\n\nExample for a job on a single general purpose node using 40 cores:\n\n```\n #!/bin/bash \n #SBATCH --job-name=\"test_gpp\" \n #SBATCH -D . \n #SBATCH --output=gpp_%j.out \n #SBATCH --error=gpp_%j.err \n #SBATCH --ntasks=1 \n #SBATCH --cpus-per-task=40 \n #SBATCH --partition=gpp \n #SBATCH --time=00:02:00 \n  \n ./binary > binary.out \n\n```\n\nExample for a parallel job on general purpose nodes, using 20 MPI ranks and 10 cores per rank:\n\n```\n #!/bin/bash \n #SBATCH --job-name=test_parallel \n #SBATCH -D . \n #SBATCH --output=mpi_%j.out \n #SBATCH --error=mpi_%j.err \n #SBATCH --ntasks=20 \n #SBATCH --cpus-per-task=10 \n #SBATCH --time=00:02:00 \n  \n mpirun ./parallel_binary> parallel.output \n\n```\n\nExample for a job on a single FPGA node using the QDMA and XDMA drivers:\n\n```\n #!/bin/bash \n #SBATCH --job-name=\"test_gpp\" \n #SBATCH -D . \n #SBATCH --output=gpp_%j.out \n #SBATCH --error=gpp_%j.err \n #SBATCH --nodes=1 \n #SBATCH --time=00:02:00 \n #SBATCH --constraint=dmadma \n  \n source /nfs/apps/XILINX/xilinx_22_env.sh \n # Do FPGA things \n\n```\n\nInterpreting job status and reason codes [#interpreting-job-status-and-reason-codes]\n\nWhen using squeue, Slurm will report back the status of your launched jobs. If they are still waiting to enter execution, they will be followed by the reason. Slurm uses codes to display this information, so in this section we will be covering the meaning of the most relevant ones.\n\nJob state codes [#job-state-codes]\n\nThis list contains the usual state codes for jobs that have been submitted:\n\n\t*  COMPLETED (CD): The job has completed the execution.\n\t*  COMPLETING (CG): The job is finishing, but some processes are still active.\n\t*  FAILED (F): The job terminated with a non-zero exit code.\n\t*  PENDING (PD): The job is waiting for resource allocation. The most common state after running \"sbatch\", it will run eventually.\n\t*  PREEMPTED (PR): The job was terminated because of preemption by another job.\n\t*  RUNNING (R): The job is allocated and running.\n\t*  SUSPENDED (S): A running job has been stopped with its cores released to other jobs.\n\t*  STOPPED (ST): A running job has been stopped with its cores retained.\n\nJob reason codes [#job-reason-codes]\n\nThis list contains the most common reason codes of the jobs that have been submitted and are still not in the running state:\n\n\t*  Priority: One or more higher priority jobs is in queue for running. Your job will eventually run.\n\t*  Dependency: This job is waiting for a dependent job to complete and will run afterwards.\n\t*  Resources: The job is waiting for resources to become available and will eventually run.\n\t*  InvalidAccount: The jobs account is invalid. Cancel the job and resubmit with correct account.\n\t*  InvaldQoS: The jobs QoS is invalid. Cancel the job and resubmit with correct account.\n\t*  QOSGrpCpuLimit: All CPUs assigned to your jobs specified QoS are in use; job will run eventually.\n\t*  QOSGrpMaxJobsLimit: Maximum number of jobs for your jobs QoS have been met; job will run eventually.\n\t*  QOSGrpNodeLimit: All nodes assigned to your jobs specified QoS are in use; job will run eventually.\n\t*  PartitionCpuLimit: All CPUs assigned to your jobs specified partition are in use; job will run eventually.\n\t*  PartitionMaxJobsLimit: Maximum number of jobs for your jobs partition have been met; job will run eventually.\n\t*  PartitionNodeLimit: All nodes assigned to your jobs specified partition are in use; job will run eventually.\n\t*  AssociationCpuLimit: All CPUs assigned to your jobs specified association are in use; job will run eventually.\n\t*  AssociationMaxJobsLimit: Maximum number of jobs for your jobs association have been met; job will run eventually.\n\t*  AssociationNodeLimit: All nodes assigned to your jobs specified association are in use; job will run eventually."
+}

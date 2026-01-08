@@ -1,0 +1,97 @@
+Accelerated Partition Applications
+
+GROMACS [#gromacs]
+
+Overview [#overview]
+
+GROMACS is a versatile package to perform molecular dynamics, i.e. simulate the Newtonian equations of motion for systems with hundreds to millions of particles. It is primarily designed for simulating  proteins, lipids, and nucleic acids .
+
+Test Datasets [#test-datasets]
+
+In our performance evaluation, we used the following input dataset:
+
+	*  lignocellulose-rf.tpr
+This input file is part of the   [Unified European Applications Benchmark Suite (UEABS)]
+GROMACS Dataset
+Dataset characteristics:
+
+	*  cellulose and lignocellulosic biomass in an aqueous solution.
+	*  3.3 million atoms
+
+Test Case: lignocellulose-rf.tpr [#test-case-lignocellulose-rftpr]
+
+Sample Job Script [#sample-job-script]
+
+Below is a sample job script for running GROMACS with the lignocellulose-rf.tpr input file:
+
+```
+ #!/bin/bash  
+  
+  #SBATCH --job-name=gromacs_run  
+  #SBATCH --nodes=1  
+  #SBATCH --ntasks-per-node=4  # Number of MPI ranks per node  
+  #SBATCH --cpus-per-task=20     # Number of OpenMP threads per MPI rank  
+  #SBATCH --time=02:00:00  
+  #SBATCH --output=gromacs_out.out  
+  #SBATCH --error=gromacs_out.err  
+  #SBATCH --gres=gpu:4          # Specify the number of GPUs to be used for each node  
+  #SBATCH --account=xxxx        # Specify the account  
+  #SBATCH --partition=acc       # Running on the ACC partition  
+  #SBATCH --qos=xxxxx           # Define the appropriate QoS  
+  
+  # Load required modules  
+ module purge 
+ module load nvidia-hpc-sdk fftw/3.3.10-gcc-nvhpcx gromacs/2024.2 
+  
+  # Set environment variables  
+  export   SLURM_CPU_BIND = none 
+  export   GMX_ENABLE_DIRECT_GPU_COMM = 1  
+  
+  # Run GROMACS simulation  
+ mpirun --bind-to none -x  OMP_NUM_THREADS = $SLURM_CPUS_PER_TASK  wrapper.sh gmx_mpi mdrun -s lignocellulose-rf.tpr -pin on -noconfout -nsteps  20000  -nstlist  200  -dlb  yes  
+  
+  
+
+```
+
+Single Node Performance Results [#single-node-performance-results]
+
+The table below shows performance results for different  MPI rank  OpenMP thread  configurations on a single ACC node. Higher values of Performance (ns/day) indicate better performance.
+
+<table>
+	Nodes | ntasks_per_node | cpus_per_task | Performance(ns/day) | WallTime_Result(s) | CoreTime(core-s)
+	1 | 1 | 80 | 18.708 | 184.742 | 14778.602
+	1 | 2 | 40 | 25.711 | 134.425 | 10753.609
+	ð1 | 4 | 20 | 43.236 | 79.937 | 6394.659
+	1 | 8 | 10 | 38.918 | 88.806 | 7104.099
+	1 | 10 | 8 | 34.651 | 99.741 | 7978.876
+	1 | 16 | 5 | 32.743 | 105.554 | 8443.767
+	1 | 20 | 4 | 30.675 | 112.67 | 9012.966
+	1 | 40 | 2 | 16.206 | 212.773 | 17021.347
+	1 | 80 | 1 | 7.076 | 488.462 | 39075.878
+</table>
+
+Optimal Configuration : 4 MPI ranks  20 OpenMP thread per rank
+
+Performance Visualization [#performance-visualization]
+
+The chart below illustrates the performance of GROMACS with different MPI and OpenMP configurations on a single node: 
+
+Multi-Node Scaling Results [#multi-node-scaling-results]
+
+Using the optimal configuration (4 MPI ranks  20 OpenMP thread), we tested strong scaling from 1 to 16 nodes:
+
+<table>
+	Nodes | ntasks | ntasks_per_node | cpus_per_task | Performance(ns/day) | WallTime_Result(s) | CoreTime(core-s) | Speedup
+	1 | 4 | 4 | 20 | 43.236 | 79.937 | 6394.659 | 1.00
+	2 | 8 | 4 | 20 | 65.909 | 52.439 | 8389.705 | 1.52
+	4 | 16 | 4 | 20 | 105.80 | 32.666 | 10452.214 | 2.45
+	8 | 32 | 4 | 20 | 181.83 | 19.007 | 12162.67 | 4.20
+	16 | 64 | 4 | 20 | 67.307 | 51.349 | 65723.351 | 1.56
+</table>
+
+Multi-Node Performance Visualization [#multi-node-performance-visualization]
+
+The chart below shows the scaling performance across multiple nodes:
+
+The performance scales well up to 8 nodes, achieving a speedup of 4.2, close to ideal for this setup. However, at 16 nodes, performance drops significantly, indicating parallel inefficiency or potential resource saturation. This suggests that the application likely does not scale beyond 8 nodes under the current configuration and problem size.

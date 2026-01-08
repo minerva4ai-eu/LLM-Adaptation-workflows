@@ -1,0 +1,152 @@
+{
+  "CTE-AMD": [],
+  "System Overview [#system-overview]": [
+    {
+      "p": [
+        "CTE-AMD is a cluster based on AMD EPYC processors, with a Linux Operating System and an Infiniband interconnection network."
+      ]
+    },
+    {
+      "p": [
+        "It has the following configuration:"
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "navstr": "1 login node and 33 compute nodes, each of them:"
+            },
+            {
+              "sublist": [
+                "",
+                {
+                  "list": [
+                    {
+                      "li": [
+                        {
+                          "navstr": "1 x AMD EPYC 7742 @ 2.250GHz (64 cores and 2 threads/core, total 128 threads per node)"
+                        }
+                      ]
+                    },
+                    {
+                      "li": [
+                        {
+                          "navstr": "1024GiB of main memory distributed in 16 dimms x 64GiB @ 3200MHz"
+                        }
+                      ]
+                    },
+                    {
+                      "li": [
+                        {
+                          "navstr": "1 x SSD 480GB as local storage"
+                        }
+                      ]
+                    },
+                    {
+                      "li": [
+                        {
+                          "navstr": "2 x GPU AMD Radeon Instinct MI50 with 32GB"
+                        }
+                      ]
+                    },
+                    {
+                      "li": [
+                        {
+                          "navstr": "Single Port Mellanox Infiniband HDR100"
+                        }
+                      ]
+                    },
+                    {
+                      "li": [
+                        {
+                          "navstr": "GPFS via two copper links 10 GBit"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "p": [
+        "The operating system is Rocky Linux release 8.5 (Green Obsidian). "
+      ]
+    }
+  ],
+  "Current basic software stack [#current-basic-software-stack]": [
+    [
+      {
+        "div": [
+          {
+            "span": ""
+          },
+          {
+            "navstr": "caution"
+          }
+        ]
+      },
+      {
+        "div": [
+          {
+            "p": [
+              "The most recent installed version of ROCm is the 5.1.1. Installing newer versions would require a cluster-wide update of the operating system, which is something not planned to do as of now."
+            ]
+          }
+        ]
+      }
+    ],
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "navstr": "GCC (Red Hat) 8.5.0-4"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "Radeon Open Compute (ROCm) Runtime software stack 5.1.1.50101"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "Connecting to CTE-AMD [#connecting-to-cte-amd]": [
+    {
+      "p": [
+        "The first thing you should know is your username and password. Once you have a\nlogin and its associated password you can get into the cluster through\nthe following login nodes:"
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "navstr": "amdlogin1.bsc.es"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "p": [
+        "This will provide you with a shell in the login node. There you can compile and\nprepare your applications."
+      ]
+    },
+    {
+      "p": [
+        "You must use Secure Shell (ssh) tools to login into or transfer files into the\ncluster. We do not accept incoming connections from protocols like telnet, ftp,\nrlogin, rcp, or rsh commands. Once you have logged into the cluster you cannot\nmake outgoing connections for security reasons."
+      ]
+    }
+  ],
+  "page_text": "CTE-AMD\n\nSystem Overview [#system-overview]\n\nCTE-AMD is a cluster based on AMD EPYC processors, with a Linux Operating System and an Infiniband interconnection network.\nIt has the following configuration:\n\n\t*  1 login node and 33 compute nodes, each of them:\n\t\t**  1 x AMD EPYC 7742 @ 2.250GHz (64 cores and 2 threads/core, total 128 threads per node)\n\t\t**  1024GiB of main memory distributed in 16 dimms x 64GiB @ 3200MHz\n\t\t**  1 x SSD 480GB as local storage\n\t\t**  2 x GPU AMD Radeon Instinct MI50 with 32GB\n\t\t**  Single Port Mellanox Infiniband HDR100\n\t\t**  GPFS via two copper links 10 GBit\nThe operating system is Rocky Linux release 8.5 (Green Obsidian). \n\nCurrent basic software stack [#current-basic-software-stack]\n\ncaution The most recent installed version of ROCm is the 5.1.1. Installing newer versions would require a cluster-wide update of the operating system, which is something not planned to do as of now.\n\n\t*  GCC (Red Hat) 8.5.0-4\n\t*  Radeon Open Compute (ROCm) Runtime software stack 5.1.1.50101\n\nConnecting to CTE-AMD [#connecting-to-cte-amd]\n\nThe first thing you should know is your username and password. Once you have a\nlogin and its associated password you can get into the cluster through\nthe following login nodes:\n\n\t*  amdlogin1.bsc.es\nThis will provide you with a shell in the login node. There you can compile and\nprepare your applications.\nYou must use Secure Shell (ssh) tools to login into or transfer files into the\ncluster. We do not accept incoming connections from protocols like telnet, ftp,\nrlogin, rcp, or rsh commands. Once you have logged into the cluster you cannot\nmake outgoing connections for security reasons."
+}

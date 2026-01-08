@@ -1,0 +1,451 @@
+{
+  "Using X11": [],
+  "Using X11 [#using-x11]": [
+    {
+      "p": [
+        "In order to start remote X applications you need and X-Server\nrunning in your local machine. Here are two of the most common X-servers for\nWindows:"
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "navstr": "Cygwin/X: "
+            },
+            {
+              "link": "http://x.cygwin.com[http://x.cygwin.com]"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "X-Win32 : "
+            },
+            {
+              "link": "http://www.starnet.com[http://www.starnet.com]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "p": [
+        "The only Open Source X-server listed here is Cygwin/X, you need to\npay for the other."
+      ]
+    },
+    {
+      "p": [
+        "Once the X-Server is running run putty with X11 forwarding\nenabled:"
+      ]
+    },
+    {
+      "p": [
+        ""
+      ]
+    },
+    {
+      "p": [
+        "On the other hand, XQuartz is the most common application for this purpose in macOS. You can download it from its website:"
+      ]
+    },
+    {
+      "p": [
+        "https://www.xquartz.org"
+      ]
+    },
+    {
+      "p": [
+        "For older versions of macOS or XQuartz you may need to add these commands to your .zshrc file and open a new terminal:"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "export"
+        },
+        {
+          "span": " "
+        },
+        {
+          "span": "DISPLAY"
+        },
+        {
+          "span": "="
+        },
+        {
+          "span": ":0"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "/opt/X11/bin/xhost +"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "p": [
+        "This will allow you to use the local terminal as well as xterm to launch graphical applications remotely."
+      ]
+    },
+    {
+      "p": [
+        "If you installed another version of XQuartz in the past, you may need to launch the following commands to get a clean installation:"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "    $ launchctl unload /Library/LaunchAgents/org.macosforge.xquartz.startx.plist"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "    $ "
+        },
+        {
+          "span": "sudo"
+        },
+        {
+          "span": " launchctl unload /Library/LaunchDaemons/org.macosforge.xquartz.privileged_startx.plist"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "    $ "
+        },
+        {
+          "span": "sudo"
+        },
+        {
+          "span": " "
+        },
+        {
+          "span": "rm"
+        },
+        {
+          "span": " -rf /opt/X11* /Library/Launch*/org.macosforge.xquartz.* /Applications/Utilities/XQuartz.app /etc/*paths.d/*XQuartz"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "    $ "
+        },
+        {
+          "span": "sudo"
+        },
+        {
+          "span": " pkgutil --forget org.macosforge.xquartz.pkg"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    }
+  ],
+  "I tried running a X11 graphical application and got a GLX error, what can I do? [#i-tried-running-a-x11-graphical-application-and-got-a-glx-error-what-can-i-do]": [
+    {
+      "p": [
+        "If you are running on a macOS/Linux system and, when you try to use some kind of graphical interface through remote SSH X11 remote forwarding, you get an error similar to this:"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "X Error of failed request: BadValue "
+        },
+        {
+          "span": "("
+        },
+        {
+          "span": "integer parameter out of range "
+        },
+        {
+          "span": "for"
+        },
+        {
+          "span": " operation"
+        },
+        {
+          "span": ")"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "    Major opcode of failed request: "
+        },
+        {
+          "span": "154"
+        },
+        {
+          "span": " "
+        },
+        {
+          "span": "("
+        },
+        {
+          "span": "GLX"
+        },
+        {
+          "span": ")"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "    Minor opcode of failed request: "
+        },
+        {
+          "span": "3"
+        },
+        {
+          "span": " "
+        },
+        {
+          "span": "("
+        },
+        {
+          "span": "X_GLXCreateContext"
+        },
+        {
+          "span": ")"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "    Value "
+        },
+        {
+          "span": "in"
+        },
+        {
+          "span": " failed request: 0x0"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "    Serial number of failed request: "
+        },
+        {
+          "span": "61"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "    Current serial number "
+        },
+        {
+          "span": "in"
+        },
+        {
+          "span": " output stream: "
+        },
+        {
+          "span": "62"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "p": [
+        "Try to do this fix:"
+      ]
+    },
+    {
+      "p": [
+        "macOS:"
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "navstr": "Open a command shell, type, and execute:"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "    $ defaults "
+        },
+        {
+          "span": "find"
+        },
+        {
+          "span": " xquartz "
+        },
+        {
+          "span": "|"
+        },
+        {
+          "span": " "
+        },
+        {
+          "span": "grep"
+        },
+        {
+          "span": " domain"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "p": [
+        "You should get something like 'org.macosforge.xquartz.X11' or 'org.xquartz.x11', use this text in the following command (we will use org.xquartz.x11 for this example):"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "    $ defaults "
+        },
+        {
+          "span": "write"
+        },
+        {
+          "span": " org.xquartz.x11 enable_iglx -bool "
+        },
+        {
+          "span": "true"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "navstr": "Reboot your computer."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "p": [
+        "Linux:"
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "navstr": "Edit (as root) your Xorg config file and add this:"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "    Section "
+        },
+        {
+          "span": "\"ServerFlags\""
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "        Option "
+        },
+        {
+          "span": "\"AllowIndirectGLX\""
+        },
+        {
+          "span": " "
+        },
+        {
+          "span": "\"on\""
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "        Option "
+        },
+        {
+          "span": "\"IndirectGLX\""
+        },
+        {
+          "span": " "
+        },
+        {
+          "span": "\"on\""
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "    EndSection"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "navstr": "Reboot your computer."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "p": [
+        "This solves the error most of the time. The error is related to the fact that some OS versions have disabled indirect GLX by default, or disabled it at some point during an OS update."
+      ]
+    }
+  ],
+  "page_text": "Using X11\n\nUsing X11 [#using-x11]\n\nIn order to start remote X applications you need and X-Server\nrunning in your local machine. Here are two of the most common X-servers for\nWindows:\n\n\t*  Cygwin/X: <link>http://x.cygwin.com[http://x.cygwin.com]</link>\n\t*  X-Win32 : <link>http://www.starnet.com[http://www.starnet.com]</link>\nThe only Open Source X-server listed here is Cygwin/X, you need to\npay for the other.\nOnce the X-Server is running run putty with X11 forwarding\nenabled:\n\nOn the other hand, XQuartz is the most common application for this purpose in macOS. You can download it from its website:\nhttps://www.xquartz.org\nFor older versions of macOS or XQuartz you may need to add these commands to your .zshrc file and open a new terminal:\n\n```\n export   DISPLAY = :0 \n /opt/X11/bin/xhost + \n\n```\n\nThis will allow you to use the local terminal as well as xterm to launch graphical applications remotely.\nIf you installed another version of XQuartz in the past, you may need to launch the following commands to get a clean installation:\n\n```\n     $ launchctl unload /Library/LaunchAgents/org.macosforge.xquartz.startx.plist \n     $  sudo  launchctl unload /Library/LaunchDaemons/org.macosforge.xquartz.privileged_startx.plist \n     $  sudo   rm  -rf /opt/X11* /Library/Launch*/org.macosforge.xquartz.* /Applications/Utilities/XQuartz.app /etc/*paths.d/*XQuartz \n     $  sudo  pkgutil --forget org.macosforge.xquartz.pkg \n\n```\n\nI tried running a X11 graphical application and got a GLX error, what can I do? [#i-tried-running-a-x11-graphical-application-and-got-a-glx-error-what-can-i-do]\n\nIf you are running on a macOS/Linux system and, when you try to use some kind of graphical interface through remote SSH X11 remote forwarding, you get an error similar to this:\n\n```\n X Error of failed request: BadValue  ( integer parameter out of range  for  operation )  \n     Major opcode of failed request:  154   ( GLX )  \n     Minor opcode of failed request:  3   ( X_GLXCreateContext )  \n     Value  in  failed request: 0x0 \n     Serial number of failed request:  61  \n     Current serial number  in  output stream:  62 \n\n```\n\nTry to do this fix:\nmacOS:\n\n\t*  Open a command shell, type, and execute:\n\n```\n     $ defaults  find  xquartz  |   grep  domain \n\n```\n\nYou should get something like 'org.macosforge.xquartz.X11' or 'org.xquartz.x11', use this text in the following command (we will use org.xquartz.x11 for this example):\n\n```\n     $ defaults  write  org.xquartz.x11 enable_iglx -bool  true \n\n```\n\n\t*  Reboot your computer.\nLinux:\n\n\t*  Edit (as root) your Xorg config file and add this:\n\n```\n     Section  \"ServerFlags\"  \n         Option  \"AllowIndirectGLX\"   \"on\"  \n         Option  \"IndirectGLX\"   \"on\"  \n     EndSection \n\n```\n\n\t*  Reboot your computer.\nThis solves the error most of the time. The error is related to the fact that some OS versions have disabled indirect GLX by default, or disabled it at some point during an OS update."
+}

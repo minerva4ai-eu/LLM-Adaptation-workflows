@@ -1,0 +1,122 @@
+Accelerated Partition Applications
+
+This section covers GPU-accelerated applications running on the ACC. These workloads utilize CUDA, OpenACC to exploit GPU parallelism for higher computational efficiency. The execution process, GPU optimizations, and performance scaling will be examined for each application.
+For each dataset, we tested different combinations of  MPI ranks  and  OpenMP threads  on a single  ACC node  (featuring 80 CPU cores and 4x NVIDIA Hopper H100) to identify the optimal configuration. After finding the best configuration, we conducted strong scaling tests using multiple nodes.
+The following applications have been benchmarked and analyzed on the GPP to showcase their performance and scalability on ACC nodes:
+For each application, you will find its optimal configuration, strong scaling behavior, and a sample job script tailored for the ACC environment.
+The CPU core binding is enabled when running on the ACC partition, using wrapper.sh along with application-specific flags.
+
+wrapper.sh: Resource-Aware MPI Wrapper Script [#wrappersh-resource-aware-mpi-wrapper-script]
+
+This script is used to  assign each MPI process on a node  to a specific  GPU, CPU core range, and InfiniBand (IB) device . It ensures optimal use of compute and communication resources by avoiding contention and promoting NUMA locality. The wrapper is particularly useful in our setup, where we run 4 MPI processes per node, each using 1 GPU.
+
+ Purpose [#-purpose]
+
+	*  Bind each MPI rank to a specific GPU using  ``` CUDA_VISIBLE_DEVICES ```
+	*  Bind each MPI rank to a CPU core range using  ``` numactl ```
+	*  Assign a specific UCX-compatible network interface (e.g., InfiniBand device) using  ``` UCX_NET_DEVICES ```
+This is especially useful on multi-GPU, multi-NIC nodes where you want fine-grained control over hardware assignment.
+
+ How It Works [#-how-it-works]
+
+	*  The script determines the local MPI rank using:
+```
+ lrank = ${OMPI_COMM_WORLD_LOCAL_RANK :- ${SLURM_LOCALID} } 
+```
+This uses the  ``` OMPI_COMM_WORLD_LOCAL_RANK ```  variable if available (OpenMPI), or  ``` SLURM_LOCALID ```  if running under SLURM.
+	*  It calculates the rank module 4 to classify the process for resource allocation:
+```
+ lrank2 = $((  lrank  %   4   )) 
+```
+	*  Based on the value of  ``` lrank2 ``` , the script selects a GPU, CPU core range, and IB interface:
+	<table>
+		Local Rank (lrank2) | GPU (CUDA_VISIBLE_DEVICES) | CPU Core Range (mycores) | UCX Network Device (UCX_NET_DEVICES)
+		0 | 0 | 0â19 | mlx5_0:1
+		1 | 1 | 20â39 | mlx5_1:1
+		2 | 2 | 40â59 | mlx5_4:1
+		3 | 3 | 60â79 | mlx5_5:1
+	</table>
+	*  These settings are exported in the environment:
+```
+ export   CUDA_VISIBLE_DEVICES = .. . 
+  export   mycores = "..."  
+  export   UCX_NET_DEVICES = .. . 
+```
+	*  The application is launched with CPU core binding:
+```
+ numactl --physcpubind = $mycores   $@ 
+```
+	*  If the rank exceeds the expected range (more than 3), the script exits:
+```
+ echo   "ERROR: MPI local rank larger than expected! ->  $lrank "  
+  exit   1 
+```
+
+ Example Usage [#-example-usage]
+
+With SLURM:
+
+```
+ srun -n  4  ./wrapper.sh ./my_gpu_app --input config.in 
+
+```
+
+With   ``` mpirun ```  :
+
+```
+ mpirun -np  4  ./wrapper.sh ./my_gpu_app --input config.in 
+
+```
+
+ Full Script [#-full-script]
+
+Below is the complete content of the   ``` wrapper.sh ```   script:
+
+```
+ #!/bin/bash  
+  
+  lrank = ${OMPI_COMM_WORLD_LOCAL_RANK :- ${SLURM_LOCALID} }  
+  lrank2 = $((  lrank  %   4   ))  
+  
+  case   $lrank2   in  
+      0 )  
+          export   CUDA_VISIBLE_DEVICES = 0  
+          export   mycores = "0-19"  
+          export   UCX_NET_DEVICES = mlx5_0:1 
+          ; ;  
+      1 )  
+          export   CUDA_VISIBLE_DEVICES = 1  
+          export   mycores = "20-39"  
+          export   UCX_NET_DEVICES = mlx5_1:1 
+          ; ;  
+      2 )  
+          export   CUDA_VISIBLE_DEVICES = 2  
+          export   mycores = "40-59"  
+          export   UCX_NET_DEVICES = mlx5_4:1 
+          ; ;  
+      3 )  
+          export   CUDA_VISIBLE_DEVICES = 3  
+          export   mycores = "60-79"  
+          export   UCX_NET_DEVICES = mlx5_5:1 
+          ; ;  
+     * )  
+          echo   "ERROR: MPI local rank larger than expected! ->  $lrank "  
+          exit   1  
+  esac  
+  
+  echo   "numactl --physcpubind= $mycores   $@  using CUDA  $CUDA_VISIBLE_DEVICES "  
+  
+ numactl --physcpubind = $mycores   $@ 
+
+```
+
+ Notes [#-notes]
+
+	*  Make sure the values for  ``` UCX_NET_DEVICES ```  correspond to actual devices (check with  ``` ibv_devinfo ``` ).
+	*  This script currently supports up to 4 MPI processes per node. To support more, extend the  ``` case ```  block accordingly.
+
+ Summary [#-summary]
+
+	*  ``` wrapper.sh ```  is a simple but powerful utility for resource-aware execution of MPI+GPU jobs.
+	*  Helps prevent resource contention and improves performance on multi-GPU, multi-core systems.
+	*  Works in SLURM and OpenMPI environments.

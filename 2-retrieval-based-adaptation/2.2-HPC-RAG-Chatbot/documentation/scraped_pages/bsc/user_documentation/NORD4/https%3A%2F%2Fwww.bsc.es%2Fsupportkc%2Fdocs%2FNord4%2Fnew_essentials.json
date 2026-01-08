@@ -1,0 +1,229 @@
+{
+  "Nord4": [],
+  "NEW essential changes! [#new-essential-changes]": [
+    {
+      "p": [
+        "Nord4 is part of the old MareNostrum4, inheriting all the software previously available on MN4. Users can access the same software environment and utilize the existing toolset without any modifications."
+      ]
+    },
+    {
+      "p": [
+        "To explore the available software modules, users can execute the following command:"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "module avail"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "p": [
+        "This command provides a comprehensive list of all accessible software modules within the Nord4 cluster."
+      ]
+    },
+    [
+      {
+        "div": [
+          {
+            "span": ""
+          },
+          {
+            "navstr": "IMPORTANT"
+          }
+        ]
+      },
+      {
+        "div": [
+          {
+            "p": [
+              "Users who need to access software from StarLife or Nord3 can do so; however, it is important to note that software from different environments cannot be used simultaneously. Users must choose to work with either Nord4, Nord3, or StarLife software at any given time."
+            ]
+          }
+        ]
+      }
+    ],
+    {
+      "p": [
+        "To facilitate migration for users from StarLife and Nord3 to Nord4, we have introduced compatibility features that seamlessly port your workflows, ensuring a smooth and efficient transition."
+      ]
+    }
+  ],
+  "StarLife Software Availability [#starlife-software-availability]": [
+    {
+      "p": [
+        "We have created a dedicated module that grants access to all StarLife software. To ensure consistency, the software is now available under new paths located at /gpfs/apps/SL/, making it easy for users to transition without disrupting their workflows."
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "module load starlife"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "p": [
+        "This command loads all the available software that was present on the StarLife cluster into Nord4."
+      ]
+    }
+  ],
+  "Singularity [#singularity]": [
+    [
+      {
+        "navstr": "Due to differences in operating systems and libraries, some applications may not function as expected when loading the "
+      },
+      {
+        "code-inline": "starlife"
+      },
+      {
+        "navstr": " module. To resolve this, we provide a Singularity image with an OS similar to StarLife."
+      }
+    ],
+    {
+      "p": [
+        "To use it, simply run the following commands (example: loading and running R):"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "module load starlife-singu "
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "module load R"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "starlife_singu R --help"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "navstr": "The first command loads the wrapper that configures Singularity with the StarLife cluster image, including all its available software. The second command loads the R module that has been sourced from the StarLife software environment rather than Nord4."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "The last command "
+            },
+            {
+              "code-inline": "starlife_singu"
+            },
+            {
+              "navstr": " will use the wrapper to execute a program (in this case R). "
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "Nord3 Software Availability [#nord3-software-availability]": [
+    {
+      "p": [
+        "We have created a dedicated module that provides seamless access to Nord3 software, ensuring continuity for users migrating to Nord4. To maintain consistency and simplify the transition, all Nord3 software is now accessible under new paths at /gpfs/apps/NORD3/. This structured approach helps users adapt easily while preserving their existing workflows without disruption."
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "module load nord3"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "p": [
+        "This command loads all the available software that was present on the Nord3 cluster into Nord4."
+      ]
+    }
+  ],
+  "Singularity [#singularity-1]": [
+    [
+      {
+        "navstr": "Due to differences in operating systems and libraries, some applications may not function as expected when loading the "
+      },
+      {
+        "code-inline": "nord3"
+      },
+      {
+        "navstr": " module. To resolve this, we provide a Nord3 image with an OS similar to Nord3."
+      }
+    ],
+    {
+      "p": [
+        "To use it, simply run the following commands (example: loading and running R):"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "module load nord3-singu "
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "module load R"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "nord3_singu R --help"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "navstr": "The first command loads the wrapper that configures Singularity with the Nord3 cluster image, including all its available software. The second command loads the R module that has been sourced from the Nord3 software environment rather than Nord4. "
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "The last command "
+            },
+            {
+              "code-inline": "nord3_singu"
+            },
+            {
+              "navstr": " will use the wrapper to execute a program (in this case R)."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "page_text": "Nord4\n\nNEW essential changes! [#new-essential-changes]\n\nNord4 is part of the old MareNostrum4, inheriting all the software previously available on MN4. Users can access the same software environment and utilize the existing toolset without any modifications.\nTo explore the available software modules, users can execute the following command:\n\n```\n module avail \n\n```\n\nThis command provides a comprehensive list of all accessible software modules within the Nord4 cluster.\nIMPORTANT Users who need to access software from StarLife or Nord3 can do so; however, it is important to note that software from different environments cannot be used simultaneously. Users must choose to work with either Nord4, Nord3, or StarLife software at any given time.\nTo facilitate migration for users from StarLife and Nord3 to Nord4, we have introduced compatibility features that seamlessly port your workflows, ensuring a smooth and efficient transition.\n\nStarLife Software Availability [#starlife-software-availability]\n\nWe have created a dedicated module that grants access to all StarLife software. To ensure consistency, the software is now available under new paths located at /gpfs/apps/SL/, making it easy for users to transition without disrupting their workflows.\n\n```\n module load starlife \n\n```\n\nThis command loads all the available software that was present on the StarLife cluster into Nord4.\n\nSingularity [#singularity]\n\nDue to differences in operating systems and libraries, some applications may not function as expected when loading the   ``` starlife ```   module. To resolve this, we provide a Singularity image with an OS similar to StarLife.\nTo use it, simply run the following commands (example: loading and running R):\n\n```\n module load starlife-singu  \n module load R \n starlife_singu R --help \n\n```\n\n\t*  The first command loads the wrapper that configures Singularity with the StarLife cluster image, including all its available software. The second command loads the R module that has been sourced from the StarLife software environment rather than Nord4.\n\t*  The last command  ``` starlife_singu ```  will use the wrapper to execute a program (in this case R).\n\nNord3 Software Availability [#nord3-software-availability]\n\nWe have created a dedicated module that provides seamless access to Nord3 software, ensuring continuity for users migrating to Nord4. To maintain consistency and simplify the transition, all Nord3 software is now accessible under new paths at /gpfs/apps/NORD3/. This structured approach helps users adapt easily while preserving their existing workflows without disruption.\n\n```\n module load nord3 \n\n```\n\nThis command loads all the available software that was present on the Nord3 cluster into Nord4.\n\nSingularity [#singularity-1]\n\nDue to differences in operating systems and libraries, some applications may not function as expected when loading the   ``` nord3 ```   module. To resolve this, we provide a Nord3 image with an OS similar to Nord3.\nTo use it, simply run the following commands (example: loading and running R):\n\n```\n module load nord3-singu  \n module load R \n nord3_singu R --help \n\n```\n\n\t*  The first command loads the wrapper that configures Singularity with the Nord3 cluster image, including all its available software. The second command loads the R module that has been sourced from the Nord3 software environment rather than Nord4.\n\t*  The last command  ``` nord3_singu ```  will use the wrapper to execute a program (in this case R)."
+}

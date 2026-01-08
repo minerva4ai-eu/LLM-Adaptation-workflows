@@ -1,0 +1,1237 @@
+{
+  "Performance Analysis Tools": [],
+  "Introduction to Performance Anlysis Tools [#introduction-to-performance-anlysis-tools]": [
+    {
+      "p": [
+        "BSC Machines provide an amount of in-house developed performance analysis tools, so developers/researchers can trace and examine their programs to identify and solve issues and improve their efficiency. "
+      ]
+    }
+  ],
+  "Extrae [#extrae]": [
+    [
+      {
+        "div": [
+          {
+            "span": ""
+          },
+          {
+            "navstr": "info"
+          }
+        ]
+      },
+      {
+        "div": [
+          {
+            "p": [
+              {
+                "navstr": "Remember to check their "
+              },
+              {
+                "link": "documentation[https://tools.bsc.es/doc/html/extrae/index.html#]"
+              },
+              {
+                "navstr": " for more information and other learning material. "
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    {
+      "p": [
+        "Extrae is a dynamic instrumentation package to trace programs compiled and run with the shared memory model (like OpenMP and pthreads), the message passing \u0000MPI\u0000 programming model or both programming models (different MPI processes using OpenMP or pthreads within each MPI process). Extrae generates trace files that can be later visualized with Paraver."
+      ]
+    }
+  ],
+  "Instrumentation Mechanism [#instrumentation-mechanism]": [
+    {
+      "p": [
+        "Extrae has different methods to intercept library calls to instrument them, but in this page we will only cover the LD_PRELOAD method. LD_PRELOAD is an environment variable that will tell the system to load an specific library on top of all the others. As Extrae also has the functions (of MPI, OpenMP, and supported libraries) defined for the instrumentation, when we preload the Extrae library we will be instrumenting the application."
+      ]
+    },
+    [
+      {
+        "navstr": "Extrae is compiled into diferent libraries that support different sets of libraries. For example we have the "
+      },
+      {
+        "code-inline": "libmpitrace.so"
+      },
+      {
+        "navstr": " that intercepts the MPI calls to instrument them. But for OpenMP we should use another library "
+      },
+      {
+        "code-inline": "(libomptrace.so)"
+      },
+      {
+        "navstr": ". If you want more information on how to enable support for more libraries visit the documentation "
+      },
+      {
+        "link": "here[https://tools.bsc.es/doc/html/extrae/quick-guide.html#tab-availableextraelibs]"
+      },
+      {
+        "navstr": "."
+      }
+    ],
+    {
+      "p": [
+        "When our application is implemented in Fortran we have to use a specific library that is the same as the library for C but appending an f at the end of the name. For example the library for Fortran applications with MPI would be libmpitracef.so."
+      ]
+    },
+    {
+      "p": [
+        "To set the LD_PRELOAD variable and run the application we usually use a loading script. The developers usually call that script trace.sh, an example of this file is: "
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "#!/bin/bash"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "source"
+        },
+        {
+          "span": " /apps/BSCTOOLS/extrae/4.0.1/impi_2017_4/etc/extrae.sh"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "export"
+        },
+        {
+          "span": " "
+        },
+        {
+          "span": "EXTRAE_CONFIG_FILE"
+        },
+        {
+          "span": "="
+        },
+        {
+          "span": ".."
+        },
+        {
+          "span": "/extrae.xml"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "export"
+        },
+        {
+          "span": " "
+        },
+        {
+          "span": "LD_PRELOAD"
+        },
+        {
+          "span": "="
+        },
+        {
+          "span": "${EXTRAE_HOME}"
+        },
+        {
+          "span": "/lib/libmpitrace.so"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "## Run the desired program"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "$*"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "p": [
+        "Then to run (in this case an MPI application) we could run the command as this:"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "mpirun -n "
+        },
+        {
+          "span": "48"
+        },
+        {
+          "span": " ./trace.sh ./application"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    }
+  ],
+  "Configuration [#configuration]": [
+    {
+      "p": [
+        "Extrae has instrumentation implemented for several libraries and different features that can be independently activated/deactivate. To do so Extrae requires a configuration file in XML format (usually extrae.xml). To tell Extrae where this file can be found we use an environment variable \u0000EXTRAE_CONFIG_FILE\u0000, usually set in the ld-preload script."
+      ]
+    },
+    [
+      {
+        "div": [
+          {
+            "span": ""
+          },
+          {
+            "navstr": "info"
+          }
+        ]
+      },
+      {
+        "div": [
+          {
+            "p": [
+              "You can find in extrae_explained.xml (under $EXTRAE_HOME/share/example once the module is loaded) an example of this file with all the options\nexplained by the developers, in the examples folder."
+            ]
+          }
+        ]
+      }
+    ],
+    {
+      "p": [
+        "When we want to trace an MPI application as well as using a MPI enabled Extrae library (the more basic is libmpitrace.so) we have to enable the MPI tracing in the configuration."
+      ]
+    },
+    {
+      "p": [
+        "Using the enabled option of the mpi field, we can also activate the counters for MPI (this will tell extrae to capture the counters for all the MPI processes). The piece of configuration file that would activate this features is the following:"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "<!-- Configuration of some MPI dependant values -->"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "<"
+        },
+        {
+          "span": "mpi"
+        },
+        {
+          "span": " "
+        },
+        {
+          "span": "enabled"
+        },
+        {
+          "span": "="
+        },
+        {
+          "span": "\""
+        },
+        {
+          "span": "yes"
+        },
+        {
+          "span": "\""
+        },
+        {
+          "span": ">"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "<!-- Gather counters in the MPI routines? -->"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "<"
+        },
+        {
+          "span": "counters"
+        },
+        {
+          "span": " "
+        },
+        {
+          "span": "enabled"
+        },
+        {
+          "span": "="
+        },
+        {
+          "span": "\""
+        },
+        {
+          "span": "yes"
+        },
+        {
+          "span": "\""
+        },
+        {
+          "span": " "
+        },
+        {
+          "span": "/>"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "<!-- Capture all MPI_Comm_* calls? -->"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "<"
+        },
+        {
+          "span": "comm-calls"
+        },
+        {
+          "span": " "
+        },
+        {
+          "span": "enabled"
+        },
+        {
+          "span": "="
+        },
+        {
+          "span": "\""
+        },
+        {
+          "span": "yes"
+        },
+        {
+          "span": "\""
+        },
+        {
+          "span": " "
+        },
+        {
+          "span": "/>"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "</"
+        },
+        {
+          "span": "mpi"
+        },
+        {
+          "span": ">"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "p": [
+        "When our application uses OpenMP as well as using an OpenMP enabled Extrae library (as always, in this case the more basic is libopmtrace.so) we have to enable it in the config file. And following you can find an example of what the OpenMP configuration ought to be on an OpenMP tracing run."
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "<!-- Configuration of some OpenMP dependant values -->"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "<"
+        },
+        {
+          "span": "openmp"
+        },
+        {
+          "span": " "
+        },
+        {
+          "span": "enabled"
+        },
+        {
+          "span": "="
+        },
+        {
+          "span": "\""
+        },
+        {
+          "span": "yes"
+        },
+        {
+          "span": "\""
+        },
+        {
+          "span": " "
+        },
+        {
+          "span": "ompt"
+        },
+        {
+          "span": "="
+        },
+        {
+          "span": "\""
+        },
+        {
+          "span": "no"
+        },
+        {
+          "span": "\""
+        },
+        {
+          "span": ">"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "<!-- If the library instruments OpenMP, shall we gather info about locks? Obtaining such information can make the final trace quite large. -->"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "<"
+        },
+        {
+          "span": "locks"
+        },
+        {
+          "span": " "
+        },
+        {
+          "span": "enabled"
+        },
+        {
+          "span": "="
+        },
+        {
+          "span": "\""
+        },
+        {
+          "span": "no"
+        },
+        {
+          "span": "\""
+        },
+        {
+          "span": " "
+        },
+        {
+          "span": "/>"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "<!-- Gather info about taskloops? -->"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "<"
+        },
+        {
+          "span": "taskloop"
+        },
+        {
+          "span": " "
+        },
+        {
+          "span": "enabled"
+        },
+        {
+          "span": "="
+        },
+        {
+          "span": "\""
+        },
+        {
+          "span": "no"
+        },
+        {
+          "span": "\""
+        },
+        {
+          "span": " "
+        },
+        {
+          "span": "/>"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "<!-- Gather counters in the OpenMP routines? -->"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "<"
+        },
+        {
+          "span": "counters"
+        },
+        {
+          "span": " "
+        },
+        {
+          "span": "enabled"
+        },
+        {
+          "span": "="
+        },
+        {
+          "span": "\""
+        },
+        {
+          "span": "yes"
+        },
+        {
+          "span": "\""
+        },
+        {
+          "span": " "
+        },
+        {
+          "span": "/>"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "</"
+        },
+        {
+          "span": "openmp"
+        },
+        {
+          "span": ">"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "p": [
+        "In the case of having an MPI+\u0000OpenMP application we should use the Extrae\nlibrary that has both MPI and OpenMP enabled (libompitrace.so). And we should\nactivate both options in the configuration file."
+      ]
+    },
+    {
+      "p": [
+        "To activate the counters we enable the counters, cpu, and set, and we define the\nPAPI counters that we want to use inside the set option. As follows in the\nexample."
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "<!-- Configure which software/hardware counters must be collected -->"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "<"
+        },
+        {
+          "span": "counters"
+        },
+        {
+          "span": " "
+        },
+        {
+          "span": "enabled"
+        },
+        {
+          "span": "="
+        },
+        {
+          "span": "\""
+        },
+        {
+          "span": "yes"
+        },
+        {
+          "span": "\""
+        },
+        {
+          "span": ">"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "<"
+        },
+        {
+          "span": "cpu"
+        },
+        {
+          "span": " "
+        },
+        {
+          "span": "enabled"
+        },
+        {
+          "span": "="
+        },
+        {
+          "span": "\""
+        },
+        {
+          "span": "yes"
+        },
+        {
+          "span": "\""
+        },
+        {
+          "span": " "
+        },
+        {
+          "span": "starting-set-distribution"
+        },
+        {
+          "span": "="
+        },
+        {
+          "span": "\""
+        },
+        {
+          "span": "1"
+        },
+        {
+          "span": "\""
+        },
+        {
+          "span": ">"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "<"
+        },
+        {
+          "span": "set"
+        },
+        {
+          "span": " "
+        },
+        {
+          "span": "enabled"
+        },
+        {
+          "span": "="
+        },
+        {
+          "span": "\""
+        },
+        {
+          "span": "yes"
+        },
+        {
+          "span": "\""
+        },
+        {
+          "span": " "
+        },
+        {
+          "span": "domain"
+        },
+        {
+          "span": "="
+        },
+        {
+          "span": "\""
+        },
+        {
+          "span": "all"
+        },
+        {
+          "span": "\""
+        },
+        {
+          "span": " "
+        },
+        {
+          "span": "changeat-time"
+        },
+        {
+          "span": "="
+        },
+        {
+          "span": "\""
+        },
+        {
+          "span": "0"
+        },
+        {
+          "span": "\""
+        },
+        {
+          "span": ">"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "PAPI_TOT_INS,PAPI_TOT_CYC"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "</"
+        },
+        {
+          "span": "set"
+        },
+        {
+          "span": ">"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "</"
+        },
+        {
+          "span": "cpu"
+        },
+        {
+          "span": ">"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "</"
+        },
+        {
+          "span": "counters"
+        },
+        {
+          "span": ">"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    [
+      {
+        "navstr": "To see which counters are available, you can execute the command "
+      },
+      {
+        "code-inline": "papi_avail"
+      },
+      {
+        "navstr": ". It is normal to see a lot of unavailable counters in MN, you need to have activated the constraint perfparanoid in either your reservation or your job, then that counters will become available. "
+      }
+    ]
+  ],
+  "Paraver [#paraver]": [
+    {
+      "p": [
+        "This is the tool that we use to visualize the time stamped data generated by\nExtrae. This tool will read the file and create diferent visual representations for\nthe diferent events in the trace."
+      ]
+    }
+  ],
+  "Starting Paraver [#starting-paraver]": [
+    {
+      "p": [
+        "To use Paraver first you have to install it, or if you are using one of the BSC HPC machines you can use the already installed one with an ssh X session."
+      ]
+    },
+    [
+      {
+        "navstr": "To install Paraver on your system, you can either compiled yourself or use a compiled version. You can download the source code or the binary from this "
+      },
+      {
+        "link": "website[https://tools.bsc.es/downloads]"
+      },
+      {
+        "navstr": "."
+      }
+    ],
+    {
+      "p": [
+        "I you want to run Paraver on an HPC machine you will need to first load the module by running "
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "module load paraver"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    [
+      {
+        "navstr": "First of all you have to load the trace or traces you want to use. You can do it directly from the terminal by running wxparaver trace1.prv trace2.prv, or you can also start Paraver without any trace loaded by running the command "
+      },
+      {
+        "code-inline": "wxparaver"
+      },
+      {
+        "navstr": " without any option. And then opening a trace via the top bar options: "
+      },
+      {
+        "code-inline": "File -> Load Trace... (or using the keyboard shortcut, Ctrl+O)"
+      },
+      {
+        "navstr": "."
+      }
+    ]
+  ],
+  "Views [#views]": [
+    {
+      "p": [
+        "A Paraver view displays information about specific events in traces, this information is displayed in a grid, where each row represents on \"Object\" and each column an instance in time."
+      ]
+    },
+    {
+      "p": [
+        "An \"Object\" can be a process or can be a thread, or a thread of a process, depending on the application. Then some information about the events can be painted. Usually we paint the \"ast Event value\" and this is the one that will be covered in this tutorial. This information can painted as different things. The two most used are code color, where each color represents some discrete value. "
+      ]
+    },
+    {
+      "p": [
+        "Or on the other hand in color gradients, where a gradient of colors (usually from green to blue) represent a set of continuous values."
+      ]
+    },
+    {
+      "p": [
+        "Some configurations are already pre-made and can be accessed via the \"Hints\" menu in the top bar. You can also find more configurations using the \"Load Configuration...\" option in the \"File\" menu in the top bar."
+      ]
+    },
+    {
+      "p": [
+        "An example of a view is: "
+      ]
+    },
+    {
+      "p": [
+        ""
+      ]
+    },
+    {
+      "p": [
+        "With a right click on top of the trace and selecting the \"Info Panel\" you can visualize the meaning of each color (in the Color tab), as shown below:"
+      ]
+    },
+    {
+      "p": [
+        ""
+      ]
+    },
+    {
+      "p": [
+        "You can also paint the traces as Color gradients, in this case below you can observe the useful duration. In this case the color green represents low values of micro seconds, and blue ones represent higher ones."
+      ]
+    },
+    {
+      "p": [
+        ""
+      ]
+    },
+    {
+      "p": [
+        "You can as well in the same way visualize the color scale using the \"Info Panel\" as\nshown below."
+      ]
+    },
+    {
+      "p": [
+        ""
+      ]
+    },
+    {
+      "p": [
+        "To create your own view you can follow the steps indicated by the arrows. And to create views for events other than MPI Point to Point calls you can tweak steps 5 and 6."
+      ]
+    },
+    {
+      "p": [
+        ""
+      ]
+    }
+  ],
+  "Flags [#flags]": [
+    {
+      "p": [
+        "Usually you will see traces with a lot of events very near to each other, so that it looks like only one big event. Just like in the image below."
+      ]
+    },
+    {
+      "p": [
+        ""
+      ]
+    },
+    {
+      "p": [
+        "Before taking conclusions and assuming that this is only a hand full of blue events, if we enable the Flags, we will be able to see each event's beginning and end. To do so we use the right-click menu, and in the \"View\" option enable the \"Flags\"."
+      ]
+    },
+    {
+      "p": [
+        ""
+      ]
+    },
+    {
+      "p": [
+        "Once the flags are activated you can see how a lot of green appears, meaning that there are many events. If we zoom in we can observe the different events."
+      ]
+    },
+    {
+      "p": [
+        ""
+      ]
+    },
+    {
+      "p": [
+        "Once we start zooming we can see how the density of the flags start to decrease, up to the point where we can see each one separately."
+      ]
+    }
+  ],
+  "Communication lines [#communication-lines]": [
+    {
+      "p": [
+        "Usually, with applications that have communication, it is useful to see for each communication call to whom it is communicating. To do so Paraver has the \"Communication Lines\". And to activate them you need to open the \"right click\" menu and in the \"View\" option select \"Communication Lines\". Then you will be able to observe the communication as in the image below"
+      ]
+    },
+    {
+      "p": [
+        ""
+      ]
+    }
+  ],
+  "Draw mode [#draw-mode]": [
+    {
+      "p": [
+        "Sometimes when you have a trace with a lot of events, more than one event should be painted in the same pixel, this is a problem since every pixel can only paint one colour."
+      ]
+    },
+    [
+      {
+        "navstr": "To solve that Paraver introduces the draw mode. The draw mode is a function to select the colour of the pixel taking into account all the events that should have to be painted. An example of draw mode is the "
+      },
+      {
+        "code-inline": "maximum"
+      },
+      {
+        "navstr": ", if you select this function whenever you have several events the one with a higher value will be the one that makes it to the pixel."
+      }
+    ]
+  ],
+  "TALP [#talp]": [
+    {
+      "p": [
+        "TALP (Tracking Application Life Performance) is a portable, extensible, lightweight, and scalable tool for parallel performance measurement. TALP implements the well defined and established POP metrics and offers an API to consult them during the execution. "
+      ]
+    },
+    {
+      "p": [
+        "The efficiency metrics reported by TALP allow HPC users to evaluate the parallel efficiency of their executions, both post-mortem and at runtime."
+      ]
+    }
+  ],
+  "Metrics [#metrics]": [
+    {
+      "p": [
+        "TALP measures how efficient is your execution in terms of Parallel efficiency. This Parallel efficiency indicates the amount of time that is being lost due to the parallelization of the code. Or, what is the same, the ratio between the time that is being used for useful computation and the total consumed CPU time. "
+      ]
+    },
+    {
+      "p": [
+        "As we said, the Parallel efficiency PE can be computed as the product of the Load balance LB and Communication efficiency."
+      ]
+    },
+    {
+      "p": [
+        "The Load balance measures the efficiency loss due to different loads (useful computation) for each process. And the Communication efficiency the time spent in communication that is not due to Load imbalance. Communication Efficiency is the product of the Transfer and the Serialization but as these two metrics cannot be computed online we will not enter into their details"
+      ]
+    }
+  ],
+  "Usage [#usage]": [
+    {
+      "p": [
+        "Its usage it is easy and integrated in MareNostrum4 and UserPortal so it becames transparent to the user. With the aim to expand it to the rest of BSC Clusters. "
+      ]
+    },
+    {
+      "p": [
+        "The activation of TALP for your MPI code is as easy as: "
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "module load talp "
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "p": [
+        "After that, the mpirun command will invoke a wrapper for everything to be set up to use TALP to trace the code. You just have to execute your mpirun program as usual, p.e: "
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "mpirun ./application"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "p": [
+        "The same can be done with srun: "
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "srun ./application"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "p": [
+        "If the execution finishes successfully, your job report in UserPortal will include a box with the reported metrics for it. "
+      ]
+    },
+    {
+      "p": [
+        " "
+      ]
+    },
+    {
+      "p": [
+        "As seen in the screenshot, the feature also supports the report of various regions when the API is used. It is important to note that two regions cannot have the same name. "
+      ]
+    }
+  ],
+  "Educational resources [#educational-resources]": [
+    {
+      "p": [
+        "To a better understanding of the POP Metrics and to learn about Performance Analysis, you can visit these webpages you might find useful: "
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "link": "POP Learning Material[https://pop-coe.eu/further-information/learning-material]"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "link": "POP Online Trainings[https://pop-coe.eu/further-information/online-training]"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "link": "DLB - TALP User Guide[https://pm.bsc.es/ftp/dlb/doc/user-guide/]"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "link": "DLB - Tutorial[https://pm.bsc.es/ftp/dlb/doc/user-guide/]"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "link": "TALP Paper[https://pm.bsc.es/ftp/dlb/doc/TALP_PERMAVOST21.pdf]"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "page_text": "Performance Analysis Tools\n\nIntroduction to Performance Anlysis Tools [#introduction-to-performance-anlysis-tools]\n\nBSC Machines provide an amount of in-house developed performance analysis tools, so developers/researchers can trace and examine their programs to identify and solve issues and improve their efficiency. \n\nExtrae [#extrae]\n\ninfo Remember to check their <link>documentation[https://tools.bsc.es/doc/html/extrae/index.html#]</link> for more information and other learning material.\nExtrae is a dynamic instrumentation package to trace programs compiled and run with the shared memory model (like OpenMP and pthreads), the message passing \u0000MPI\u0000 programming model or both programming models (different MPI processes using OpenMP or pthreads within each MPI process). Extrae generates trace files that can be later visualized with Paraver.\n\nInstrumentation Mechanism [#instrumentation-mechanism]\n\nExtrae has different methods to intercept library calls to instrument them, but in this page we will only cover the LD_PRELOAD method. LD_PRELOAD is an environment variable that will tell the system to load an specific library on top of all the others. As Extrae also has the functions (of MPI, OpenMP, and supported libraries) defined for the instrumentation, when we preload the Extrae library we will be instrumenting the application.\nExtrae is compiled into diferent libraries that support different sets of libraries. For example we have the   ``` libmpitrace.so ```   that intercepts the MPI calls to instrument them. But for OpenMP we should use another library   ``` (libomptrace.so) ```  . If you want more information on how to enable support for more libraries visit the documentation  <link>here[https://tools.bsc.es/doc/html/extrae/quick-guide.html#tab-availableextraelibs]</link> .\nWhen our application is implemented in Fortran we have to use a specific library that is the same as the library for C but appending an f at the end of the name. For example the library for Fortran applications with MPI would be libmpitracef.so.\nTo set the LD_PRELOAD variable and run the application we usually use a loading script. The developers usually call that script trace.sh, an example of this file is: \n\n```\n #!/bin/bash  \n  source  /apps/BSCTOOLS/extrae/4.0.1/impi_2017_4/etc/extrae.sh \n  export   EXTRAE_CONFIG_FILE = .. /extrae.xml \n  export   LD_PRELOAD = ${EXTRAE_HOME} /lib/libmpitrace.so \n  ## Run the desired program  \n  $* \n\n```\n\nThen to run (in this case an MPI application) we could run the command as this:\n\n```\n mpirun -n  48  ./trace.sh ./application \n\n```\n\nConfiguration [#configuration]\n\nExtrae has instrumentation implemented for several libraries and different features that can be independently activated/deactivate. To do so Extrae requires a configuration file in XML format (usually extrae.xml). To tell Extrae where this file can be found we use an environment variable \u0000EXTRAE_CONFIG_FILE\u0000, usually set in the ld-preload script.\ninfo You can find in extrae_explained.xml (under $EXTRAE_HOME/share/example once the module is loaded) an example of this file with all the options\nexplained by the developers, in the examples folder.\nWhen we want to trace an MPI application as well as using a MPI enabled Extrae library (the more basic is libmpitrace.so) we have to enable the MPI tracing in the configuration.\nUsing the enabled option of the mpi field, we can also activate the counters for MPI (this will tell extrae to capture the counters for all the MPI processes). The piece of configuration file that would activate this features is the following:\n\n```\n <!-- Configuration of some MPI dependant values -->  \n  < mpi   enabled = \" yes \" >  \n  <!-- Gather counters in the MPI routines? -->  \n  < counters   enabled = \" yes \"   />  \n  <!-- Capture all MPI_Comm_* calls? -->  \n  < comm-calls   enabled = \" yes \"   />  \n  </ mpi > \n\n```\n\nWhen our application uses OpenMP as well as using an OpenMP enabled Extrae library (as always, in this case the more basic is libopmtrace.so) we have to enable it in the config file. And following you can find an example of what the OpenMP configuration ought to be on an OpenMP tracing run.\n\n```\n <!-- Configuration of some OpenMP dependant values -->  \n  < openmp   enabled = \" yes \"   ompt = \" no \" >  \n  <!-- If the library instruments OpenMP, shall we gather info about locks? Obtaining such information can make the final trace quite large. -->  \n  < locks   enabled = \" no \"   />  \n  <!-- Gather info about taskloops? -->  \n  < taskloop   enabled = \" no \"   />  \n  <!-- Gather counters in the OpenMP routines? -->  \n  < counters   enabled = \" yes \"   />  \n  </ openmp > \n\n```\n\nIn the case of having an MPI+\u0000OpenMP application we should use the Extrae\nlibrary that has both MPI and OpenMP enabled (libompitrace.so). And we should\nactivate both options in the configuration file.\nTo activate the counters we enable the counters, cpu, and set, and we define the\nPAPI counters that we want to use inside the set option. As follows in the\nexample.\n\n```\n <!-- Configure which software/hardware counters must be collected -->  \n  < counters   enabled = \" yes \" >  \n  < cpu   enabled = \" yes \"   starting-set-distribution = \" 1 \" >  \n  < set   enabled = \" yes \"   domain = \" all \"   changeat-time = \" 0 \" >  \n PAPI_TOT_INS,PAPI_TOT_CYC \n  </ set >  \n  </ cpu >  \n  </ counters > \n\n```\n\nTo see which counters are available, you can execute the command   ``` papi_avail ```  . It is normal to see a lot of unavailable counters in MN, you need to have activated the constraint perfparanoid in either your reservation or your job, then that counters will become available.\n\nParaver [#paraver]\n\nThis is the tool that we use to visualize the time stamped data generated by\nExtrae. This tool will read the file and create diferent visual representations for\nthe diferent events in the trace.\n\nStarting Paraver [#starting-paraver]\n\nTo use Paraver first you have to install it, or if you are using one of the BSC HPC machines you can use the already installed one with an ssh X session.\nTo install Paraver on your system, you can either compiled yourself or use a compiled version. You can download the source code or the binary from this  <link>website[https://tools.bsc.es/downloads]</link> .\nI you want to run Paraver on an HPC machine you will need to first load the module by running \n\n```\n module load paraver \n\n```\n\nFirst of all you have to load the trace or traces you want to use. You can do it directly from the terminal by running wxparaver trace1.prv trace2.prv, or you can also start Paraver without any trace loaded by running the command   ``` wxparaver ```   without any option. And then opening a trace via the top bar options:   ``` File -> Load Trace... (or using the keyboard shortcut, Ctrl+O) ```  .\n\nViews [#views]\n\nA Paraver view displays information about specific events in traces, this information is displayed in a grid, where each row represents on \"Object\" and each column an instance in time.\nAn \"Object\" can be a process or can be a thread, or a thread of a process, depending on the application. Then some information about the events can be painted. Usually we paint the \"ast Event value\" and this is the one that will be covered in this tutorial. This information can painted as different things. The two most used are code color, where each color represents some discrete value. \nOr on the other hand in color gradients, where a gradient of colors (usually from green to blue) represent a set of continuous values.\nSome configurations are already pre-made and can be accessed via the \"Hints\" menu in the top bar. You can also find more configurations using the \"Load Configuration...\" option in the \"File\" menu in the top bar.\nAn example of a view is: \n\nWith a right click on top of the trace and selecting the \"Info Panel\" you can visualize the meaning of each color (in the Color tab), as shown below:\n\nYou can also paint the traces as Color gradients, in this case below you can observe the useful duration. In this case the color green represents low values of micro seconds, and blue ones represent higher ones.\n\nYou can as well in the same way visualize the color scale using the \"Info Panel\" as\nshown below.\n\nTo create your own view you can follow the steps indicated by the arrows. And to create views for events other than MPI Point to Point calls you can tweak steps 5 and 6.\n\nFlags [#flags]\n\nUsually you will see traces with a lot of events very near to each other, so that it looks like only one big event. Just like in the image below.\n\nBefore taking conclusions and assuming that this is only a hand full of blue events, if we enable the Flags, we will be able to see each event's beginning and end. To do so we use the right-click menu, and in the \"View\" option enable the \"Flags\".\n\nOnce the flags are activated you can see how a lot of green appears, meaning that there are many events. If we zoom in we can observe the different events.\n\nOnce we start zooming we can see how the density of the flags start to decrease, up to the point where we can see each one separately.\n\nCommunication lines [#communication-lines]\n\nUsually, with applications that have communication, it is useful to see for each communication call to whom it is communicating. To do so Paraver has the \"Communication Lines\". And to activate them you need to open the \"right click\" menu and in the \"View\" option select \"Communication Lines\". Then you will be able to observe the communication as in the image below\n\nDraw mode [#draw-mode]\n\nSometimes when you have a trace with a lot of events, more than one event should be painted in the same pixel, this is a problem since every pixel can only paint one colour.\nTo solve that Paraver introduces the draw mode. The draw mode is a function to select the colour of the pixel taking into account all the events that should have to be painted. An example of draw mode is the   ``` maximum ```  , if you select this function whenever you have several events the one with a higher value will be the one that makes it to the pixel.\n\nTALP [#talp]\n\nTALP (Tracking Application Life Performance) is a portable, extensible, lightweight, and scalable tool for parallel performance measurement. TALP implements the well defined and established POP metrics and offers an API to consult them during the execution. \nThe efficiency metrics reported by TALP allow HPC users to evaluate the parallel efficiency of their executions, both post-mortem and at runtime.\n\nMetrics [#metrics]\n\nTALP measures how efficient is your execution in terms of Parallel efficiency. This Parallel efficiency indicates the amount of time that is being lost due to the parallelization of the code. Or, what is the same, the ratio between the time that is being used for useful computation and the total consumed CPU time. \nAs we said, the Parallel efficiency PE can be computed as the product of the Load balance LB and Communication efficiency.\nThe Load balance measures the efficiency loss due to different loads (useful computation) for each process. And the Communication efficiency the time spent in communication that is not due to Load imbalance. Communication Efficiency is the product of the Transfer and the Serialization but as these two metrics cannot be computed online we will not enter into their details\n\nUsage [#usage]\n\nIts usage it is easy and integrated in MareNostrum4 and UserPortal so it becames transparent to the user. With the aim to expand it to the rest of BSC Clusters. \nThe activation of TALP for your MPI code is as easy as: \n\n```\n module load talp  \n\n```\n\nAfter that, the mpirun command will invoke a wrapper for everything to be set up to use TALP to trace the code. You just have to execute your mpirun program as usual, p.e: \n\n```\n mpirun ./application \n\n```\n\nThe same can be done with srun: \n\n```\n srun ./application \n\n```\n\nIf the execution finishes successfully, your job report in UserPortal will include a box with the reported metrics for it. \n \nAs seen in the screenshot, the feature also supports the report of various regions when the API is used. It is important to note that two regions cannot have the same name. \n\nEducational resources [#educational-resources]\n\nTo a better understanding of the POP Metrics and to learn about Performance Analysis, you can visit these webpages you might find useful: \n\n\t*  <link>POP Learning Material[https://pop-coe.eu/further-information/learning-material]</link>\n\t*  <link>POP Online Trainings[https://pop-coe.eu/further-information/online-training]</link>\n\t*  <link>DLB - TALP User Guide[https://pm.bsc.es/ftp/dlb/doc/user-guide/]</link>\n\t*  <link>DLB - Tutorial[https://pm.bsc.es/ftp/dlb/doc/user-guide/]</link>\n\t*  <link>TALP Paper[https://pm.bsc.es/ftp/dlb/doc/TALP_PERMAVOST21.pdf]</link>"
+}

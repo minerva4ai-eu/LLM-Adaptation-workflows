@@ -1,0 +1,26 @@
+{
+  "Qubit Calibration Metrics": [
+    [
+      {
+        "div": [
+          {
+            "span": ""
+          },
+          {
+            "navstr": "INFO"
+          }
+        ]
+      },
+      {
+        "div": [
+          {
+            "p": [
+              "The red chip is under calibration"
+            ]
+          }
+        ]
+      }
+    ]
+  ],
+  "page_text": "Qubit Calibration Metrics\n\nINFO The red chip is under calibration"
+}

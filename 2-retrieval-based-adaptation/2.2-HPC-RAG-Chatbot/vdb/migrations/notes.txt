@@ -1,0 +1,27 @@
+Weaviate DB - Backups
+
+- Requirement to have activated backup functionality
+
+    * Environment variables -> ENABLE_MODULES: "backup-filesystem" & BACKUP_FILESYSTEM_PATH: "/var/lib/weaviate/backups"
+    * Map local folder to image folder -> <<local path to backups>>:"/var/lib/weaviate/backups" (BACKUP_FILESYSTEM_PATH)
+
+- Create a Backup
+    curl \                                                                     
+    -X POST \
+    -H "Content-Type: application/json" \
+    -d '{
+         "id": "<<backup id/name>>"
+        }' \
+    http://localhost:<<local-port/ default=3322>>/v1/backups/filesystem
+
+- Check backup status
+    curl  http://localhost:<<local-port/ default=3322>>/v1/backups/filesystem/<<backup id/name>>
+
+- Roll back to backup
+    curl \                                                       
+    -X POST \
+    -H "Content-Type: application/json" \
+    -d '{
+         "id": "<<backup id/name>>"
+        }' \
+    http://localhost:<<local-port/ default=3322>>/v1/backups/filesystem/<<backup id/name>>/restore

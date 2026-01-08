@@ -1,0 +1,665 @@
+{
+  "English": [],
+  "Install Conda packages [#install-conda-packages]": [],
+  "Requirements to install packages [#requirements-to-install-packages]": [],
+  "Requirements to install packages networked (must have Internet access) [#requirements-to-install-packages-networked-must-have-internet-access]": [
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "p": [
+                {
+                  "navstr": "Connect to "
+                },
+                {
+                  "em": "login0"
+                },
+                {
+                  "navstr": " of Nord4:"
+                }
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "mylaptop$> ssh {username}@n4login0.bsc.es"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            },
+            {
+              "div-alert": [
+                {
+                  "div": [
+                    {
+                      "span": ""
+                    },
+                    {
+                      "navstr": "IMPORTANT"
+                    }
+                  ]
+                },
+                {
+                  "div": [
+                    {
+                      "p": [
+                        {
+                          "navstr": "The Nord4 "
+                        },
+                        {
+                          "em": "login0"
+                        },
+                        {
+                          "navstr": " is restricted to BSC staff and is only accessible from the BSC internal network or the Virtual Private Network (VPN)."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                {
+                  "navstr": "Check the Internet connectivity from "
+                },
+                {
+                  "em": "login0"
+                },
+                {
+                  "navstr": ", for example:"
+                }
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "$> wget --tries=3 --timeout=5 -q --spider google.com && echo \"Networked\" || echo \"Non-networked\""
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "Networked"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "Check the package manager [#check-the-package-manager]": [
+    [
+      {
+        "em": "conda"
+      },
+      {
+        "navstr": " is a package manager that helps you install packages under Anaconda or Miniconda\n(a mini version of Anaconda that includes just conda, its dependencies, and Python)"
+      }
+    ],
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "p": [
+                "Load Anaconda/Miniconda in the session, for example:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "$> module load miniconda3"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                {
+                  "navstr": "Ensure you can run "
+                },
+                {
+                  "em": "conda"
+                },
+                {
+                  "navstr": " from the command line:"
+                }
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "$> which conda"
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "/apps/MINICONDA3/py39_4.10.3/bin/conda"
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "$> conda --version"
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "conda 4.10.3"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "Install and manage packages [#install-and-manage-packages]": [],
+  "Install packages from Anaconda.org [#install-packages-from-anacondaorg]": [
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "p": [
+                "Install a package:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "$> conda install SomePackage                    # Latest version"
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "$> conda install SomePackage=0.15.0             # Specific version"
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "$> conda install SomePackage py38_env           # Specific Python version"
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "$> conda install SomePackage=0.15.0 py38_env"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            },
+            {
+              "p": [
+                "Or:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "$> conda install -c SomeChannel SomePackage     # From a specific channel on Anaconda.org"
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "$> conda install --name myenv SomePackage       # Into an existing environment \"myenv\" (also -n)"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                "Install multiple packages at once:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "$> conda install A B C D"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "Install non-conda packages [#install-non-conda-packages]": [
+    [
+      {
+        "navstr": "Both "
+      },
+      {
+        "em": "pip"
+      },
+      {
+        "navstr": " and "
+      },
+      {
+        "em": "python"
+      },
+      {
+        "navstr": " are included in Anaconda/Miniconda so that you can install packages the same as at:"
+      }
+    ],
+    {
+      "p": [
+        "https://www.bsc.es/supportkc/docs/Nord4/Installing%20packages/Python/english#install-and-manage-packages"
+      ]
+    },
+    [
+      {
+        "div": [
+          {
+            "span": ""
+          },
+          {
+            "navstr": "IMPORTANT"
+          }
+        ]
+      },
+      {
+        "div": [
+          {
+            "p": [
+              "pip packages do not have all the features of conda packages,\nso it's recommended first try to install any package with conda"
+            ]
+          }
+        ]
+      }
+    ]
+  ],
+  "Update packages [#update-packages]": [
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "p": [
+                "Update a package:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "$> conda update SomePackage"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "Remove packages [#remove-packages]": [
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "p": [
+                "Remove one or more packages:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "$> conda remove SomePackage"
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "$> conda remove -n myenv SomePackage"
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "$> conda remove A B C D"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "Check installed packages [#check-installed-packages]": [
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "p": [
+                "View the list of installed packages"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "$> conda list"
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "$> conda list -n myenv      # For an existing environment \"myenv\" "
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "Work with environments [#work-with-environments]": [],
+  "Create environments [#create-environments]": [
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "p": [
+                "Create an environment (at the default location, you may not have enough permissions):"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "$> conda create --name myenv"
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "$> conda create -n myenv"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                "Create an environment in a custom location:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "$> conda create --prefix /path/to/my/project/myenv"
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "$> conda create -p /path/to/my/project/myenv"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                "Create an environment with a specific version of Python and multiple packages:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "$> conda create -n myenv python=3.9 A=0.15.0 B=0.21 C D"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                "Create an environment from an environment.yml file:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "$> conda env create -f environment.yml"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "Activate/deactivate environments [#activatedeactivate-environments]": [
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "p": [
+                "Activate a environment:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "$> conda activate myenv                         # By name"
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "$> conda activate /path/to/my/project/myenv     # By prefix"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            },
+            {
+              "p": [
+                "Or:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "$> source activate myenv"
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "$> source activate /path/to/my/project/myenv"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "p": [
+                "Deactivate a environment:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "$> conda deactivate"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "Check existing environments [#check-existing-environments]": [
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "p": [
+                "View the list of the existing environments:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "$> conda env list"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            },
+            {
+              "p": [
+                "Or:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "$> conda info --envs"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "Remove environments [#remove-environments]": [
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "p": [
+                "Remove a environment:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "$> conda remove --name myenv --all"
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "$> conda remove -p /path/to/my/project/myenv --all"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            },
+            {
+              "p": [
+                "Or:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "$> conda env remove -n myenv"
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "$> conda env remove -p /path/to/my/project/myenv"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "page_text": "English\n\nInstall Conda packages [#install-conda-packages]\n\nRequirements to install packages [#requirements-to-install-packages]\n\nRequirements to install packages networked (must have Internet access) [#requirements-to-install-packages-networked-must-have-internet-access]\n\n\t*  Connect to login0 of Nord4:\n```\n mylaptop$> ssh {username}@n4login0.bsc.es \n```\n!IMPORTANT! IMPORTANT The Nord4 login0 is restricted to BSC staff and is only accessible from the BSC internal network or the Virtual Private Network (VPN).\n\t*  Check the Internet connectivity from login0, for example:\n```\n $> wget --tries=3 --timeout=5 -q --spider google.com && echo \"Networked\" || echo \"Non-networked\" \n Networked \n```\n\nCheck the package manager [#check-the-package-manager]\n\nconda  is a package manager that helps you install packages under Anaconda or Miniconda\n(a mini version of Anaconda that includes just conda, its dependencies, and Python)\n\n\t*  Load Anaconda/Miniconda in the session, for example:\n```\n $> module load miniconda3 \n```\n\t*  Ensure you can run conda from the command line:\n```\n $> which conda \n /apps/MINICONDA3/py39_4.10.3/bin/conda \n $> conda --version \n conda 4.10.3 \n```\n\nInstall and manage packages [#install-and-manage-packages]\n\nInstall packages from Anaconda.org [#install-packages-from-anacondaorg]\n\n\t*  Install a package:\n```\n $> conda install SomePackage                    # Latest version \n $> conda install SomePackage=0.15.0             # Specific version \n $> conda install SomePackage py38_env           # Specific Python version \n $> conda install SomePackage=0.15.0 py38_env \n```\nOr:\n```\n $> conda install -c SomeChannel SomePackage     # From a specific channel on Anaconda.org \n $> conda install --name myenv SomePackage       # Into an existing environment \"myenv\" (also -n) \n```\n\t*  Install multiple packages at once:\n```\n $> conda install A B C D \n```\n\nInstall non-conda packages [#install-non-conda-packages]\n\nBoth  pip  and  python  are included in Anaconda/Miniconda so that you can install packages the same as at:\nhttps://www.bsc.es/supportkc/docs/Nord4/Installing%20packages/Python/english#install-and-manage-packages\nIMPORTANT pip packages do not have all the features of conda packages,\nso it's recommended first try to install any package with conda\n\nUpdate packages [#update-packages]\n\n\t*  Update a package:\n```\n $> conda update SomePackage \n```\n\nRemove packages [#remove-packages]\n\n\t*  Remove one or more packages:\n```\n $> conda remove SomePackage \n $> conda remove -n myenv SomePackage \n $> conda remove A B C D \n```\n\nCheck installed packages [#check-installed-packages]\n\n\t*  View the list of installed packages\n```\n $> conda list \n $> conda list -n myenv      # For an existing environment \"myenv\"  \n```\n\nWork with environments [#work-with-environments]\n\nCreate environments [#create-environments]\n\n\t*  Create an environment (at the default location, you may not have enough permissions):\n```\n $> conda create --name myenv \n $> conda create -n myenv \n```\n\t*  Create an environment in a custom location:\n```\n $> conda create --prefix /path/to/my/project/myenv \n $> conda create -p /path/to/my/project/myenv \n```\n\t*  Create an environment with a specific version of Python and multiple packages:\n```\n $> conda create -n myenv python=3.9 A=0.15.0 B=0.21 C D \n```\n\t*  Create an environment from an environment.yml file:\n```\n $> conda env create -f environment.yml \n```\n\nActivate/deactivate environments [#activatedeactivate-environments]\n\n\t*  Activate a environment:\n```\n $> conda activate myenv                         # By name \n $> conda activate /path/to/my/project/myenv     # By prefix \n```\nOr:\n```\n $> source activate myenv \n $> source activate /path/to/my/project/myenv \n```\n\n\t*  Deactivate a environment:\n```\n $> conda deactivate \n```\n\nCheck existing environments [#check-existing-environments]\n\n\t*  View the list of the existing environments:\n```\n $> conda env list \n```\nOr:\n```\n $> conda info --envs \n```\n\nRemove environments [#remove-environments]\n\n\t*  Remove a environment:\n```\n $> conda remove --name myenv --all \n $> conda remove -p /path/to/my/project/myenv --all \n```\nOr:\n```\n $> conda env remove -n myenv \n $> conda env remove -p /path/to/my/project/myenv \n```"
+}

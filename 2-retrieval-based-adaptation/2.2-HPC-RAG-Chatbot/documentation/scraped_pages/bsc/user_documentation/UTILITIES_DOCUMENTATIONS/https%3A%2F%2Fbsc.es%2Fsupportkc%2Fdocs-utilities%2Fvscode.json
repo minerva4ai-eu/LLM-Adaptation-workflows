@@ -1,0 +1,230 @@
+{
+  "Visual Studio Code Remote Connection": [
+    {
+      "p": [
+        "Visual Studio Code is arguably the most popular code editor right now, but given its User Interface, it's not as straight-forward to use in remote systems as Vim, Nano, or other popular, command-line editors."
+      ]
+    },
+    {
+      "p": [
+        "It's possible, though, to configure VSCode to establish a remote connection to a host, and navigate its file system as if it was in the local machine, making it possible to develop code comfortably with its GUI."
+      ]
+    },
+    [
+      {
+        "div": [
+          {
+            "span": ""
+          },
+          {
+            "navstr": "caution"
+          }
+        ]
+      },
+      {
+        "div": [
+          {
+            "p": [
+              {
+                "navstr": "Visual Studio Code Remote explorer doesn't work on machines with ARM architecture, such as the "
+              },
+              {
+                "em": "Huawei"
+              },
+              {
+                "navstr": " cluster, due to incompatibility."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  ],
+  "Installing required extensions [#installing-required-extensions]": [
+    {
+      "p": [
+        "To be able to develop remotely using VSCode you need at least the two following extensions, developed by Microsoft themselves:"
+      ]
+    }
+  ],
+  "Remote - SSH [#remote---ssh]": [
+    {
+      "p": [
+        "Allows you to establish remote connections to machines and navigate through them. Doesn't do much by itself, and is not necessary to connect via SSH from a Terminal in a VSCode tab, since that uses the system's SSH client."
+      ]
+    },
+    {
+      "p": [
+        ""
+      ]
+    }
+  ],
+  "Remote Explorer [#remote-explorer]": [
+    {
+      "p": [
+        "This is the extension that actually allows you to open remote directories and files, to edit them from your local machine. It can't function properly without the Remote - SSH extension. "
+      ]
+    },
+    {
+      "p": [
+        ""
+      ]
+    },
+    {
+      "p": [
+        "This assumes you have an SSH client installed, in case you don't, you can install OpenSSH for Unix-based distributions:"
+      ]
+    },
+    {
+      "table": [
+        [
+          "Distribution",
+          "Command"
+        ],
+        [
+          "Debian/Ubuntu",
+          "sudo apt install openssh-client"
+        ],
+        [
+          "OpenSUSE",
+          "sudo zypper install openssh"
+        ],
+        [
+          "Arch/Manjaro",
+          "sudo pacman -S openssh"
+        ],
+        [
+          "Fedora",
+          "sudo dnf install -y openssh-clients"
+        ]
+      ]
+    },
+    [
+      {
+        "navstr": "For Windows systems, you can install "
+      },
+      {
+        "link": "Putty[https://www.putty.org/]"
+      },
+      {
+        "navstr": " and "
+      },
+      {
+        "link": "configure it[http://supportkc.bsc.es/supportkc/docs/Appendix/ssh/]"
+      },
+      {
+        "navstr": "."
+      }
+    ]
+  ],
+  "Setting up your .ssh/config [#setting-up-your-sshconfig]": [
+    [
+      {
+        "navstr": "~/.ssh/config is a very useful file that allows you to add different options to your SSH client. For example, forcing the use of the -X option to enable Direct X forwarding, or multiple other "
+      },
+      {
+        "link": "configuration setting[https://www.ssh.com/academy/ssh/config]"
+      },
+      {
+        "navstr": ". This is important because VSCode takes the list of accessible hosts from the SSH config files. Below is an example of an entry:"
+      }
+    ],
+    {
+      "code-block": [
+        {
+          "span": "Host                    gpp2"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "HostName                glogin2.bsc.es"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "User                    bscXXXYYY"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    [
+      {
+        "navstr": "This allows you to type "
+      },
+      {
+        "code-inline": "ssh gpp2"
+      },
+      {
+        "navstr": " instead of "
+      },
+      {
+        "code-inline": "ssh bscXXXYYY@glogin2.bsc.es"
+      },
+      {
+        "navstr": ", to begin a connection to the second MN4 login node."
+      }
+    ],
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "code-inline": "Host"
+            },
+            {
+              "navstr": " should contain any alias you may want to use, multiple entries are allowed, separated by blank spaces."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "code-inline": "Hostname"
+            },
+            {
+              "navstr": " is the actual name of the login node."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "code-inline": "User"
+            },
+            {
+              "navstr": " is the username with which you access the machine."
+            }
+          ]
+        }
+      ]
+    },
+    [
+      {
+        "navstr": "You can find more information "
+      },
+      {
+        "link": "here[http://supportkc.bsc.es/supportkc/docs/Appendix/ssh#creating-a-config-file-for-linux]"
+      },
+      {
+        "navstr": "."
+      }
+    ]
+  ],
+  "Connecting [#connecting]": [
+    {
+      "p": [
+        "Once you are done with the configuration, your Remote Explorer tab should look something like this. You can then pick whichever to start a connection, then select Linux as the host's operating system. The first connection may take a couple of minutes, so be patient."
+      ]
+    },
+    {
+      "p": [
+        ""
+      ]
+    }
+  ],
+  "page_text": "Visual Studio Code Remote Connection\n\nVisual Studio Code is arguably the most popular code editor right now, but given its User Interface, it's not as straight-forward to use in remote systems as Vim, Nano, or other popular, command-line editors.\nIt's possible, though, to configure VSCode to establish a remote connection to a host, and navigate its file system as if it was in the local machine, making it possible to develop code comfortably with its GUI.\ncaution Visual Studio Code Remote explorer doesn't work on machines with ARM architecture, such as the Huawei cluster, due to incompatibility.\n\nInstalling required extensions [#installing-required-extensions]\n\nTo be able to develop remotely using VSCode you need at least the two following extensions, developed by Microsoft themselves:\n\nRemote - SSH [#remote---ssh]\n\nAllows you to establish remote connections to machines and navigate through them. Doesn't do much by itself, and is not necessary to connect via SSH from a Terminal in a VSCode tab, since that uses the system's SSH client.\n\nRemote Explorer [#remote-explorer]\n\nThis is the extension that actually allows you to open remote directories and files, to edit them from your local machine. It can't function properly without the Remote - SSH extension. \n\nThis assumes you have an SSH client installed, in case you don't, you can install OpenSSH for Unix-based distributions:\n\n<table>\n\tDistribution | Command\n\tDebian/Ubuntu | sudo apt install openssh-client\n\tOpenSUSE | sudo zypper install openssh\n\tArch/Manjaro | sudo pacman -S openssh\n\tFedora | sudo dnf install -y openssh-clients\n</table>\n\nFor Windows systems, you can install  <link>Putty[https://www.putty.org/]</link>  and  <link>configure it[http://supportkc.bsc.es/supportkc/docs/Appendix/ssh/]</link> .\n\nSetting up your .ssh/config [#setting-up-your-sshconfig]\n\n~/.ssh/config is a very useful file that allows you to add different options to your SSH client. For example, forcing the use of the -X option to enable Direct X forwarding, or multiple other  <link>configuration setting[https://www.ssh.com/academy/ssh/config]</link> . This is important because VSCode takes the list of accessible hosts from the SSH config files. Below is an example of an entry:\n\n```\n Host                    gpp2 \n HostName                glogin2.bsc.es \n User                    bscXXXYYY \n\n```\n\nThis allows you to type   ``` ssh gpp2 ```   instead of   ``` ssh bscXXXYYY@glogin2.bsc.es ```  , to begin a connection to the second MN4 login node.\n\n\t*  ``` Host ```  should contain any alias you may want to use, multiple entries are allowed, separated by blank spaces.\n\t*  ``` Hostname ```  is the actual name of the login node.\n\t*  ``` User ```  is the username with which you access the machine.\nYou can find more information  <link>here[http://supportkc.bsc.es/supportkc/docs/Appendix/ssh#creating-a-config-file-for-linux]</link> .\n\nConnecting [#connecting]\n\nOnce you are done with the configuration, your Remote Explorer tab should look something like this. You can then pick whichever to start a connection, then select Linux as the host's operating system. The first connection may take a couple of minutes, so be patient."
+}

@@ -1,0 +1,288 @@
+{
+  "Nord3v2": [],
+  "What has changed? [#what-has-changed]": [
+    {
+      "p": [
+        "If you are coming from the old Nord III system, there are some relevant changes that you should take into account:"
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "navstr": "Upgraded O.S. (Red Hat Enterprise Linux 8.4)"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "Transition from LSF to SLURM! (SLURM 21.08.2) "
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "p": [
+        "These changes, however, will have some implications for all users. The main implications are:"
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "navstr": "Old jobscripts will have to be adapted to SLURM."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "Nord3's software won't be available. You will need to request what you need. "
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "System Overview [#system-overview]": [
+    {
+      "p": [
+        "Nord III version 2 is a supercomputer based on Intel SandyBridge processors,\niDataPlex Compute Racks, a Linux Operating System and an Infiniband\ninterconnection."
+      ]
+    },
+    {
+      "p": [
+        "The current Peak Performance is 251,6 Teraflops. The total number of processors\nis 12,096 Intel SandyBridge-EP E5-2670 cores at 2.6 GHz (756 compute nodes)\nwith at least 24.2 TB of main memory. See below a summary of the system:"
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "navstr": "9 iDataPlex compute racks. Each one composed of:"
+            },
+            {
+              "sublist": [
+                "",
+                {
+                  "list": [
+                    {
+                      "li": [
+                        {
+                          "navstr": "84 IBM dx360 M4 compute nodes"
+                        }
+                      ]
+                    },
+                    {
+                      "li": [
+                        {
+                          "navstr": "4 Mellanox 36-port Managed FDR10 IB Switches"
+                        }
+                      ]
+                    },
+                    {
+                      "li": [
+                        {
+                          "navstr": "2 BNT RackSwitch G8052F (Management Network)"
+                        }
+                      ]
+                    },
+                    {
+                      "li": [
+                        {
+                          "navstr": "2 BNT RackSwitch G8052F (GPFS Network)"
+                        }
+                      ]
+                    },
+                    {
+                      "li": [
+                        {
+                          "navstr": "4 Power Distribution Units"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "All IBM dx360 M4 node contain:"
+            },
+            {
+              "sublist": [
+                "",
+                {
+                  "list": [
+                    {
+                      "li": [
+                        {
+                          "navstr": "2x E5-2670 SandyBridge-EP 2.6GHz cache 20MB 8-core "
+                        }
+                      ]
+                    },
+                    {
+                      "li": [
+                        {
+                          "navstr": "500GB 7200 rpm SATA II local HDD"
+                        }
+                      ]
+                    },
+                    {
+                      "li": [
+                        {
+                          "navstr": "One of the following RAM configurations:"
+                        },
+                        {
+                          "sublist": [
+                            {
+                              "li": [
+                                {
+                                  "navstr": "Default nodes: 32 GB/node"
+                                }
+                              ]
+                            },
+                            {
+                              "li": [
+                                {
+                                  "navstr": "Medium memory nodes: 64 GB/node"
+                                }
+                              ]
+                            },
+                            {
+                              "li": [
+                                {
+                                  "navstr": "High memory nodes: 128 GB/node"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "15 PB of GPFS disk storage"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "Interconnection Networks"
+            },
+            {
+              "sublist": [
+                "",
+                {
+                  "list": [
+                    {
+                      "li": [
+                        {
+                          "navstr": "Infiniband Mellanox FDR10: High bandwidth network used by parallel applications communications (MPI)"
+                        }
+                      ]
+                    },
+                    {
+                      "li": [
+                        {
+                          "navstr": "Gigabit Ethernet: 10GbitEthernet network used by the GPFS Filesystem."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "p": [
+        "The operating system is Red Hat Enterprise Linux 8.4."
+      ]
+    },
+    {
+      "p": [
+        "As we said before, there are 3 different types of nodes, each one with a different amount of memory available."
+      ]
+    },
+    {
+      "p": [
+        "However, right now there is only one type of node available. All three types of nodes will be added in the future."
+      ]
+    }
+  ],
+  "Connecting to the new Nord III [#connecting-to-the-new-nord-iii]": [
+    {
+      "p": [
+        "The first thing you should know is your username and password. Once you have a login and its associated password you can get\ninto the cluster through one of the following login nodes:"
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "navstr": "nord1.bsc.es"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "nord2.bsc.es"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "nord3.bsc.es"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "nord4.bsc.es"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "p": [
+        "You must use Secure Shell (ssh) tools to login into or transfer files into the cluster. We do not accept incoming connections\nfrom protocols like telnet, ftp, rlogin, rcp, or rsh commands. Once you have logged into the cluster you cannot make outgoing\nconnections for security reasons."
+      ]
+    },
+    [
+      {
+        "navstr": "To get more information about the supported secure shell version  and how to get ssh for your system (including windows systems)\nsee the "
+      },
+      {
+        "link": "Appendices[/supportkc/docs/Appendix/ssh]"
+      },
+      {
+        "navstr": ".\nOnce connected to the machine, you will be presented with a UNIX shell prompt and you will normally be in your home ($HOME) directory.\nIf you are new to UNIX, you will need to learn the basics before doing anything useful."
+      }
+    ]
+  ],
+  "page_text": "Nord3v2\n\nWhat has changed? [#what-has-changed]\n\nIf you are coming from the old Nord III system, there are some relevant changes that you should take into account:\n\n\t*  Upgraded O.S. (Red Hat Enterprise Linux 8.4)\n\t*  Transition from LSF to SLURM! (SLURM 21.08.2)\nThese changes, however, will have some implications for all users. The main implications are:\n\n\t*  Old jobscripts will have to be adapted to SLURM.\n\t*  Nord3's software won't be available. You will need to request what you need.\n\nSystem Overview [#system-overview]\n\nNord III version 2 is a supercomputer based on Intel SandyBridge processors,\niDataPlex Compute Racks, a Linux Operating System and an Infiniband\ninterconnection.\nThe current Peak Performance is 251,6 Teraflops. The total number of processors\nis 12,096 Intel SandyBridge-EP E5-2670 cores at 2.6 GHz (756 compute nodes)\nwith at least 24.2 TB of main memory. See below a summary of the system:\n\n\t*  9 iDataPlex compute racks. Each one composed of:\n\t\t**  84 IBM dx360 M4 compute nodes\n\t\t**  4 Mellanox 36-port Managed FDR10 IB Switches\n\t\t**  2 BNT RackSwitch G8052F (Management Network)\n\t\t**  2 BNT RackSwitch G8052F (GPFS Network)\n\t\t**  4 Power Distribution Units\n\t*  All IBM dx360 M4 node contain:\n\t\t**  2x E5-2670 SandyBridge-EP 2.6GHz cache 20MB 8-core\n\t\t**  500GB 7200 rpm SATA II local HDD\n\t\t**  One of the following RAM configurations:\n\t*  15 PB of GPFS disk storage\n\t*  Interconnection Networks\n\t\t**  Infiniband Mellanox FDR10: High bandwidth network used by parallel applications communications (MPI)\n\t\t**  Gigabit Ethernet: 10GbitEthernet network used by the GPFS Filesystem.\nThe operating system is Red Hat Enterprise Linux 8.4.\nAs we said before, there are 3 different types of nodes, each one with a different amount of memory available.\nHowever, right now there is only one type of node available. All three types of nodes will be added in the future.\n\nConnecting to the new Nord III [#connecting-to-the-new-nord-iii]\n\nThe first thing you should know is your username and password. Once you have a login and its associated password you can get\ninto the cluster through one of the following login nodes:\n\n\t*  nord1.bsc.es\n\t*  nord2.bsc.es\n\t*  nord3.bsc.es\n\t*  nord4.bsc.es\nYou must use Secure Shell (ssh) tools to login into or transfer files into the cluster. We do not accept incoming connections\nfrom protocols like telnet, ftp, rlogin, rcp, or rsh commands. Once you have logged into the cluster you cannot make outgoing\nconnections for security reasons.\nTo get more information about the supported secure shell version  and how to get ssh for your system (including windows systems)\nsee the  <link>Appendices[/supportkc/docs/Appendix/ssh]</link> .\nOnce connected to the machine, you will be presented with a UNIX shell prompt and you will normally be in your home ($HOME) directory.\nIf you are new to UNIX, you will need to learn the basics before doing anything useful."
+}

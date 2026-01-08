@@ -1,0 +1,95 @@
+{
+  "Password Management": [],
+  "Password Management [#password-management]": [
+    [
+      {
+        "navstr": "In order to change the password, you have to login to a different machine (transfer1.bsc.es). This connection "
+      },
+      {
+        "em": "must"
+      },
+      {
+        "navstr": " be established from your local machine."
+      }
+    ],
+    {
+      "code-block": [
+        {
+          "span": "ssh"
+        },
+        {
+          "span": " -l username transfer1.bsc.es"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "username@transfer1:~"
+        },
+        {
+          "span": ">"
+        },
+        {
+          "span": " "
+        },
+        {
+          "span": "passwd"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "Changing password "
+        },
+        {
+          "span": "for"
+        },
+        {
+          "span": " username."
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "Old Password: "
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "New Password: "
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "Reenter New Password: "
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "Password changed."
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "p": [
+        "Mind that the password change usually takes at least 10 minutes to propagate to other machines."
+      ]
+    }
+  ],
+  "page_text": "Password Management\n\nPassword Management [#password-management]\n\nIn order to change the password, you have to login to a different machine (transfer1.bsc.es). This connection  must  be established from your local machine.\n\n```\n ssh  -l username transfer1.bsc.es \n  \n username@transfer1:~ >   passwd  \n Changing password  for  username. \n Old Password:  \n New Password:  \n Reenter New Password:  \n Password changed. \n\n```\n\nMind that the password change usually takes at least 10 minutes to propagate to other machines."
+}

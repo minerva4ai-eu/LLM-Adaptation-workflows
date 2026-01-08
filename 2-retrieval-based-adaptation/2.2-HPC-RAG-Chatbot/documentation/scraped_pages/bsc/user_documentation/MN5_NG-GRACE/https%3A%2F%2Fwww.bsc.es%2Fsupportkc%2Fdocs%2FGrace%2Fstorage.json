@@ -1,0 +1,454 @@
+{
+  "NG-GRACE": [],
+  "File systems [#file-systems]": [
+    {
+      "p": [
+        "Each user has access to multiple disk space areas for file storage, each with potential size or time limitations. It is essential to carefully review\nthis section to understand the usage policies of each file system."
+      ]
+    },
+    {
+      "p": [
+        "There are three distinct types of storage accessible within a node:"
+      ]
+    },
+    {
+      "table": [
+        [
+          "Filesystem",
+          "Description"
+        ],
+        [
+          "GPFS",
+          "GPFS is a distributed networked filesystem accessible from all nodes"
+        ],
+        [
+          "Local Solid State Drive (SSD)",
+          "Each node has an internal \"hard drive\""
+        ],
+        [
+          "root",
+          "This is the filesystem housing the operating system."
+        ]
+      ]
+    }
+  ],
+  "GPFS filesystems [#gpfs-filesystems]": [
+    {
+      "p": [
+        "The IBM General Parallel File System (GPFS) is a high-performance\nshared-disk file system providing fast, reliable data access from\nall nodes of the cluster to a global filesystem. GPFS allows parallel\napplications simultaneous access to a set of files (even a single file)\nfrom any node that has the GPFS file system mounted while providing a\nhigh level of control over all file system operations. In addition,\nGPFS can read or write large blocks of data in a single I/O operation,\nthereby minimizing overhead."
+      ]
+    },
+    {
+      "p": [
+        "These are the GPFS filesystems accessible on the machine from all nodes:"
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "p": [
+                {
+                  "code-inline": "/apps"
+                },
+                {
+                  "navstr": ": This file system hosts applications and libraries that are pre-installed on the machine as well as new builds.\nBrowse the directories to discover applications available for general use."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                {
+                  "code-inline": "/gpfs/home"
+                },
+                {
+                  "navstr": ": This file system contains the home directories for all users, and upon login, you will automatically start in your home directory. Each user has their designated home directory to store personally developed sources and personal data. A default "
+                },
+                {
+                  "link": "quota[#quotas]"
+                },
+                {
+                  "navstr": " restricts the data stored in individual home directories."
+                }
+              ]
+            },
+            {
+              "div-alert": [
+                {
+                  "div": [
+                    {
+                      "span": ""
+                    },
+                    {
+                      "navstr": "caution"
+                    }
+                  ]
+                },
+                {
+                  "div": [
+                    {
+                      "list": [
+                        {
+                          "li": [
+                            {
+                              "em": "Running jobs directly from this filesystem is strongly discouraged"
+                            },
+                            {
+                              "navstr": "."
+                            }
+                          ]
+                        },
+                        {
+                          "li": [
+                            {
+                              "navstr": "Executing your jobs in your group's "
+                            },
+                            {
+                              "code-inline": "/gpfs/projects"
+                            },
+                            {
+                              "navstr": " or "
+                            },
+                            {
+                              "code-inline": "/gpfs/scratch"
+                            },
+                            {
+                              "navstr": " directories is recommended."
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                {
+                  "code-inline": "/gpfs/projects"
+                },
+                {
+                  "navstr": ": In addition, each user group has a dedicated directory within "
+                },
+                {
+                  "code-inline": "/gpfs/projects/<GROUP>"
+                },
+                {
+                  "navstr": ". For example,\nthe group \"bsc01\" will have a "
+                },
+                {
+                  "code-inline": "/gpfs/projects/bsc01"
+                },
+                {
+                  "navstr": " directory available for use. This space is designed for storing data that requires sharing among\nusers within the same group or project. A group-based "
+                },
+                {
+                  "link": "quota[#quotas]"
+                },
+                {
+                  "navstr": " will be enforced, determined by the allocated space approved. The project manager\nis responsible for deciding how this space is utilized, distributed, and shared among the users within their project."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                {
+                  "code-inline": "/gpfs/scratch"
+                },
+                {
+                  "navstr": ": Each user will also be allocated a directory per group within "
+                },
+                {
+                  "code-inline": "/gpfs/scratch/<GROUP>"
+                },
+                {
+                  "navstr": ". Its purpose is to store temporary files\nyour jobs generate during their execution. A group-based "
+                },
+                {
+                  "link": "quota[#quotas]"
+                },
+                {
+                  "navstr": " will be enforced based on the allocated space."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    [
+      {
+        "div": [
+          {
+            "span": ""
+          },
+          {
+            "navstr": "Backups"
+          }
+        ]
+      },
+      {
+        "div": [
+          {
+            "p": [
+              "We keep incremental backups of /gpfs/home, /gpfs/apps and /gpfs/projects, the frequency of which depends on the amount of data. That said, it is your responsibility as a user of our facilities to backup all your critical data."
+            ]
+          },
+          {
+            "table": [
+              [
+                "Filesystem",
+                "Time to complete copy"
+              ],
+              [
+                "/gpfs/home",
+                "~1 day"
+              ],
+              [
+                "/gpfs/apps",
+                "~1 day"
+              ],
+              [
+                "/gpfs/projects",
+                "3~4 days"
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "p": [
+                {
+                  "code-inline": "/gpfs/tapes"
+                },
+                {
+                  "navstr": ": Tapes is a mid-long term storage filesystem that provides 400 PB of total space. You can access tapes from the "
+                },
+                {
+                  "link": "Data Transfer Machine[/supportkc/docs/dtmachines#data-transfer-machine]"
+                },
+                {
+                  "navstr": " under /gpfs/tapes/hpc/your"
+                },
+                {
+                  "navstr": ""
+                },
+                {
+                  "navstr": "_"
+                },
+                {
+                  "navstr": ""
+                },
+                {
+                  "navstr": "group. More information can be found "
+                },
+                {
+                  "link": "here[/supportkc/docs/storage#gpfs-tapes]"
+                },
+                {
+                  "navstr": "."
+                }
+              ]
+            },
+            {
+              "div-alert": [
+                {
+                  "div": [
+                    {
+                      "span": ""
+                    },
+                    {
+                      "navstr": "info"
+                    }
+                  ]
+                },
+                {
+                  "div": [
+                    {
+                      "list": [
+                        {
+                          "li": [
+                            {
+                              "navstr": "There is no backup of this filesystem. The user is responsible for adequately managing the data stored in it."
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "Local Solid State Drive (SSD) [#local-solid-state-drive-ssd]": [
+    {
+      "p": [
+        "Each node is equipped with a local solid-state drive (NVMe) designated as a temporary\nstorage space to store files during the execution of your jobs."
+      ]
+    },
+    [
+      {
+        "navstr": "This space is accessible through the "
+      },
+      {
+        "code-inline": "/scratch/tmp/$JOBID"
+      },
+      {
+        "navstr": " directory and is indicated by the\n"
+      },
+      {
+        "code-inline": "$TMPDIR"
+      },
+      {
+        "navstr": " environment variable. The available space within the "
+      },
+      {
+        "code-inline": "/scratch"
+      },
+      {
+        "navstr": " filesystem on each\nmachine partition can be verified in the System Overview. "
+      }
+    ],
+    [
+      {
+        "div": [
+          {
+            "span": ""
+          },
+          {
+            "navstr": "caution"
+          }
+        ]
+      },
+      {
+        "div": [
+          {
+            "list": [
+              {
+                "li": [
+                  {
+                    "navstr": "It's important to note that data stored in these local drives on the compute nodes "
+                  },
+                  {
+                    "em": "won't be accessible from the login nodes"
+                  },
+                  {
+                    "navstr": "."
+                  }
+                ]
+              },
+              {
+                "li": [
+                  {
+                    "navstr": "This temporary directory "
+                  },
+                  {
+                    "em": "will be automatically removed after the job finishes"
+                  },
+                  {
+                    "navstr": "."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  ],
+  "root filesystem [#root-filesystem]": [
+    {
+      "p": [
+        "The root filesystem, housing the operating system, does not exist on the node; instead,\nit is an NFS filesystem mounted from one of the servers."
+      ]
+    },
+    [
+      {
+        "navstr": "Given its nature as a remote filesystem, only the operating system data must reside in it.\nIt is expressly prohibited to utilize "
+      },
+      {
+        "code-inline": "/tmp"
+      },
+      {
+        "navstr": " for temporary user data. For this purpose,\nthe local SSD storage should be employed, as explained in the "
+      },
+      {
+        "link": "Local Solid State Drive (SSD)[#local-solid-state-drive-ssd]"
+      },
+      {
+        "navstr": " section."
+      }
+    ]
+  ],
+  "Quotas [#quotas]": [
+    [
+      {
+        "em": "Quotas"
+      },
+      {
+        "navstr": " represent the allocated storage capacity for an individual user or a group of users. Think of it as a dedicated disk space\nassigned to you. A default value is set for all users and groups, and this limit cannot be exceeded."
+      }
+    ],
+    {
+      "p": [
+        "You can check your quota at any time using the following command within each filesystem:"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "% bsc_quota"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    [
+      {
+        "navstr": "The command produces a readable output for the quota. Refer to "
+      },
+      {
+        "link": "BSC Commands[/supportkc/docs/bsc_commands]"
+      },
+      {
+        "navstr": " for additional information."
+      }
+    ],
+    [
+      {
+        "navstr": "If you require additional disk space in any filesystem, the person responsible for the project must submit a request for the extra space.\nThe request should include the requested space amount and the reasons for its necessity. For more information or to submit requests,\nplease "
+      },
+      {
+        "link": "contact us[/supportkc/contact]"
+      },
+      {
+        "navstr": "."
+      }
+    ]
+  ],
+  "page_text": "NG-GRACE\n\nFile systems [#file-systems]\n\nEach user has access to multiple disk space areas for file storage, each with potential size or time limitations. It is essential to carefully review\nthis section to understand the usage policies of each file system.\nThere are three distinct types of storage accessible within a node:\n\n<table>\n\tFilesystem | Description\n\tGPFS | GPFS is a distributed networked filesystem accessible from all nodes\n\tLocal Solid State Drive (SSD) | Each node has an internal \"hard drive\"\n\troot | This is the filesystem housing the operating system.\n</table>\n\nGPFS filesystems [#gpfs-filesystems]\n\nThe IBM General Parallel File System (GPFS) is a high-performance\nshared-disk file system providing fast, reliable data access from\nall nodes of the cluster to a global filesystem. GPFS allows parallel\napplications simultaneous access to a set of files (even a single file)\nfrom any node that has the GPFS file system mounted while providing a\nhigh level of control over all file system operations. In addition,\nGPFS can read or write large blocks of data in a single I/O operation,\nthereby minimizing overhead.\nThese are the GPFS filesystems accessible on the machine from all nodes:\n\n\t*  ``` /apps ``` : This file system hosts applications and libraries that are pre-installed on the machine as well as new builds.\nBrowse the directories to discover applications available for general use.\n\t*  ``` /gpfs/home ``` : This file system contains the home directories for all users, and upon login, you will automatically start in your home directory. Each user has their designated home directory to store personally developed sources and personal data. A default <link>quota[#quotas]</link> restricts the data stored in individual home directories.!IMPORTANT! caution \n\t*  Running jobs directly from this filesystem is strongly discouraged.\n\t*  Executing your jobs in your group's  ``` /gpfs/projects ```  or  ``` /gpfs/scratch ```  directories is recommended.\n\t*  ``` /gpfs/projects ``` : In addition, each user group has a dedicated directory within  ``` /gpfs/projects/<GROUP> ``` . For example,\nthe group \"bsc01\" will have a  ``` /gpfs/projects/bsc01 ```  directory available for use. This space is designed for storing data that requires sharing among\nusers within the same group or project. A group-based <link>quota[#quotas]</link> will be enforced, determined by the allocated space approved. The project manager\nis responsible for deciding how this space is utilized, distributed, and shared among the users within their project.\n\t*  ``` /gpfs/scratch ``` : Each user will also be allocated a directory per group within  ``` /gpfs/scratch/<GROUP> ``` . Its purpose is to store temporary files\nyour jobs generate during their execution. A group-based <link>quota[#quotas]</link> will be enforced based on the allocated space.\nBackups We keep incremental backups of /gpfs/home, /gpfs/apps and /gpfs/projects, the frequency of which depends on the amount of data. That said, it is your responsibility as a user of our facilities to backup all your critical data. \n\n<table>\n\tFilesystem | Time to complete copy\n\t/gpfs/home | ~1 day\n\t/gpfs/apps | ~1 day\n\t/gpfs/projects | 3~4 days\n</table>\n\n\t*  ``` /gpfs/tapes ``` : Tapes is a mid-long term storage filesystem that provides 400 PB of total space. You can access tapes from the <link>Data Transfer Machine[/supportkc/docs/dtmachines#data-transfer-machine]</link> under /gpfs/tapes/hpc/your_group. More information can be found <link>here[/supportkc/docs/storage#gpfs-tapes]</link>.!IMPORTANT! info \n\t*  There is no backup of this filesystem. The user is responsible for adequately managing the data stored in it.\n\nLocal Solid State Drive (SSD) [#local-solid-state-drive-ssd]\n\nEach node is equipped with a local solid-state drive (NVMe) designated as a temporary\nstorage space to store files during the execution of your jobs.\nThis space is accessible through the   ``` /scratch/tmp/$JOBID ```   directory and is indicated by the\n  ``` $TMPDIR ```   environment variable. The available space within the   ``` /scratch ```   filesystem on each\nmachine partition can be verified in the System Overview.\ncaution \n\t*  It's important to note that data stored in these local drives on the compute nodes won't be accessible from the login nodes.\n\t*  This temporary directory will be automatically removed after the job finishes.\n\nroot filesystem [#root-filesystem]\n\nThe root filesystem, housing the operating system, does not exist on the node; instead,\nit is an NFS filesystem mounted from one of the servers.\nGiven its nature as a remote filesystem, only the operating system data must reside in it.\nIt is expressly prohibited to utilize   ``` /tmp ```   for temporary user data. For this purpose,\nthe local SSD storage should be employed, as explained in the  <link>Local Solid State Drive (SSD)[#local-solid-state-drive-ssd]</link>  section.\n\nQuotas [#quotas]\n\nQuotas  represent the allocated storage capacity for an individual user or a group of users. Think of it as a dedicated disk space\nassigned to you. A default value is set for all users and groups, and this limit cannot be exceeded.\nYou can check your quota at any time using the following command within each filesystem:\n\n```\n % bsc_quota \n\n```\n\nThe command produces a readable output for the quota. Refer to  <link>BSC Commands[/supportkc/docs/bsc_commands]</link>  for additional information.\nIf you require additional disk space in any filesystem, the person responsible for the project must submit a request for the extra space.\nThe request should include the requested space amount and the reasons for its necessity. For more information or to submit requests,\nplease  <link>contact us[/supportkc/contact]</link> ."
+}

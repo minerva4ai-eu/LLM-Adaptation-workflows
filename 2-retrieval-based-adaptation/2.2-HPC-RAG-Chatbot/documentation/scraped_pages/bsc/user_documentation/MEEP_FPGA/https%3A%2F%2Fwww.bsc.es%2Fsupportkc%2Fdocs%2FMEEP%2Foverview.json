@@ -1,0 +1,879 @@
+{
+  "MEEP FPGA cluster": [],
+  "System Overview [#system-overview]": [
+    {
+      "p": [
+        "The MEEP FPGA cluster is based on Intel Xeon processors and Xilinx Alveo UC55 FPGAs, with a Linux operating system and Ethernet connection."
+      ]
+    },
+    {
+      "p": [
+        ""
+      ]
+    },
+    {
+      "p": [
+        "It has the following configuration:"
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "p": [
+                {
+                  "navstr": "1 login node (fpgalogin1) and 4 general purpose compute nodes (fpgac"
+                },
+                {
+                  "navstr": ""
+                },
+                {
+                  "navstr": "[01-04]"
+                },
+                {
+                  "navstr": ""
+                },
+                {
+                  "navstr": "), each with:"
+                }
+              ]
+            },
+            {
+              "sublist": [
+                "",
+                {
+                  "list": [
+                    {
+                      "li": [
+                        {
+                          "navstr": "2 x Intel Xeon Gold 6330 with 28 cores @ 2.0GHz\t"
+                        }
+                      ]
+                    },
+                    {
+                      "li": [
+                        {
+                          "navstr": "256 GB memory distributed in 16 RDIMM x 16GB DDR4 @ 3200 MHz"
+                        }
+                      ]
+                    },
+                    {
+                      "li": [
+                        {
+                          "navstr": "GPFS via Ethernet"
+                        }
+                      ]
+                    },
+                    {
+                      "li": [
+                        {
+                          "navstr": "1 TB NVMe mounted as RAID1"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                {
+                  "navstr": "12 FPGA nodes (fpgan"
+                },
+                {
+                  "navstr": ""
+                },
+                {
+                  "navstr": "[01-12]"
+                },
+                {
+                  "navstr": ""
+                },
+                {
+                  "navstr": "), each with:"
+                }
+              ]
+            },
+            {
+              "sublist": [
+                "",
+                {
+                  "list": [
+                    {
+                      "li": [
+                        {
+                          "navstr": "2 x Intel Xeon Gold 6330 with 28 cores @ 2.0GHz\t"
+                        }
+                      ]
+                    },
+                    {
+                      "li": [
+                        {
+                          "navstr": "256 GB memory distributed in 16 RDIMM x 16GB DDR4 @ 3200 MHz"
+                        }
+                      ]
+                    },
+                    {
+                      "li": [
+                        {
+                          "navstr": "8 Xilinx Alveo UC55 FPGAs (7.88 GB/s CPU-FPGA bandwidth, 460 GB/s maximum FPGA memory bandwidth, 2 x 100GBe interfaces/FPGA)"
+                        }
+                      ]
+                    },
+                    {
+                      "li": [
+                        {
+                          "navstr": "NFS via Ethernet, for nodes and FPGAs."
+                        }
+                      ]
+                    },
+                    {
+                      "li": [
+                        {
+                          "navstr": "2 TB NVMe mounted as RAID0"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "p": [
+        "The operating system is Red Hat Enterprise Linux Server 8.4."
+      ]
+    }
+  ],
+  "Connecting to MEEP FPGA cluster [#connecting-to-meep-fpga-cluster]": [
+    {
+      "p": [
+        "You can connect to the cluster using the login node:"
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "navstr": "fpgalogin1.bsc.es"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "p": [
+        "You must use Secure Shell (ssh) tools to login into or transfer files into the cluster. We do not accept incoming connections from protocols like telnet, ftp, rlogin, rcp, or rsh commands. Once you have logged into the cluster you cannot make outgoing connections for security reasons. If a connection to the outside is needed (i.e github), you need to do it from login 0 of Marenostrum (mn0.bsc.es)."
+      ]
+    }
+  ],
+  "FPGA Software [#fpga-software]": [
+    {
+      "p": [
+        "Currently, the Xilinx suite is available by directly sourcing the environment needed for it. In the future, a module system might be implemented to facilitate the use of software. To load it, you can use one of the following commands to load xilinx module:"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "module load xilinx"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "p": [
+        "For previous versions:"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "module available"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "module load xilinx/"
+        },
+        {
+          "span": "<"
+        },
+        {
+          "span": "VERSION"
+        },
+        {
+          "span": ">"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    }
+  ],
+  "Cluster Distribution [#cluster-distribution]": [
+    {
+      "table": [
+        [
+          "Node",
+          "SLURM Queue / Purpose"
+        ],
+        [
+          "fpgan01",
+          "General slurm queues"
+        ],
+        [
+          "fpgan02",
+          "General slurm queues"
+        ],
+        [
+          "fpgan03",
+          "General slurm queues"
+        ],
+        [
+          "fpgan04",
+          "General slurm queues"
+        ],
+        [
+          "fpgan05",
+          "General slurm queues"
+        ],
+        [
+          "fpgan06",
+          "General slurm queues"
+        ],
+        [
+          "fpgan07",
+          "General slurm queues (fixed 10gbps)"
+        ],
+        [
+          "fpgan08",
+          "General slurm queues"
+        ],
+        [
+          "fpgan09",
+          "Reservation operations (EthernetOverPcie)"
+        ],
+        [
+          "fpgan10",
+          "General slurm queues"
+        ],
+        [
+          "fpgan11",
+          "Reservation for EUPilot (rewired done)"
+        ],
+        [
+          "fpgan12",
+          "General slurm queues"
+        ]
+      ]
+    }
+  ],
+  "Network [#network]": [
+    {
+      "table": [
+        [
+          "Node",
+          "FPGA",
+          "IP Address",
+          "MAC Address"
+        ],
+        [
+          "fpgan01",
+          "fpgan01f01",
+          "10.5.1.151",
+          "02:01:00:01:00:01"
+        ],
+        [
+          "fpgan01",
+          "fpgan01f02",
+          "10.5.1.152",
+          "02:01:00:01:00:02"
+        ],
+        [
+          "fpgan01",
+          "fpgan01f03",
+          "10.5.1.153",
+          "02:01:00:01:00:03"
+        ],
+        [
+          "fpgan01",
+          "fpgan01f04",
+          "10.5.1.154",
+          "02:01:00:01:00:04"
+        ],
+        [
+          "fpgan01",
+          "fpgan01f05",
+          "10.5.1.155",
+          "02:01:00:01:00:05"
+        ],
+        [
+          "fpgan01",
+          "fpgan01f06",
+          "10.5.1.156",
+          "02:01:00:01:00:06"
+        ],
+        [
+          "fpgan01",
+          "fpgan01f07",
+          "10.5.1.157",
+          "02:01:00:01:00:07"
+        ],
+        [
+          "fpgan01",
+          "fpgan01f08",
+          "10.5.1.158",
+          "02:01:00:01:00:08"
+        ],
+        [
+          "fpgan02",
+          "fpgan02f01",
+          "10.5.1.159",
+          "02:02:00:01:00:01"
+        ],
+        [
+          "fpgan02",
+          "fpgan02f02",
+          "10.5.1.160",
+          "02:02:00:01:00:02"
+        ],
+        [
+          "fpgan02",
+          "fpgan02f03",
+          "10.5.1.161",
+          "02:02:00:01:00:03"
+        ],
+        [
+          "fpgan02",
+          "fpgan02f04",
+          "10.5.1.162",
+          "02:02:00:01:00:04"
+        ],
+        [
+          "fpgan02",
+          "fpgan02f05",
+          "10.5.1.163",
+          "02:02:00:01:00:05"
+        ],
+        [
+          "fpgan02",
+          "fpgan02f06",
+          "10.5.1.164",
+          "02:02:00:01:00:06"
+        ],
+        [
+          "fpgan02",
+          "fpgan02f07",
+          "10.5.1.165",
+          "02:02:00:01:00:07"
+        ],
+        [
+          "fpgan02",
+          "fpgan02f08",
+          "10.5.1.166",
+          "02:02:00:01:00:08"
+        ],
+        [
+          "fpgan03",
+          "fpgan03f01",
+          "10.5.1.167",
+          "02:03:00:01:00:01"
+        ],
+        [
+          "fpgan03",
+          "fpgan03f02",
+          "10.5.1.168",
+          "02:03:00:01:00:02"
+        ],
+        [
+          "fpgan03",
+          "fpgan03f03",
+          "10.5.1.169",
+          "02:03:00:01:00:03"
+        ],
+        [
+          "fpgan03",
+          "fpgan03f04",
+          "10.5.1.170",
+          "02:03:00:01:00:04"
+        ],
+        [
+          "fpgan03",
+          "fpgan03f05",
+          "10.5.1.171",
+          "02:03:00:01:00:05"
+        ],
+        [
+          "fpgan03",
+          "fpgan03f06",
+          "10.5.1.172",
+          "02:03:00:01:00:06"
+        ],
+        [
+          "fpgan03",
+          "fpgan03f07",
+          "10.5.1.173",
+          "02:03:00:01:00:07"
+        ],
+        [
+          "fpgan03",
+          "fpgan03f08",
+          "10.5.1.174",
+          "02:03:00:01:00:08"
+        ],
+        [
+          "fpgan04",
+          "fpgan04f01",
+          "10.5.1.175",
+          "02:04:00:01:00:01"
+        ],
+        [
+          "fpgan04",
+          "fpgan04f02",
+          "10.5.1.176",
+          "02:04:00:01:00:02"
+        ],
+        [
+          "fpgan04",
+          "fpgan04f03",
+          "10.5.1.177",
+          "02:04:00:01:00:03"
+        ],
+        [
+          "fpgan04",
+          "fpgan04f04",
+          "10.5.1.178",
+          "02:04:00:01:00:04"
+        ],
+        [
+          "fpgan04",
+          "fpgan04f05",
+          "10.5.1.179",
+          "02:04:00:01:00:05"
+        ],
+        [
+          "fpgan04",
+          "fpgan04f06",
+          "10.5.1.180",
+          "02:04:00:01:00:06"
+        ],
+        [
+          "fpgan04",
+          "fpgan04f07",
+          "10.5.1.181",
+          "02:04:00:01:00:07"
+        ],
+        [
+          "fpgan04",
+          "fpgan04f08",
+          "10.5.1.182",
+          "02:04:00:01:00:08"
+        ],
+        [
+          "fpgan05",
+          "fpgan05f01",
+          "10.5.1.183",
+          "02:05:00:01:00:01"
+        ],
+        [
+          "fpgan05",
+          "fpgan05f02",
+          "10.5.1.184",
+          "02:05:00:01:00:02"
+        ],
+        [
+          "fpgan05",
+          "fpgan05f03",
+          "10.5.1.185",
+          "02:05:00:01:00:03"
+        ],
+        [
+          "fpgan05",
+          "fpgan05f04",
+          "10.5.1.186",
+          "02:05:00:01:00:04"
+        ],
+        [
+          "fpgan05",
+          "fpgan05f05",
+          "10.5.1.187",
+          "02:05:00:01:00:05"
+        ],
+        [
+          "fpgan05",
+          "fpgan05f06",
+          "10.5.1.188",
+          "02:05:00:01:00:06"
+        ],
+        [
+          "fpgan05",
+          "fpgan05f07",
+          "10.5.1.189",
+          "02:05:00:01:00:07"
+        ],
+        [
+          "fpgan05",
+          "fpgan05f08",
+          "10.5.1.190",
+          "02:05:00:01:00:08"
+        ],
+        [
+          "fpgan06",
+          "fpgan06f01",
+          "10.5.1.191",
+          "02:06:00:01:00:01"
+        ],
+        [
+          "fpgan06",
+          "fpgan06f02",
+          "10.5.1.192",
+          "02:06:00:01:00:02"
+        ],
+        [
+          "fpgan06",
+          "fpgan06f03",
+          "10.5.1.193",
+          "02:06:00:01:00:03"
+        ],
+        [
+          "fpgan06",
+          "fpgan06f04",
+          "10.5.1.194",
+          "02:06:00:01:00:04"
+        ],
+        [
+          "fpgan06",
+          "fpgan06f05",
+          "10.5.1.195",
+          "02:06:00:01:00:05"
+        ],
+        [
+          "fpgan06",
+          "fpgan06f06",
+          "10.5.1.196",
+          "02:06:00:01:00:06"
+        ],
+        [
+          "fpgan06",
+          "fpgan06f07",
+          "10.5.1.197",
+          "02:06:00:01:00:07"
+        ],
+        [
+          "fpgan06",
+          "fpgan06f08",
+          "10.5.1.198",
+          "02:06:00:01:00:08"
+        ],
+        [
+          "fpgan07",
+          "fpgan07f01",
+          "10.5.1.199",
+          "02:07:00:01:00:01"
+        ],
+        [
+          "fpgan07",
+          "fpgan07f02",
+          "10.5.1.200",
+          "02:07:00:01:00:02"
+        ],
+        [
+          "fpgan07",
+          "fpgan07f03",
+          "10.5.1.201",
+          "02:07:00:01:00:03"
+        ],
+        [
+          "fpgan07",
+          "fpgan07f04",
+          "10.5.1.202",
+          "02:07:00:01:00:04"
+        ],
+        [
+          "fpgan07",
+          "fpgan07f05",
+          "10.5.1.203",
+          "02:07:00:01:00:05"
+        ],
+        [
+          "fpgan07",
+          "fpgan07f06",
+          "10.5.1.204",
+          "02:07:00:01:00:06"
+        ],
+        [
+          "fpgan07",
+          "fpgan07f07",
+          "10.5.1.205",
+          "02:07:00:01:00:07"
+        ],
+        [
+          "fpgan07",
+          "fpgan07f08",
+          "10.5.1.206",
+          "02:07:00:01:00:08"
+        ],
+        [
+          "fpgan08",
+          "fpgan08f01",
+          "10.5.1.207",
+          "02:08:00:01:00:01"
+        ],
+        [
+          "fpgan08",
+          "fpgan08f02",
+          "10.5.1.208",
+          "02:08:00:01:00:02"
+        ],
+        [
+          "fpgan08",
+          "fpgan08f03",
+          "10.5.1.209",
+          "02:08:00:01:00:03"
+        ],
+        [
+          "fpgan08",
+          "fpgan08f04",
+          "10.5.1.210",
+          "02:08:00:01:00:04"
+        ],
+        [
+          "fpgan08",
+          "fpgan08f05",
+          "10.5.1.211",
+          "02:08:00:01:00:05"
+        ],
+        [
+          "fpgan08",
+          "fpgan08f06",
+          "10.5.1.212",
+          "02:08:00:01:00:06"
+        ],
+        [
+          "fpgan08",
+          "fpgan08f07",
+          "10.5.1.213",
+          "02:08:00:01:00:07"
+        ],
+        [
+          "fpgan08",
+          "fpgan08f08",
+          "10.5.1.214",
+          "02:08:00:01:00:08"
+        ],
+        [
+          "fpgan09",
+          "fpgan09f01",
+          "10.5.1.215",
+          "02:09:00:01:00:01"
+        ],
+        [
+          "fpgan09",
+          "fpgan09f02",
+          "10.5.1.216",
+          "02:09:00:01:00:02"
+        ],
+        [
+          "fpgan09",
+          "fpgan09f03",
+          "10.5.1.217",
+          "02:09:00:01:00:03"
+        ],
+        [
+          "fpgan09",
+          "fpgan09f04",
+          "10.5.1.218",
+          "02:09:00:01:00:04"
+        ],
+        [
+          "fpgan09",
+          "fpgan09f05",
+          "10.5.1.219",
+          "02:09:00:01:00:05"
+        ],
+        [
+          "fpgan09",
+          "fpgan09f06",
+          "10.5.1.220",
+          "02:09:00:01:00:06"
+        ],
+        [
+          "fpgan09",
+          "fpgan09f07",
+          "10.5.1.221",
+          "02:09:00:01:00:07"
+        ],
+        [
+          "fpgan09",
+          "fpgan09f08",
+          "10.5.1.222",
+          "02:09:00:01:00:08"
+        ],
+        [
+          "fpgan10",
+          "fpgan10f01",
+          "10.5.1.223",
+          "02:10:00:01:00:01"
+        ],
+        [
+          "fpgan10",
+          "fpgan10f02",
+          "10.5.1.224",
+          "02:10:00:01:00:02"
+        ],
+        [
+          "fpgan10",
+          "fpgan10f03",
+          "10.5.1.225",
+          "02:10:00:01:00:03"
+        ],
+        [
+          "fpgan10",
+          "fpgan10f04",
+          "10.5.1.226",
+          "02:10:00:01:00:04"
+        ],
+        [
+          "fpgan10",
+          "fpgan10f05",
+          "10.5.1.227",
+          "02:10:00:01:00:05"
+        ],
+        [
+          "fpgan10",
+          "fpgan10f06",
+          "10.5.1.228",
+          "02:10:00:01:00:06"
+        ],
+        [
+          "fpgan10",
+          "fpgan10f07",
+          "10.5.1.229",
+          "02:10:00:01:00:07"
+        ],
+        [
+          "fpgan10",
+          "fpgan10f08",
+          "10.5.1.230",
+          "02:10:00:01:00:08"
+        ],
+        [
+          "fpgan11",
+          "fpgan11f01",
+          "10.5.1.231",
+          "02:11:00:01:00:01"
+        ],
+        [
+          "fpgan11",
+          "fpgan11f02",
+          "10.5.1.232",
+          "02:11:00:01:00:02"
+        ],
+        [
+          "fpgan11",
+          "fpgan11f03",
+          "10.5.1.233",
+          "02:11:00:01:00:03"
+        ],
+        [
+          "fpgan11",
+          "fpgan11f04",
+          "10.5.1.234",
+          "02:11:00:01:00:04"
+        ],
+        [
+          "fpgan11",
+          "fpgan11f05",
+          "10.5.1.235",
+          "02:11:00:01:00:05"
+        ],
+        [
+          "fpgan11",
+          "fpgan11f06",
+          "10.5.1.236",
+          "02:11:00:01:00:06"
+        ],
+        [
+          "fpgan11",
+          "fpgan11f07",
+          "10.5.1.237",
+          "02:11:00:01:00:07"
+        ],
+        [
+          "fpgan11",
+          "fpgan11f08",
+          "10.5.1.238",
+          "02:11:00:01:00:08"
+        ],
+        [
+          "fpgan12",
+          "fpgan12f01",
+          "10.5.1.239",
+          "02:12:00:01:00:01"
+        ],
+        [
+          "fpgan12",
+          "fpgan12f02",
+          "10.5.1.240",
+          "02:12:00:01:00:02"
+        ],
+        [
+          "fpgan12",
+          "fpgan12f03",
+          "10.5.1.241",
+          "02:12:00:01:00:03"
+        ],
+        [
+          "fpgan12",
+          "fpgan12f04",
+          "10.5.1.242",
+          "02:12:00:01:00:04"
+        ],
+        [
+          "fpgan12",
+          "fpgan12f05",
+          "10.5.1.243",
+          "02:12:00:01:00:05"
+        ],
+        [
+          "fpgan12",
+          "fpgan12f06",
+          "10.5.1.244",
+          "02:12:00:01:00:06"
+        ],
+        [
+          "fpgan12",
+          "fpgan12f07",
+          "10.5.1.245",
+          "02:12:00:01:00:07"
+        ],
+        [
+          "fpgan12",
+          "fpgan12f08",
+          "10.5.1.246",
+          "02:12:00:01:00:08"
+        ]
+      ]
+    }
+  ],
+  "page_text": "MEEP FPGA cluster\n\nSystem Overview [#system-overview]\n\nThe MEEP FPGA cluster is based on Intel Xeon processors and Xilinx Alveo UC55 FPGAs, with a Linux operating system and Ethernet connection.\n\nIt has the following configuration:\n\n\t*  1 login node (fpgalogin1) and 4 general purpose compute nodes (fpgac[01-04]), each with:\n\t\t**  2 x Intel Xeon Gold 6330 with 28 cores @ 2.0GHz\n\t\t**  256 GB memory distributed in 16 RDIMM x 16GB DDR4 @ 3200 MHz\n\t\t**  GPFS via Ethernet\n\t\t**  1 TB NVMe mounted as RAID1\n\t*  12 FPGA nodes (fpgan[01-12]), each with:\n\t\t**  2 x Intel Xeon Gold 6330 with 28 cores @ 2.0GHz\n\t\t**  256 GB memory distributed in 16 RDIMM x 16GB DDR4 @ 3200 MHz\n\t\t**  8 Xilinx Alveo UC55 FPGAs (7.88 GB/s CPU-FPGA bandwidth, 460 GB/s maximum FPGA memory bandwidth, 2 x 100GBe interfaces/FPGA)\n\t\t**  NFS via Ethernet, for nodes and FPGAs.\n\t\t**  2 TB NVMe mounted as RAID0\nThe operating system is Red Hat Enterprise Linux Server 8.4.\n\nConnecting to MEEP FPGA cluster [#connecting-to-meep-fpga-cluster]\n\nYou can connect to the cluster using the login node:\n\n\t*  fpgalogin1.bsc.es\nYou must use Secure Shell (ssh) tools to login into or transfer files into the cluster. We do not accept incoming connections from protocols like telnet, ftp, rlogin, rcp, or rsh commands. Once you have logged into the cluster you cannot make outgoing connections for security reasons. If a connection to the outside is needed (i.e github), you need to do it from login 0 of Marenostrum (mn0.bsc.es).\n\nFPGA Software [#fpga-software]\n\nCurrently, the Xilinx suite is available by directly sourcing the environment needed for it. In the future, a module system might be implemented to facilitate the use of software. To load it, you can use one of the following commands to load xilinx module:\n\n```\n module load xilinx \n\n```\n\nFor previous versions:\n\n```\n module available \n  \n module load xilinx/ < VERSION > \n\n```\n\nCluster Distribution [#cluster-distribution]\n\n<table>\n\tNode | SLURM Queue / Purpose\n\tfpgan01 | General slurm queues\n\tfpgan02 | General slurm queues\n\tfpgan03 | General slurm queues\n\tfpgan04 | General slurm queues\n\tfpgan05 | General slurm queues\n\tfpgan06 | General slurm queues\n\tfpgan07 | General slurm queues (fixed 10gbps)\n\tfpgan08 | General slurm queues\n\tfpgan09 | Reservation operations (EthernetOverPcie)\n\tfpgan10 | General slurm queues\n\tfpgan11 | Reservation for EUPilot (rewired done)\n\tfpgan12 | General slurm queues\n</table>\n\nNetwork [#network]\n\n<table>\n\tNode | FPGA | IP Address | MAC Address\n\tfpgan01 | fpgan01f01 | 10.5.1.151 | 02:01:00:01:00:01\n\tfpgan01 | fpgan01f02 | 10.5.1.152 | 02:01:00:01:00:02\n\tfpgan01 | fpgan01f03 | 10.5.1.153 | 02:01:00:01:00:03\n\tfpgan01 | fpgan01f04 | 10.5.1.154 | 02:01:00:01:00:04\n\tfpgan01 | fpgan01f05 | 10.5.1.155 | 02:01:00:01:00:05\n\tfpgan01 | fpgan01f06 | 10.5.1.156 | 02:01:00:01:00:06\n\tfpgan01 | fpgan01f07 | 10.5.1.157 | 02:01:00:01:00:07\n\tfpgan01 | fpgan01f08 | 10.5.1.158 | 02:01:00:01:00:08\n\tfpgan02 | fpgan02f01 | 10.5.1.159 | 02:02:00:01:00:01\n\tfpgan02 | fpgan02f02 | 10.5.1.160 | 02:02:00:01:00:02\n\tfpgan02 | fpgan02f03 | 10.5.1.161 | 02:02:00:01:00:03\n\tfpgan02 | fpgan02f04 | 10.5.1.162 | 02:02:00:01:00:04\n\tfpgan02 | fpgan02f05 | 10.5.1.163 | 02:02:00:01:00:05\n\tfpgan02 | fpgan02f06 | 10.5.1.164 | 02:02:00:01:00:06\n\tfpgan02 | fpgan02f07 | 10.5.1.165 | 02:02:00:01:00:07\n\tfpgan02 | fpgan02f08 | 10.5.1.166 | 02:02:00:01:00:08\n\tfpgan03 | fpgan03f01 | 10.5.1.167 | 02:03:00:01:00:01\n\tfpgan03 | fpgan03f02 | 10.5.1.168 | 02:03:00:01:00:02\n\tfpgan03 | fpgan03f03 | 10.5.1.169 | 02:03:00:01:00:03\n\tfpgan03 | fpgan03f04 | 10.5.1.170 | 02:03:00:01:00:04\n\tfpgan03 | fpgan03f05 | 10.5.1.171 | 02:03:00:01:00:05\n\tfpgan03 | fpgan03f06 | 10.5.1.172 | 02:03:00:01:00:06\n\tfpgan03 | fpgan03f07 | 10.5.1.173 | 02:03:00:01:00:07\n\tfpgan03 | fpgan03f08 | 10.5.1.174 | 02:03:00:01:00:08\n\tfpgan04 | fpgan04f01 | 10.5.1.175 | 02:04:00:01:00:01\n\tfpgan04 | fpgan04f02 | 10.5.1.176 | 02:04:00:01:00:02\n\tfpgan04 | fpgan04f03 | 10.5.1.177 | 02:04:00:01:00:03\n\tfpgan04 | fpgan04f04 | 10.5.1.178 | 02:04:00:01:00:04\n\tfpgan04 | fpgan04f05 | 10.5.1.179 | 02:04:00:01:00:05\n\tfpgan04 | fpgan04f06 | 10.5.1.180 | 02:04:00:01:00:06\n\tfpgan04 | fpgan04f07 | 10.5.1.181 | 02:04:00:01:00:07\n\tfpgan04 | fpgan04f08 | 10.5.1.182 | 02:04:00:01:00:08\n\tfpgan05 | fpgan05f01 | 10.5.1.183 | 02:05:00:01:00:01\n\tfpgan05 | fpgan05f02 | 10.5.1.184 | 02:05:00:01:00:02\n\tfpgan05 | fpgan05f03 | 10.5.1.185 | 02:05:00:01:00:03\n\tfpgan05 | fpgan05f04 | 10.5.1.186 | 02:05:00:01:00:04\n\tfpgan05 | fpgan05f05 | 10.5.1.187 | 02:05:00:01:00:05\n\tfpgan05 | fpgan05f06 | 10.5.1.188 | 02:05:00:01:00:06\n\tfpgan05 | fpgan05f07 | 10.5.1.189 | 02:05:00:01:00:07\n\tfpgan05 | fpgan05f08 | 10.5.1.190 | 02:05:00:01:00:08\n\tfpgan06 | fpgan06f01 | 10.5.1.191 | 02:06:00:01:00:01\n\tfpgan06 | fpgan06f02 | 10.5.1.192 | 02:06:00:01:00:02\n\tfpgan06 | fpgan06f03 | 10.5.1.193 | 02:06:00:01:00:03\n\tfpgan06 | fpgan06f04 | 10.5.1.194 | 02:06:00:01:00:04\n\tfpgan06 | fpgan06f05 | 10.5.1.195 | 02:06:00:01:00:05\n\tfpgan06 | fpgan06f06 | 10.5.1.196 | 02:06:00:01:00:06\n\tfpgan06 | fpgan06f07 | 10.5.1.197 | 02:06:00:01:00:07\n\tfpgan06 | fpgan06f08 | 10.5.1.198 | 02:06:00:01:00:08\n\tfpgan07 | fpgan07f01 | 10.5.1.199 | 02:07:00:01:00:01\n\tfpgan07 | fpgan07f02 | 10.5.1.200 | 02:07:00:01:00:02\n\tfpgan07 | fpgan07f03 | 10.5.1.201 | 02:07:00:01:00:03\n\tfpgan07 | fpgan07f04 | 10.5.1.202 | 02:07:00:01:00:04\n\tfpgan07 | fpgan07f05 | 10.5.1.203 | 02:07:00:01:00:05\n\tfpgan07 | fpgan07f06 | 10.5.1.204 | 02:07:00:01:00:06\n\tfpgan07 | fpgan07f07 | 10.5.1.205 | 02:07:00:01:00:07\n\tfpgan07 | fpgan07f08 | 10.5.1.206 | 02:07:00:01:00:08\n\tfpgan08 | fpgan08f01 | 10.5.1.207 | 02:08:00:01:00:01\n\tfpgan08 | fpgan08f02 | 10.5.1.208 | 02:08:00:01:00:02\n\tfpgan08 | fpgan08f03 | 10.5.1.209 | 02:08:00:01:00:03\n\tfpgan08 | fpgan08f04 | 10.5.1.210 | 02:08:00:01:00:04\n\tfpgan08 | fpgan08f05 | 10.5.1.211 | 02:08:00:01:00:05\n\tfpgan08 | fpgan08f06 | 10.5.1.212 | 02:08:00:01:00:06\n\tfpgan08 | fpgan08f07 | 10.5.1.213 | 02:08:00:01:00:07\n\tfpgan08 | fpgan08f08 | 10.5.1.214 | 02:08:00:01:00:08\n\tfpgan09 | fpgan09f01 | 10.5.1.215 | 02:09:00:01:00:01\n\tfpgan09 | fpgan09f02 | 10.5.1.216 | 02:09:00:01:00:02\n\tfpgan09 | fpgan09f03 | 10.5.1.217 | 02:09:00:01:00:03\n\tfpgan09 | fpgan09f04 | 10.5.1.218 | 02:09:00:01:00:04\n\tfpgan09 | fpgan09f05 | 10.5.1.219 | 02:09:00:01:00:05\n\tfpgan09 | fpgan09f06 | 10.5.1.220 | 02:09:00:01:00:06\n\tfpgan09 | fpgan09f07 | 10.5.1.221 | 02:09:00:01:00:07\n\tfpgan09 | fpgan09f08 | 10.5.1.222 | 02:09:00:01:00:08\n\tfpgan10 | fpgan10f01 | 10.5.1.223 | 02:10:00:01:00:01\n\tfpgan10 | fpgan10f02 | 10.5.1.224 | 02:10:00:01:00:02\n\tfpgan10 | fpgan10f03 | 10.5.1.225 | 02:10:00:01:00:03\n\tfpgan10 | fpgan10f04 | 10.5.1.226 | 02:10:00:01:00:04\n\tfpgan10 | fpgan10f05 | 10.5.1.227 | 02:10:00:01:00:05\n\tfpgan10 | fpgan10f06 | 10.5.1.228 | 02:10:00:01:00:06\n\tfpgan10 | fpgan10f07 | 10.5.1.229 | 02:10:00:01:00:07\n\tfpgan10 | fpgan10f08 | 10.5.1.230 | 02:10:00:01:00:08\n\tfpgan11 | fpgan11f01 | 10.5.1.231 | 02:11:00:01:00:01\n\tfpgan11 | fpgan11f02 | 10.5.1.232 | 02:11:00:01:00:02\n\tfpgan11 | fpgan11f03 | 10.5.1.233 | 02:11:00:01:00:03\n\tfpgan11 | fpgan11f04 | 10.5.1.234 | 02:11:00:01:00:04\n\tfpgan11 | fpgan11f05 | 10.5.1.235 | 02:11:00:01:00:05\n\tfpgan11 | fpgan11f06 | 10.5.1.236 | 02:11:00:01:00:06\n\tfpgan11 | fpgan11f07 | 10.5.1.237 | 02:11:00:01:00:07\n\tfpgan11 | fpgan11f08 | 10.5.1.238 | 02:11:00:01:00:08\n\tfpgan12 | fpgan12f01 | 10.5.1.239 | 02:12:00:01:00:01\n\tfpgan12 | fpgan12f02 | 10.5.1.240 | 02:12:00:01:00:02\n\tfpgan12 | fpgan12f03 | 10.5.1.241 | 02:12:00:01:00:03\n\tfpgan12 | fpgan12f04 | 10.5.1.242 | 02:12:00:01:00:04\n\tfpgan12 | fpgan12f05 | 10.5.1.243 | 02:12:00:01:00:05\n\tfpgan12 | fpgan12f06 | 10.5.1.244 | 02:12:00:01:00:06\n\tfpgan12 | fpgan12f07 | 10.5.1.245 | 02:12:00:01:00:07\n\tfpgan12 | fpgan12f08 | 10.5.1.246 | 02:12:00:01:00:08\n</table>"
+}

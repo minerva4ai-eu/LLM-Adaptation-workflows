@@ -1,0 +1,1283 @@
+{
+  "BSC Commands": [],
+  "BSC Commands [#bsc-commands]": [
+    {
+      "p": [
+        "The Support team at BSC has provided some commands useful for user's awareness and ease of use in our HPC machines.\nA short summary of these commands follows:"
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "navstr": "bsc"
+            },
+            {
+              "navstr": ""
+            },
+            {
+              "navstr": "_"
+            },
+            {
+              "navstr": ""
+            },
+            {
+              "navstr": "queues: Show the queues the user has access to and their time/resources limits."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "bsc"
+            },
+            {
+              "navstr": ""
+            },
+            {
+              "navstr": "_"
+            },
+            {
+              "navstr": ""
+            },
+            {
+              "navstr": "quota: Show a comprehensible quota usage summary for all accessible filesystems."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "bsc"
+            },
+            {
+              "navstr": ""
+            },
+            {
+              "navstr": "_"
+            },
+            {
+              "navstr": ""
+            },
+            {
+              "navstr": "acct: Displays accounting information on the project's allocation usage."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "bsc"
+            },
+            {
+              "navstr": ""
+            },
+            {
+              "navstr": "_"
+            },
+            {
+              "navstr": ""
+            },
+            {
+              "navstr": "load: Displays job load information across all related computing nodes."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "bsc"
+            },
+            {
+              "navstr": ""
+            },
+            {
+              "navstr": "_"
+            },
+            {
+              "navstr": ""
+            },
+            {
+              "navstr": "py"
+            },
+            {
+              "navstr": ""
+            },
+            {
+              "navstr": "_"
+            },
+            {
+              "navstr": ""
+            },
+            {
+              "navstr": "packages: Searches for python packages installed. See "
+            },
+            {
+              "link": "bsc_py_packages section[#bsc_py_packages]"
+            },
+            {
+              "navstr": " for more information."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "bsc"
+            },
+            {
+              "navstr": ""
+            },
+            {
+              "navstr": "_"
+            },
+            {
+              "navstr": ""
+            },
+            {
+              "navstr": "R"
+            },
+            {
+              "navstr": ""
+            },
+            {
+              "navstr": "_"
+            },
+            {
+              "navstr": ""
+            },
+            {
+              "navstr": "packages: Searches for R packages installed. See "
+            },
+            {
+              "link": "bsc_R_packages section[#bsc_r_packages]"
+            },
+            {
+              "navstr": " for more information."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "bsc"
+            },
+            {
+              "navstr": ""
+            },
+            {
+              "navstr": "_"
+            },
+            {
+              "navstr": ""
+            },
+            {
+              "navstr": "project: Displays available HPC accounts and switches to one of them. See "
+            },
+            {
+              "link": "bsc_project section[#bsc_project]"
+            },
+            {
+              "navstr": " for more information."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "bsc"
+            },
+            {
+              "navstr": ""
+            },
+            {
+              "navstr": "_"
+            },
+            {
+              "navstr": ""
+            },
+            {
+              "navstr": "chat: Launches an interactive terminal-based chatbot interface to access generative AI models on MN5. See "
+            },
+            {
+              "link": "bsc_chat section[#bsc_chat]"
+            },
+            {
+              "navstr": " for more information."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "p": [
+        "Most available commands have a dedicated manpage (not all commands are available for all machines).\nYou can check more information about these commands checking their respective manpage:"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "man"
+        },
+        {
+          "span": " "
+        },
+        {
+          "span": "<"
+        },
+        {
+          "span": "bsc_command"
+        },
+        {
+          "span": ">"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "For example:"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "man"
+        },
+        {
+          "span": " bsc_quota"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    }
+  ],
+  "Commands Available per machine [#commands-available-per-machine]": [
+    {
+      "table": [
+        [
+          "Machine",
+          "bsc_queues",
+          "bsc_quota",
+          "bsc_acct",
+          "bsc_load",
+          "bsc_py_packages",
+          "bsc_R_packages",
+          "bsc_project"
+        ],
+        [
+          "Marenostrum\u00c25",
+          "\u00e2\u009c",
+          "\u00e2\u009c",
+          "\u00e2\u009c",
+          "\u00e2\u009c",
+          "\u00e2\u009c",
+          "\u00e2\u009c",
+          "\u00e2\u009c"
+        ],
+        [
+          "Nord4",
+          "\u00e2\u009c",
+          "\u00e2\u009c",
+          "\u00e2\u009c",
+          "\u00e2\u009c",
+          "\u00e2\u009c",
+          "\u00e2\u009c",
+          "\u00e2\u009c"
+        ],
+        [
+          "CTE-AMD",
+          "\u00e2\u009c",
+          "\u00e2\u009c",
+          "\u00e2\u009c",
+          "\u00e2\u009c",
+          "\u00e2\u009c",
+          "\u00e2\u009c",
+          "\u00e2\u009d\u008c"
+        ],
+        [
+          "Huawei",
+          "\u00e2\u009c",
+          "\u00e2\u009d\u008c",
+          "\u00e2\u009d\u008c",
+          "\u00e2\u009d\u008c",
+          "\u00e2\u009c",
+          "\u00e2\u009c",
+          "\u00e2\u009d\u008c"
+        ],
+        [
+          "NG-Grace",
+          "\u00e2\u009c",
+          "\u00e2\u009c",
+          "\u00e2\u009c",
+          "\u00e2\u009c",
+          "\u00e2\u009c",
+          "\u00e2\u009c",
+          "\u00e2\u009c"
+        ]
+      ]
+    }
+  ],
+  "bsc_quota [#bsc_quota]": [
+    {
+      "p": [
+        "The bsc_quota command gives information about the disk usage and quota for the different filesets of the user/group."
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "    Filesystem   Type          Usage          Quota          Limit     In doubt     Grace  |       Files  In doubt  "
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "     gpfs_home    USR       57.32 GB       80.00 GB       84.00 GB    545.49 MB      None  |      287160       945  "
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": " gpfs_projects    GRP      182.54 TB        1.03 PB        1.08 PB    147.96 GB      None  |   272549058     25004  "
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "  gpfs_scratch    GRP       12.76 TB       83.28 TB       87.15 TB      8.24 GB      None  |     3958929      1188  "
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    [
+      {
+        "navstr": "The user's home has a fixed quota of 80 GB, accessible only by the same user, hence the 'USR' type. The "
+      },
+      {
+        "em": "/gpfs/projects/GROUP"
+      },
+      {
+        "navstr": " and "
+      },
+      {
+        "em": "/gpfs/scratch/GROUP"
+      },
+      {
+        "navstr": " quota is shared among all members of the same project, hence the 'GRP' type. The different fields of the output are as follows:"
+      }
+    ],
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "em": "Usage"
+            },
+            {
+              "navstr": ": Disk space in use."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "em": "Quota"
+            },
+            {
+              "navstr": ": The soft limit of the given fileset, meaning surpassing this limit by less than 5% won't instantly block the fileset, but it will past a grace period of a week."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "em": "Limit"
+            },
+            {
+              "navstr": ": The hard limit of the given fileset, going over this limit will block any further attempts at writing data."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "em": "In doubt"
+            },
+            {
+              "navstr": ": Disk usage not accounted for, this may be due to ongoing operations, exceeded quotas, or errors during write operations."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "em": "Grace"
+            },
+            {
+              "navstr": ": Remaining time until the fileset is blocked due to having exceeded the soft limit (but not the hard limit). Default initial value is 7 days."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "em": "Files"
+            },
+            {
+              "navstr": ": Number of files existing in the given fileset."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "em": "In doubt"
+            },
+            {
+              "navstr": ": Same as above, but applied to the number of files."
+            }
+          ]
+        }
+      ]
+    },
+    [
+      {
+        "navstr": "When run from a Storage5 node (transfer"
+      },
+      {
+        "navstr": ""
+      },
+      {
+        "navstr": "[1..4]"
+      },
+      {
+        "navstr": ""
+      },
+      {
+        "navstr": ".bsc.es), the command will also output information regarding the Tapes usage:"
+      }
+    ],
+    {
+      "code-block": [
+        {
+          "span": "    Filesystem   Type   Files (disk)  Files (tapes)          Usage          Quota     Total Size"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "    gpfs_tapes    USR           1865              0       532.0 MB              -       526.6 MB  "
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "    gpfs_tapes    GRP       65829112              0       189.2 TB      302.73 TB       270.6 TB  "
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "p": [
+        "Both columns contain the same information, the first one including the disk and file usage for the user running the command, and the second one the group's:"
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "em": "Files (disk)"
+            },
+            {
+              "navstr": ": Number of files stored in the /gpfs/tapes disk space."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "em": "Files (tapes)"
+            },
+            {
+              "navstr": ": Number of files stored in the actual tapes."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "em": "Usage"
+            },
+            {
+              "navstr": ": Disk usage in /gpfs/tapes for the given user/group."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "em": "Quota"
+            },
+            {
+              "navstr": ": Soft limit of disk usage in /gpfs/tapes for the given group."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "em": "Total Size"
+            },
+            {
+              "navstr": ": Combined space used in the disk and physical tapes, may present some variation."
+            }
+          ]
+        }
+      ]
+    },
+    [
+      {
+        "navstr": "This command can be run for any of the user's projects using the "
+      },
+      {
+        "em": "--group"
+      },
+      {
+        "navstr": " (-g) option:"
+      }
+    ],
+    {
+      "code-block": [
+        {
+          "span": "bsc_quota -g test01"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    [
+      {
+        "navstr": "It can also write the output on a given unit, ranging from MB to PB, using the "
+      },
+      {
+        "em": "--unit"
+      },
+      {
+        "navstr": " (-u) option:"
+      }
+    ],
+    {
+      "code-block": [
+        {
+          "span": "bsc_quota -u GB"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    [
+      {
+        "em": "bsc_quota"
+      },
+      {
+        "navstr": " also has a color-less mode, for terminals that don't support ANSI colors, with the "
+      },
+      {
+        "em": "--no-color"
+      },
+      {
+        "navstr": " option."
+      }
+    ]
+  ],
+  "bsc_py_packages [#bsc_py_packages]": [
+    {
+      "p": [
+        "The bsc_py_packages is a command designed to search through the python packages already installed in the machine so that you can find the module(s) that best suits your needs. This command is case non-sensitive."
+      ]
+    },
+    {
+      "p": [
+        "The command has different options:"
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "p": [
+                "You can specify the name of the packages in the command line:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "bsc_py_packages  -n name_package "
+                },
+                {
+                  "span": "["
+                },
+                {
+                  "span": "name_package "
+                },
+                {
+                  "span": ".."
+                },
+                {
+                  "span": "."
+                },
+                {
+                  "span": "]"
+                },
+                {
+                  "span": " "
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "bsc_py_packages  --name name_package "
+                },
+                {
+                  "span": "["
+                },
+                {
+                  "span": "name_package "
+                },
+                {
+                  "span": ".."
+                },
+                {
+                  "span": "."
+                },
+                {
+                  "span": "]"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            },
+            {
+              "p": [
+                "Or if you prefer you can pass a requirements file as your list of packages to search:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "bsc_py_packages  -f "
+                },
+                {
+                  "span": "["
+                },
+                {
+                  "span": "FILENAME"
+                },
+                {
+                  "span": "]"
+                },
+                {
+                  "span": " "
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "bsc_py_packages --filename "
+                },
+                {
+                  "span": "["
+                },
+                {
+                  "span": "FILENAME"
+                },
+                {
+                  "span": "]"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            },
+            {
+              "p": [
+                "You can either specify the name of the file or leave it blank. If no file name is specified, it looks for requirements.txt in the directory you are currently standing. "
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                "You can save all of the results in a CSV table:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "bsc_py_packages  -c "
+                },
+                {
+                  "span": "["
+                },
+                {
+                  "span": "CSV"
+                },
+                {
+                  "span": "]"
+                },
+                {
+                  "span": " "
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "bsc_py_packages --csv "
+                },
+                {
+                  "span": "["
+                },
+                {
+                  "span": "CSV"
+                },
+                {
+                  "span": "]"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            },
+            {
+              "p": [
+                "You can either specify the name of the csv or leave it blank. If no name is specified, results will be saved to 'py_packages.csv'."
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                "The command will print the first 5 results. If you want to print more or less results, you can specify it with the following option:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "bsc_py_packages  -N "
+                },
+                {
+                  "span": "["
+                },
+                {
+                  "span": "NUMBER"
+                },
+                {
+                  "span": "]"
+                },
+                {
+                  "span": " "
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "bsc_py_packages --number "
+                },
+                {
+                  "span": "["
+                },
+                {
+                  "span": "NUMBER"
+                },
+                {
+                  "span": "]"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                "To print the help message:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "bsc_py_packages  -h"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "bsc_py_packages --help"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "bsc_R_packages [#bsc_r_packages]": [
+    {
+      "p": [
+        "The bsc_R_packages is a command that allows you to search for R packages installed on machines. This way, you can find the version(s) of R for the installed packages. This command is case non-sensitive."
+      ]
+    },
+    {
+      "p": [
+        "The command has different options:"
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "p": [
+                "You can specify the name of the packages in the command line:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "bsc_R_packages  -n name_package "
+                },
+                {
+                  "span": "["
+                },
+                {
+                  "span": "name_package "
+                },
+                {
+                  "span": ".."
+                },
+                {
+                  "span": "."
+                },
+                {
+                  "span": "]"
+                },
+                {
+                  "span": " "
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "bsc_R_packages  --name name_package "
+                },
+                {
+                  "span": "["
+                },
+                {
+                  "span": "name_package "
+                },
+                {
+                  "span": ".."
+                },
+                {
+                  "span": "."
+                },
+                {
+                  "span": "]"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            },
+            {
+              "p": [
+                "Or if you prefer you can pass a requirements file as your list of packages to search:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "bsc_R_packages  -f "
+                },
+                {
+                  "span": "["
+                },
+                {
+                  "span": "FILENAME"
+                },
+                {
+                  "span": "]"
+                },
+                {
+                  "span": " "
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "bsc_R_packages --filename "
+                },
+                {
+                  "span": "["
+                },
+                {
+                  "span": "FILENAME"
+                },
+                {
+                  "span": "]"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            },
+            {
+              "p": [
+                "You can either specify the name of the file or leave it blank. If no file name is specified, it looks for requirements.txt in the directory you are currently standing. "
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                "You can save all of the results in a CSV table:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "bsc_R_packages  -c "
+                },
+                {
+                  "span": "["
+                },
+                {
+                  "span": "CSV"
+                },
+                {
+                  "span": "]"
+                },
+                {
+                  "span": " "
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "bsc_R_packages --csv "
+                },
+                {
+                  "span": "["
+                },
+                {
+                  "span": "CSV"
+                },
+                {
+                  "span": "]"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            },
+            {
+              "p": [
+                "You can either specify the name of the csv or leave it blank. If no name is specified, results will be saved to 'R_packages.csv'."
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                "The command will print the first 5 results. If you want to print more or less results, you can specify it with the following option:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "bsc_R_packages  -N "
+                },
+                {
+                  "span": "["
+                },
+                {
+                  "span": "NUMBER"
+                },
+                {
+                  "span": "]"
+                },
+                {
+                  "span": " "
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "bsc_R_packages --number "
+                },
+                {
+                  "span": "["
+                },
+                {
+                  "span": "NUMBER"
+                },
+                {
+                  "span": "]"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                "To print the help message:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "bsc_R_packages  -h"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "bsc_R_packages --help"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "bsc_project [#bsc_project]": [
+    {
+      "p": [
+        "The bsc_project command allows for a given user to switch between their slurm accounts, and set some environment variables.\nDue to this, the command must be run using 'source' instead of running it bare-bone like the other bsc_commands, although\navailable accounts can still be listed without using source:"
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "p": [
+                "To list the currently available accounts:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "bsc_project list"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                "To switch to an account:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "source bsc_project ACCOUNT"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "p": [
+        "The environment variables set by this command are the following:"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "ACCOUNT: Currently active slurm account"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "GSCRATCH: Currently active /gpfs/scratch directory"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "GPROJECTS: Currently active /gpfs/projects directory"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    }
+  ],
+  "bsc_chat [#bsc_chat]": [
+    [
+      {
+        "navstr": "The "
+      },
+      {
+        "code-inline": "bsc_chat"
+      },
+      {
+        "navstr": " command provides access to an interactive chatbot interface directly from the login nodes of MareNostrum 5 (mn5). It allows users to interact with various generative AI models for tasks like code assistance, writing and support in bsc knowledge. "
+      }
+    ],
+    [
+      {
+        "navstr": "To use it, you must first load the "
+      },
+      {
+        "code-inline": "bsc"
+      },
+      {
+        "navstr": " module and ensure you're on a supported login node (glogin1/2 or alogin1/2). Simply run:"
+      }
+    ],
+    {
+      "code-block": [
+        {
+          "span": "module load bsc"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "bsc_chat"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    [
+      {
+        "navstr": "Once launched, the tool will prompt you to select from a list of available and healthy models. Interaction happens within the terminal, and prompts are submitted using "
+      },
+      {
+        "code-inline": "ALT + ENTER"
+      },
+      {
+        "navstr": ". "
+      }
+    ],
+    [
+      {
+        "navstr": "Full usage details can be accessed via "
+      },
+      {
+        "code-inline": "man bsc_chat"
+      },
+      {
+        "navstr": "."
+      }
+    ]
+  ],
+  "page_text": "BSC Commands\n\nBSC Commands [#bsc-commands]\n\nThe Support team at BSC has provided some commands useful for user's awareness and ease of use in our HPC machines.\nA short summary of these commands follows:\n\n\t*  bsc_queues: Show the queues the user has access to and their time/resources limits.\n\t*  bsc_quota: Show a comprehensible quota usage summary for all accessible filesystems.\n\t*  bsc_acct: Displays accounting information on the project's allocation usage.\n\t*  bsc_load: Displays job load information across all related computing nodes.\n\t*  bsc_py_packages: Searches for python packages installed. See <link>bsc_py_packages section[#bsc_py_packages]</link> for more information.\n\t*  bsc_R_packages: Searches for R packages installed. See <link>bsc_R_packages section[#bsc_r_packages]</link> for more information.\n\t*  bsc_project: Displays available HPC accounts and switches to one of them. See <link>bsc_project section[#bsc_project]</link> for more information.\n\t*  bsc_chat: Launches an interactive terminal-based chatbot interface to access generative AI models on MN5. See <link>bsc_chat section[#bsc_chat]</link> for more information.\nMost available commands have a dedicated manpage (not all commands are available for all machines).\nYou can check more information about these commands checking their respective manpage:\n\n```\n man   < bsc_command >  \n  \n For example: \n  man  bsc_quota \n\n```\n\nCommands Available per machine [#commands-available-per-machine]\n\n<table>\n\tMachine | bsc_queues | bsc_quota | bsc_acct | bsc_load | bsc_py_packages | bsc_R_packages | bsc_project\n\tMarenostrum\u00c25 | \u00e2\u009c | \u00e2\u009c | \u00e2\u009c | \u00e2\u009c | \u00e2\u009c | \u00e2\u009c | \u00e2\u009c\n\tNord4 | \u00e2\u009c | \u00e2\u009c | \u00e2\u009c | \u00e2\u009c | \u00e2\u009c | \u00e2\u009c | \u00e2\u009c\n\tCTE-AMD | \u00e2\u009c | \u00e2\u009c | \u00e2\u009c | \u00e2\u009c | \u00e2\u009c | \u00e2\u009c | \u00e2\u009d\u008c\n\tHuawei | \u00e2\u009c | \u00e2\u009d\u008c | \u00e2\u009d\u008c | \u00e2\u009d\u008c | \u00e2\u009c | \u00e2\u009c | \u00e2\u009d\u008c\n\tNG-Grace | \u00e2\u009c | \u00e2\u009c | \u00e2\u009c | \u00e2\u009c | \u00e2\u009c | \u00e2\u009c | \u00e2\u009c\n</table>\n\nbsc_quota [#bsc_quota]\n\nThe bsc_quota command gives information about the disk usage and quota for the different filesets of the user/group.\n\n```\n     Filesystem   Type          Usage          Quota          Limit     In doubt     Grace  |       Files  In doubt   \n      gpfs_home    USR       57.32 GB       80.00 GB       84.00 GB    545.49 MB      None  |      287160       945   \n  gpfs_projects    GRP      182.54 TB        1.03 PB        1.08 PB    147.96 GB      None  |   272549058     25004   \n   gpfs_scratch    GRP       12.76 TB       83.28 TB       87.15 TB      8.24 GB      None  |     3958929      1188   \n\n```\n\nThe user's home has a fixed quota of 80 GB, accessible only by the same user, hence the 'USR' type. The  /gpfs/projects/GROUP  and  /gpfs/scratch/GROUP  quota is shared among all members of the same project, hence the 'GRP' type. The different fields of the output are as follows:\n\n\t*  Usage: Disk space in use.\n\t*  Quota: The soft limit of the given fileset, meaning surpassing this limit by less than 5% won't instantly block the fileset, but it will past a grace period of a week.\n\t*  Limit: The hard limit of the given fileset, going over this limit will block any further attempts at writing data.\n\t*  In doubt: Disk usage not accounted for, this may be due to ongoing operations, exceeded quotas, or errors during write operations.\n\t*  Grace: Remaining time until the fileset is blocked due to having exceeded the soft limit (but not the hard limit). Default initial value is 7 days.\n\n\t*  Files: Number of files existing in the given fileset.\n\t*  In doubt: Same as above, but applied to the number of files.\nWhen run from a Storage5 node (transfer  [1..4]  .bsc.es), the command will also output information regarding the Tapes usage:\n\n```\n     Filesystem   Type   Files (disk)  Files (tapes)          Usage          Quota     Total Size \n     gpfs_tapes    USR           1865              0       532.0 MB              -       526.6 MB   \n     gpfs_tapes    GRP       65829112              0       189.2 TB      302.73 TB       270.6 TB   \n\n```\n\nBoth columns contain the same information, the first one including the disk and file usage for the user running the command, and the second one the group's:\n\n\t*  Files (disk): Number of files stored in the /gpfs/tapes disk space.\n\t*  Files (tapes): Number of files stored in the actual tapes.\n\t*  Usage: Disk usage in /gpfs/tapes for the given user/group.\n\t*  Quota: Soft limit of disk usage in /gpfs/tapes for the given group.\n\t*  Total Size: Combined space used in the disk and physical tapes, may present some variation.\nThis command can be run for any of the user's projects using the  --group  (-g) option:\n\n```\n bsc_quota -g test01 \n\n```\n\nIt can also write the output on a given unit, ranging from MB to PB, using the  --unit  (-u) option:\n\n```\n bsc_quota -u GB \n\n```\n\nbsc_quota  also has a color-less mode, for terminals that don't support ANSI colors, with the  --no-color  option.\n\nbsc_py_packages [#bsc_py_packages]\n\nThe bsc_py_packages is a command designed to search through the python packages already installed in the machine so that you can find the module(s) that best suits your needs. This command is case non-sensitive.\nThe command has different options:\n\n\t*  You can specify the name of the packages in the command line:\n```\n bsc_py_packages  -n name_package  [ name_package  .. . ]   \n```\n```\n bsc_py_packages  --name name_package  [ name_package  .. . ] \n```\nOr if you prefer you can pass a requirements file as your list of packages to search:\n```\n bsc_py_packages  -f  [ FILENAME ]   \n```\n```\n bsc_py_packages --filename  [ FILENAME ] \n```\nYou can either specify the name of the file or leave it blank. If no file name is specified, it looks for requirements.txt in the directory you are currently standing.\n\t*  You can save all of the results in a CSV table:\n```\n bsc_py_packages  -c  [ CSV ]   \n```\n```\n bsc_py_packages --csv  [ CSV ] \n```\nYou can either specify the name of the csv or leave it blank. If no name is specified, results will be saved to 'py_packages.csv'.\n\t*  The command will print the first 5 results. If you want to print more or less results, you can specify it with the following option:\n```\n bsc_py_packages  -N  [ NUMBER ]   \n```\n```\n bsc_py_packages --number  [ NUMBER ] \n```\n\t*  To print the help message:\n```\n bsc_py_packages  -h \n```\n```\n bsc_py_packages --help \n```\n\nbsc_R_packages [#bsc_r_packages]\n\nThe bsc_R_packages is a command that allows you to search for R packages installed on machines. This way, you can find the version(s) of R for the installed packages. This command is case non-sensitive.\nThe command has different options:\n\n\t*  You can specify the name of the packages in the command line:\n```\n bsc_R_packages  -n name_package  [ name_package  .. . ]   \n```\n```\n bsc_R_packages  --name name_package  [ name_package  .. . ] \n```\nOr if you prefer you can pass a requirements file as your list of packages to search:\n```\n bsc_R_packages  -f  [ FILENAME ]   \n```\n```\n bsc_R_packages --filename  [ FILENAME ] \n```\nYou can either specify the name of the file or leave it blank. If no file name is specified, it looks for requirements.txt in the directory you are currently standing.\n\t*  You can save all of the results in a CSV table:\n```\n bsc_R_packages  -c  [ CSV ]   \n```\n```\n bsc_R_packages --csv  [ CSV ] \n```\nYou can either specify the name of the csv or leave it blank. If no name is specified, results will be saved to 'R_packages.csv'.\n\t*  The command will print the first 5 results. If you want to print more or less results, you can specify it with the following option:\n```\n bsc_R_packages  -N  [ NUMBER ]   \n```\n```\n bsc_R_packages --number  [ NUMBER ] \n```\n\t*  To print the help message:\n```\n bsc_R_packages  -h \n```\n```\n bsc_R_packages --help \n```\n\nbsc_project [#bsc_project]\n\nThe bsc_project command allows for a given user to switch between their slurm accounts, and set some environment variables.\nDue to this, the command must be run using 'source' instead of running it bare-bone like the other bsc_commands, although\navailable accounts can still be listed without using source:\n\n\t*  To list the currently available accounts:\n```\n bsc_project list \n```\n\t*  To switch to an account:\n```\n source bsc_project ACCOUNT \n```\nThe environment variables set by this command are the following:\n\n```\n ACCOUNT: Currently active slurm account \n GSCRATCH: Currently active /gpfs/scratch directory \n GPROJECTS: Currently active /gpfs/projects directory \n\n```\n\nbsc_chat [#bsc_chat]\n\nThe   ``` bsc_chat ```   command provides access to an interactive chatbot interface directly from the login nodes of MareNostrum 5 (mn5). It allows users to interact with various generative AI models for tasks like code assistance, writing and support in bsc knowledge.\nTo use it, you must first load the   ``` bsc ```   module and ensure you're on a supported login node (glogin1/2 or alogin1/2). Simply run:\n\n```\n module load bsc \n bsc_chat \n\n```\n\nOnce launched, the tool will prompt you to select from a list of available and healthy models. Interaction happens within the terminal, and prompts are submitted using   ``` ALT + ENTER ```  .\nFull usage details can be accessed via   ``` man bsc_chat ```  ."
+}

@@ -1,0 +1,257 @@
+{
+  "English": [],
+  "Install R packages [#install-r-packages]": [],
+  "Requirements to install packages [#requirements-to-install-packages]": [],
+  "Requirements to install packages networked (must have Internet access) [#requirements-to-install-packages-networked-must-have-internet-access]": [
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "p": [
+                {
+                  "navstr": "Connect to "
+                },
+                {
+                  "em": "login0"
+                },
+                {
+                  "navstr": " of Nord4:"
+                }
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "mylaptop$> ssh {username}@n4login0.bsc.es"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            },
+            {
+              "div-alert": [
+                {
+                  "div": [
+                    {
+                      "span": ""
+                    },
+                    {
+                      "navstr": "IMPORTANT"
+                    }
+                  ]
+                },
+                {
+                  "div": [
+                    {
+                      "p": [
+                        {
+                          "navstr": "The Nord4 "
+                        },
+                        {
+                          "em": "login0"
+                        },
+                        {
+                          "navstr": " is restricted to BSC staff and is only accessible from the BSC internal network or the Virtual Private Network (VPN)."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                {
+                  "navstr": "Check the Internet connectivity from "
+                },
+                {
+                  "em": "login0"
+                },
+                {
+                  "navstr": ", for example:"
+                }
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "$> wget --tries=3 --timeout=5 -q --spider google.com && echo \"Networked\" || echo \"Non-networked\""
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "Networked"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "Install and manage packages [#install-and-manage-packages]": [],
+  "Install packages [#install-packages]": [
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "p": [
+                "Install a package from CRAN:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "$> install.packages(\"SomePackage\")"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                "Install multiple packages at once:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "$> install.packages(c(\"A\", \"B\", \"C\", \"D\"))"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "Update packages [#update-packages]": [
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "p": [
+                "Update one or more specific packages:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "$> update.packages(oldPkgs = c(\"A\", \"B\"))"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                "Update all packages:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "$> update.packages()"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "p": [
+        "Bioconductor"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "    $> BiocManager::install()"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    }
+  ],
+  "Remove packages [#remove-packages]": [
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "p": [
+                "Remove a package:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "$> remove.packages(\"SomePackage\")"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "Work with environments [#work-with-environments]": [
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "p": [
+                "Create a file called ~/.Renviron containing the following line:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "$> R_LIBS=/path/to/my/R/local/project"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "page_text": "English\n\nInstall R packages [#install-r-packages]\n\nRequirements to install packages [#requirements-to-install-packages]\n\nRequirements to install packages networked (must have Internet access) [#requirements-to-install-packages-networked-must-have-internet-access]\n\n\t*  Connect to login0 of Nord4:\n```\n mylaptop$> ssh {username}@n4login0.bsc.es \n```\n!IMPORTANT! IMPORTANT The Nord4 login0 is restricted to BSC staff and is only accessible from the BSC internal network or the Virtual Private Network (VPN).\n\t*  Check the Internet connectivity from login0, for example:\n```\n $> wget --tries=3 --timeout=5 -q --spider google.com && echo \"Networked\" || echo \"Non-networked\" \n Networked \n```\n\nInstall and manage packages [#install-and-manage-packages]\n\nInstall packages [#install-packages]\n\n\t*  Install a package from CRAN:\n```\n $> install.packages(\"SomePackage\") \n```\n\t*  Install multiple packages at once:\n```\n $> install.packages(c(\"A\", \"B\", \"C\", \"D\")) \n```\n\nUpdate packages [#update-packages]\n\n\t*  Update one or more specific packages:\n```\n $> update.packages(oldPkgs = c(\"A\", \"B\")) \n```\n\t*  Update all packages:\n```\n $> update.packages() \n```\nBioconductor\n\n```\n     $> BiocManager::install() \n\n```\n\nRemove packages [#remove-packages]\n\n\t*  Remove a package:\n```\n $> remove.packages(\"SomePackage\") \n```\n\nWork with environments [#work-with-environments]\n\n\t*  Create a file called ~/.Renviron containing the following line:\n```\n $> R_LIBS=/path/to/my/R/local/project \n```"
+}

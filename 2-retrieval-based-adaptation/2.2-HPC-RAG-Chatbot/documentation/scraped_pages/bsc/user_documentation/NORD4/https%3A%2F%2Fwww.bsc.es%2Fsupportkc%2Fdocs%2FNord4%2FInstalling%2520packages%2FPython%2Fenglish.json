@@ -1,0 +1,674 @@
+{
+  "English": [],
+  "Install Python packages [#install-python-packages]": [],
+  "Requirements to install packages [#requirements-to-install-packages]": [],
+  "Requirements to install packages networked (must have Internet access) [#requirements-to-install-packages-networked-must-have-internet-access]": [
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "p": [
+                {
+                  "navstr": "Connect to "
+                },
+                {
+                  "em": "login0"
+                },
+                {
+                  "navstr": " of Nord4:"
+                }
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "mylaptop$> ssh {username}@n4login0.bsc.es"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            },
+            {
+              "div-alert": [
+                {
+                  "div": [
+                    {
+                      "span": ""
+                    },
+                    {
+                      "navstr": "IMPORTANT"
+                    }
+                  ]
+                },
+                {
+                  "div": [
+                    {
+                      "p": [
+                        {
+                          "navstr": "The Nord4 "
+                        },
+                        {
+                          "em": "login0"
+                        },
+                        {
+                          "navstr": " is restricted to BSC staff and is only accessible from the BSC internal network or the Virtual Private Network (VPN)."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                {
+                  "navstr": "Check the Internet connectivity from "
+                },
+                {
+                  "em": "login0"
+                },
+                {
+                  "navstr": ", for example:"
+                }
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "$> wget --tries=3 --timeout=5 -q --spider google.com && echo \"Networked\" || echo \"Non-networked\""
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "Networked"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "Check the Python interpreter [#check-the-python-interpreter]": [
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "p": [
+                "Load Python in the session, for example:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "$> module purge && module load intel mkl python/3.10.2"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                "Ensure you can run Python from the command line:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "$> which python3"
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "/apps/PYTHON/3.10.2/INTEL/bin/python3"
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "$> python3 --version"
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "Python 3.10.2"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "Check the 'pip' package manager [#check-the-pip-package-manager]": [
+    [
+      {
+        "em": "pip"
+      },
+      {
+        "navstr": " is the recommended package installer, allowing packages installation from PyPI (Python Package Index), local projects,\nor directly from distribution files. It also supports version control."
+      }
+    ],
+    [
+      {
+        "navstr": "\"python3 -m pip\" executes "
+      },
+      {
+        "em": "pip"
+      },
+      {
+        "navstr": " using the Python interpreter you specified as "
+      },
+      {
+        "em": "python3"
+      },
+      {
+        "navstr": "."
+      }
+    ],
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "p": [
+                {
+                  "navstr": "Ensure you can run "
+                },
+                {
+                  "em": "pip"
+                },
+                {
+                  "navstr": " from the command line:"
+                }
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "$> python3 -m pip --version"
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "pip 21.2.4 from /apps/PYTHON/3.10.2/INTEL/lib/python3.10/site-packages/pip (python 3.10)"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "Install and manage packages [#install-and-manage-packages]": [],
+  "Install packages [#install-packages]": [
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "p": [
+                "Install a package from PyPI:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "$> python -m pip install SomePackage            # Latest version"
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "$> python -m pip install \"SomePackage==1.0.4\"   # Specific version"
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "$> python -m pip install \"SomePackage>=1.0.4\"   # Minimum version"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                "Install a package locally (from PyPI):"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "$> python3 -m pip install --user SomePackage    # At the user default location"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            },
+            {
+              "p": [
+                "Or:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "$> export PYTHONUSERBASE=/path/to/my/python/local/project"
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "$> python3 -m pip install --user SomePackage"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                "Install a list of packages specified in a requirements file:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "$> python3 -m pip install -r requirements.txt"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            },
+            {
+              "p": [
+                "Maybe you want to do something like this:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "SomePythonEnv$> python3 -m pip freeze > requirements.txt"
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": ""
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "MyPythonEnv$> python3 -m pip install -r requirements.txt"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "p": [
+                "Install packages from a source file:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "$> python3 -m pip install SomePackage-1.0.4.tar.gz"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "Update packages [#update-packages]": [
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "p": [
+                "Upgrade an already installed package to the latest from PyPI:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "$> python3 -m pip install --upgrade SomePackage"
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": ""
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "# Dependencies are upgraded only when they don't meet"
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "# the requirements of the upgraded packages"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            },
+            {
+              "p": [
+                "Or:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "$> python3 -m pip install SomePackage --upgrade --upgrade-strategy eager"
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": ""
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "# Dependencies are upgraded regardless of whether the currently"
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "# the currently installed version meets the requirements"
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "# of the upgraded package"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "Uninstall packages [#uninstall-packages]": [
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "p": [
+                "Uninstall a package:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "$> python3 -m pip uninstall SomePackage"
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "$> python3 -m pip uninstall SomePackage --yes   # Don't ask for confirmation, also '-y'"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                "Uninstall a list of packages from a requirements file:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "$> python3 -m pip uninstall -r requirements.txt [--yes, -y]"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "Verification of installed packages [#verification-of-installed-packages]": [
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "p": [
+                "Show the list of existing packages:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "$> python3 -m pip list          # Packages that are globally installed"
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "$> python3 -m pip list --user   # Packages that are locally installed"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            },
+            {
+              "p": [
+                "Or:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "$> python3 -m pip freeze"
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "$> python3 -m pip freeze --user"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            },
+            {
+              "p": [
+                "It can also be helpful:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "$> python3 -m pip list [--user] | grep -i SomePackage"
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "$> python3 -m pip freeze [--user] | grep -i SomePackage"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "p": [
+                "Show the list of outdated packages (and show the latest version available):"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "$> python3 -m pip list --outdated"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                "Show location of existing packages:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "$> python3 -m site              # Globally installed packages"
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "$> python3 -m site --user-site  # Locally installed packages"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                "Show details of a specific package:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "$> python3 -m pip show SomePackage"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                "Verify that installed packages have compatible dependencies:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "$> python3 -m pip check"
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "No broken requirements found.   # The desirable"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "Work with environments [#work-with-environments]": [],
+  "page_text": "English\n\nInstall Python packages [#install-python-packages]\n\nRequirements to install packages [#requirements-to-install-packages]\n\nRequirements to install packages networked (must have Internet access) [#requirements-to-install-packages-networked-must-have-internet-access]\n\n\t*  Connect to login0 of Nord4:\n```\n mylaptop$> ssh {username}@n4login0.bsc.es \n```\n!IMPORTANT! IMPORTANT The Nord4 login0 is restricted to BSC staff and is only accessible from the BSC internal network or the Virtual Private Network (VPN).\n\t*  Check the Internet connectivity from login0, for example:\n```\n $> wget --tries=3 --timeout=5 -q --spider google.com && echo \"Networked\" || echo \"Non-networked\" \n Networked \n```\n\nCheck the Python interpreter [#check-the-python-interpreter]\n\n\t*  Load Python in the session, for example:\n```\n $> module purge && module load intel mkl python/3.10.2 \n```\n\t*  Ensure you can run Python from the command line:\n```\n $> which python3 \n /apps/PYTHON/3.10.2/INTEL/bin/python3 \n $> python3 --version \n Python 3.10.2 \n```\n\nCheck the 'pip' package manager [#check-the-pip-package-manager]\n\npip  is the recommended package installer, allowing packages installation from PyPI (Python Package Index), local projects,\nor directly from distribution files. It also supports version control.\n\"python3 -m pip\" executes  pip  using the Python interpreter you specified as  python3 .\n\n\t*  Ensure you can run pip from the command line:\n```\n $> python3 -m pip --version \n pip 21.2.4 from /apps/PYTHON/3.10.2/INTEL/lib/python3.10/site-packages/pip (python 3.10) \n```\n\nInstall and manage packages [#install-and-manage-packages]\n\nInstall packages [#install-packages]\n\n\t*  Install a package from PyPI:\n```\n $> python -m pip install SomePackage            # Latest version \n $> python -m pip install \"SomePackage==1.0.4\"   # Specific version \n $> python -m pip install \"SomePackage>=1.0.4\"   # Minimum version \n```\n\t*  Install a package locally (from PyPI):\n```\n $> python3 -m pip install --user SomePackage    # At the user default location \n```\nOr:\n```\n $> export PYTHONUSERBASE=/path/to/my/python/local/project \n $> python3 -m pip install --user SomePackage \n```\n\t*  Install a list of packages specified in a requirements file:\n```\n $> python3 -m pip install -r requirements.txt \n```\nMaybe you want to do something like this:\n```\n SomePythonEnv$> python3 -m pip freeze > requirements.txt \n  \n MyPythonEnv$> python3 -m pip install -r requirements.txt \n```\n\n\t*  Install packages from a source file:\n```\n $> python3 -m pip install SomePackage-1.0.4.tar.gz \n```\n\nUpdate packages [#update-packages]\n\n\t*  Upgrade an already installed package to the latest from PyPI:\n```\n $> python3 -m pip install --upgrade SomePackage \n  \n # Dependencies are upgraded only when they don't meet \n # the requirements of the upgraded packages \n```\nOr:\n```\n $> python3 -m pip install SomePackage --upgrade --upgrade-strategy eager \n  \n # Dependencies are upgraded regardless of whether the currently \n # the currently installed version meets the requirements \n # of the upgraded package \n```\n\nUninstall packages [#uninstall-packages]\n\n\t*  Uninstall a package:\n```\n $> python3 -m pip uninstall SomePackage \n $> python3 -m pip uninstall SomePackage --yes   # Don't ask for confirmation, also '-y' \n```\n\t*  Uninstall a list of packages from a requirements file:\n```\n $> python3 -m pip uninstall -r requirements.txt [--yes, -y] \n```\n\nVerification of installed packages [#verification-of-installed-packages]\n\n\t*  Show the list of existing packages:\n```\n $> python3 -m pip list          # Packages that are globally installed \n $> python3 -m pip list --user   # Packages that are locally installed \n```\nOr:\n```\n $> python3 -m pip freeze \n $> python3 -m pip freeze --user \n```\nIt can also be helpful:\n```\n $> python3 -m pip list [--user] | grep -i SomePackage \n $> python3 -m pip freeze [--user] | grep -i SomePackage \n```\n\n\t*  Show the list of outdated packages (and show the latest version available):\n```\n $> python3 -m pip list --outdated \n```\n\t*  Show location of existing packages:\n```\n $> python3 -m site              # Globally installed packages \n $> python3 -m site --user-site  # Locally installed packages \n```\n\t*  Show details of a specific package:\n```\n $> python3 -m pip show SomePackage \n```\n\t*  Verify that installed packages have compatible dependencies:\n```\n $> python3 -m pip check \n No broken requirements found.   # The desirable \n```\n\nWork with environments [#work-with-environments]"
+}

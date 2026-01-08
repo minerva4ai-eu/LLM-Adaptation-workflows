@@ -1,0 +1,171 @@
+General-Purpose Partition Applications
+
+GROMACS [#gromacs]
+
+Overview [#overview]
+
+GROMACS is a versatile package to perform molecular dynamics, i.e. simulate the Newtonian equations of motion for systems with hundreds to millions of particles. It is primarily designed for simulating  proteins, lipids, and nucleic acids .
+
+Test Datasets [#test-datasets]
+
+In our performance evaluation, we used two standard input datasets:
+
+	*  lignocellulose-rf.tpr
+This input file is part of the   [Unified European Applications Benchmark Suite (UEABS)]
+GROMACS dataset
+Dataset characteristics:
+
+	*  cellulose and lignocellulosic biomass in an aqueous solution.
+	*  3.3 million atoms
+
+	*  Water_bare_hbonds
+
+	*  water_bare_hbonds(1536)
+
+Test Case 1: lignocellulose-rf.tpr [#test-case-1-lignocellulose-rftpr]
+
+Sample Job Script [#sample-job-script]
+
+Below is a sample job script for running GROMACS with the lignocellulose-rf.tpr input file:
+
+```
+ #!/bin/bash  
+  
+  #SBATCH --job-name=gromacs_run  
+  #SBATCH --nodes=1  
+  #SBATCH --ntasks-per-node=112  # Number of MPI ranks per node  
+  #SBATCH --cpus-per-task=1     # Number of OpenMP threads per MPI rank  
+  #SBATCH --time=02:00:00e  
+  #SBATCH --output=gromacs_out.out  
+  #SBATCH --error=gromacs_out.err  
+  #SBATCH --account=xxxx        # Specify the account  
+  #SBATCH --partition=gpp       # Running on the GPP partition  
+  #SBATCH --qos=xxxxx           # Define the appropriate QoS  
+  
+  # Load required modules  
+ module purge 
+ module load oneapi/2024.2 gromacs/2024.2 
+  
+  # Set environment variables  
+  export   SRUN_CPUS_PER_TASK = $SLURM_CPUS_PER_TASK  
+  
+  # Run GROMACS simulation  
+ srun gmx_mpi mdrun -s lignocellulose-rf.tpr -pin on -noconfout -nsteps  20000  -nstlist  200  
+  
+
+```
+
+Single Node Performance Results [#single-node-performance-results]
+
+The table below shows performance results for different  MPI rank  OpenMP thread  configurations on a single GPP node (112 cores total). Higher values of Performance (ns/day) indicate better performance.
+
+<table>
+	Nodes | ntasks_per_node | cpus_per_task | Performance(ns/day) | WallTime_Result(s) | CoreTime(core-s)
+	1 | 1 | 112 | 7.048 | 490.347 | 54918.473
+	1 | 2 | 56 | 4.875 | 708.971 | 79404.608
+	1 | 4 | 28 | 5.7 | 606.359 | 67912.096
+	1 | 7 | 16 | 7.301 | 473.382 | 53018.645
+	1 | 8 | 14 | 7.722 | 447.548 | 50125.192
+	1 | 16 | 7 | 8.256 | 418.629 | 46886.351
+	1 | 28 | 4 | 8.465 | 408.285 | 45727.751
+	1 | 56 | 2 | 8.470 | 408.057 | 45702.169
+	ð1 | 112 | 1 | 8.684 | 397.977 | 44573.226
+</table>
+
+Optimal Configuration : 112 MPI ranks  1 OpenMP thread per rank
+
+Performance Visualization [#performance-visualization]
+
+The chart below illustrates the performance of GROMACS with different MPI and OpenMP configurations on a single node:
+
+Multi-Node Scaling Results [#multi-node-scaling-results]
+
+The next step is to evaluate strong scalability by running GROMACS starting from 1 node and scaling up to 16 nodes.
+Using the optimal configuration (112 MPI ranks  1 OpenMP thread), we tested strong scaling from 1 to 16 nodes:
+
+<table>
+	Nodes | ntasks | ntasks_per_node | cpus_per_task | Performance(ns/day) | WallTime_Result(s) | CoreTime(core-s) | Speedup
+	1 | 112 | 112 | 1 | 8.684 | 397.977 | 44573.226 | 1.00
+	2 | 224 | 112 | 1 | 17.102 | 202.096 | 45268.841 | 1.97
+	4 | 448 | 112 | 1 | 33.276 | 103.86 | 46529.694 | 3.83
+	8 | 896 | 112 | 1 | 62.962 | 54.893 | 49182.398 | 7.25
+	16 | 1792 | 112 | 1 | 112.278 | 30.782 | 55157.47 | 12.93
+</table>
+
+Multi-Node Performance Visualization [#multi-node-performance-visualization]
+
+The chart below shows the scaling performance across multiple nodes:
+
+The GROMACS benchmark on GPP shows excellent parallel scalability up to 16 nodes. Speedup closely follows the ideal curve until 8 nodes, with some efficiency drop at 16 nodes, likely due to increased communication overhead. CoreTime remains stable, indicating efficient CPU utilization across nodes.
+
+Test Case 2: Water_bare_hbonds [#test-case-2-water_bare_hbonds]
+
+Sample Job Script [#sample-job-script-1]
+
+```
+ #!/bin/bash  
+  
+  #SBATCH --job-name=gromacs_run  
+  #SBATCH --nodes=1  
+  #SBATCH --ntasks-per-node=56  # Number of MPI ranks per node  
+  #SBATCH --cpus-per-task=2     # Number of OpenMP threads per MPI rank  
+  #SBATCH --time=02:00:00  
+  #SBATCH --output=gromacs_out.out  
+  #SBATCH --error=gromacs_out.err  
+  #SBATCH --account=xxxx        # Specify the account  
+  #SBATCH --partition=gpp       # Running on the GPP partition  
+  #SBATCH --qos=xxxxx           # Define the appropriate QoS  
+  
+  # Load required modules  
+ module purge 
+ module load oneapi/2024.2 gromacs/2024.2 
+  
+  # Set environment variables  
+  export   SRUN_CPUS_PER_TASK = $SLURM_CPUS_PER_TASK  
+  
+  # Run GROMACS simulation  
+ srun gmx_mpi mdrun -s topol.tpr -pin on -noconfout -nsteps  20000  -nstlist  200  
+  
+
+```
+
+Single Node Performance Results [#single-node-performance-results-1]
+
+The table below shows performance results for different  MPI rank  OpenMP thread  configurations on a single GPP node with the water_bare_hbonds dataset:
+
+<table>
+	Nodes | ntasks_per_node | cpus_per_task | Performance(ns/day) | WallTime_Result(s) | CoreTime(core-s)
+	1 | 1 | 112 | 11.323 | 305.223 | 34184.792
+	1 | 2 | 56 | 6.926 | 499.035 | 55891.797
+	1 | 4 | 28 | 8.969 | 385.364 | 43160.643
+	1 | 7 | 16 | 9.806 | 352.448 | 39474.141
+	1 | 8 | 14 | 10.409 | 332.039 | 37188.286
+	1 | 16 | 7 | 10.581 | 326.634 | 36582.959
+	1 | 28 | 4 | 11.914 | 290.091 | 32489.942
+	ð1 | 56 | 2 | 12.75 | 271.066 | 30358.923
+	1 | 112 | 1 | 12.141 | 284.678 | 31883.706
+</table>
+
+Optimal Configuration : 56 MPI ranks  2 OpenMP threads per rank
+
+Performance vs MPI  OpenMP Threads [#performance-vs-mpi--openmp-threads]
+
+The chart below illustrates the performance of GROMACS with different MPI and OpenMP configurations on a single node for the water_bare_hbonds:
+
+Multi-Node Scaling Results [#multi-node-scaling-results-1]
+
+Using the optimal configuration (56 MPI ranks  2 OpenMP threads), we tested strong scaling from 1 to 8 nodes:
+
+<table>
+	Nodes | ntasks | ntasks_per_node | cpus_per_task | Performance(ns/day) | WallTime_Result(s) | CoreTime(core-s) | Speedup
+	1 | 56 | 56 | 2 | 12.75 | 271.066 | 30358.923 | 1.00
+	2 | 112 | 56 | 2 | 23.098 | 149.632 | 33516.982 | 1.81
+	4 | 224 | 56 | 2 | 41.404 | 83.475 | 37395.313 | 3.25
+	8 | 448 | 56 | 2 | 78.088 | 44.26 | 39655.268 | 6.12
+</table>
+
+Multi-Node Performance Visualization [#multi-node-performance-visualization-1]
+
+The chart below shows the scaling performance across multiple nodes for the water_bare_hbonds system: 
+
+The GROMACS performance on the Water benchmark using 2 OpenMP threads per task shows good scaling up to 8 nodes. While the speedup scales reasonably well (reaching ~6.1 on 8 nodes), there is a gradual drop in parallel efficiency beyond 4 nodes. This is typical due to communication overheads, but overall the system maintains strong performance and moderate efficiency at scale.

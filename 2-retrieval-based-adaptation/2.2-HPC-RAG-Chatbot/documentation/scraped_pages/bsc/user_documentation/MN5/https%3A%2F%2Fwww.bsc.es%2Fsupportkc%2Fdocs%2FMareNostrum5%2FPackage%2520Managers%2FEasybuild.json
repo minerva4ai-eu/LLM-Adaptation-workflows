@@ -1,0 +1,443 @@
+{
+  "MareNostrum 5 (mn5)": [],
+  "Easybuild [#easybuild]": [
+    {
+      "p": [
+        "EasyBuild is a software build and installation framework that allows you to manage (scientific) software on High Performance Computing (HPC) systems in an    efficient way. With easybuild we can install a software through recipies which creates a module and also installs all the depending modules(through their own EasyBuild recipes) accordingly. For using all the softwares that have been installed in the system through easybuild, the below mentioned procedure must be followed."
+      ]
+    }
+  ],
+  "Modules usage [#modules-usage]": [
+    {
+      "p": [
+        "To use software installed via EasyBuild on MareNostrum 5 (mn5) (MN5), follow these steps:"
+      ]
+    }
+  ],
+  "Step 1: Load EasyBuild Apps [#step-1-load-easybuild-apps]": [
+    {
+      "p": [
+        "Before accessing any software installed via EasyBuild, load the EasyBuild apps module by running the following command:"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "module load EB/apps"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    }
+  ],
+  "Step 2: Partition-Based Modules [#step-2-partition-based-modules]": [
+    {
+      "p": [
+        "Depending on the partition you are on, the system will load the appropriate modules:"
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "navstr": "GPP partition (glogin nodes 1-4): Apps installed in "
+            },
+            {
+              "code-inline": "/apps/GPP/EASYBUILD/modules/all"
+            },
+            {
+              "navstr": " will be available."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "ACC partition (alogin nodes 1-4): Apps installed in "
+            },
+            {
+              "code-inline": "/apps/ACC/EASYBUILD/modules/all"
+            },
+            {
+              "navstr": " will be available."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "Step 3: Loading Specific Modules [#step-3-loading-specific-modules]": [
+    {
+      "p": [
+        "Always specify both the name and version of the software you want to use to ensure you load the correct module."
+      ]
+    },
+    {
+      "p": [
+        "The best way to invoke a specific module of Easybuild is:"
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "navstr": "By "
+            },
+            {
+              "code-inline": "name/version"
+            }
+          ]
+        }
+      ]
+    },
+    [
+      {
+        "navstr": "When invoked by "
+      },
+      {
+        "code-inline": "name"
+      },
+      {
+        "navstr": " alone, the default module version is loaded, typically the most recent stable and recommended\nversion or the only version available in the system. So we recommend to invoke module providing the "
+      },
+      {
+        "em": "(name/version)"
+      },
+      {
+        "navstr": " to assure the module installed via Easybuild is invoked, as the modules of the system are set as default and will be the ones which will be loaded if you try to invoke using only name. "
+      }
+    ],
+    [
+      {
+        "navstr": "So, invoking by "
+      },
+      {
+        "code-inline": "name/version"
+      },
+      {
+        "navstr": " loads the specified version of the application. An example is shown below:"
+      }
+    ],
+    {
+      "code-block": [
+        {
+          "span": "module load GROMACS/2024.1-foss-2023b"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "navstr": "If you  use the softwares name only like "
+            },
+            {
+              "em": "(module load GROMACS)"
+            },
+            {
+              "navstr": ", the default version will be loaded which is normally the default module installed in the system, which may not be the one you intend to use."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "p": [
+        "The commonly used commands for modules include the following:"
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "navstr": "List all available modules:"
+            },
+            {
+              "code-block": [
+                {
+                  "span": "module avail / module av"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "Load one or more modules:"
+            },
+            {
+              "code-block": [
+                {
+                  "span": "module load "
+                },
+                {
+                  "span": "{"
+                },
+                {
+                  "span": "module1-name/version"
+                },
+                {
+                  "span": "}"
+                },
+                {
+                  "span": " "
+                },
+                {
+                  "span": "{"
+                },
+                {
+                  "span": "module2-name/version"
+                },
+                {
+                  "span": "}"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            },
+            {
+              "div-alert": [
+                {
+                  "div": [
+                    {
+                      "span": ""
+                    },
+                    {
+                      "navstr": "REMARK"
+                    }
+                  ]
+                },
+                {
+                  "div": [
+                    {
+                      "list": [
+                        {
+                          "li": [
+                            {
+                              "navstr": "It will set the necessary environment variables for the selected modules."
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "Unload one or more modules: "
+            },
+            {
+              "code-block": [
+                {
+                  "span": "module unload "
+                },
+                {
+                  "span": "{"
+                },
+                {
+                  "span": "module1-name/version"
+                },
+                {
+                  "span": "}"
+                },
+                {
+                  "span": " "
+                },
+                {
+                  "span": "{"
+                },
+                {
+                  "span": "module2-name/version"
+                },
+                {
+                  "span": "}"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            },
+            {
+              "div-alert": [
+                {
+                  "div": [
+                    {
+                      "span": ""
+                    },
+                    {
+                      "navstr": "REMARK"
+                    }
+                  ]
+                },
+                {
+                  "div": [
+                    {
+                      "list": [
+                        {
+                          "li": [
+                            {
+                              "navstr": "It will undo any environment modifications applied during the loading of the chosen modules."
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "Display all loaded modules:"
+            },
+            {
+              "code-block": [
+                {
+                  "span": "module list"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "Remove/unload all loaded modules:"
+            },
+            {
+              "code-block": [
+                {
+                  "span": "module purge"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "Swap out a currently loaded module (module1) with another one (module2):"
+            },
+            {
+              "code-block": [
+                {
+                  "span": "module switch "
+                },
+                {
+                  "span": "{"
+                },
+                {
+                  "span": "module1"
+                },
+                {
+                  "span": "}"
+                },
+                {
+                  "span": " "
+                },
+                {
+                  "span": "{"
+                },
+                {
+                  "span": "module2"
+                },
+                {
+                  "span": "}"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            },
+            {
+              "div-alert": [
+                {
+                  "div": [
+                    {
+                      "span": ""
+                    },
+                    {
+                      "navstr": "note"
+                    }
+                  ]
+                },
+                {
+                  "div": [
+                    {
+                      "list": [
+                        {
+                          "li": [
+                            {
+                              "navstr": "This can be handy, for instance, when testing multiple versions of the same software."
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "p": [
+        "For more detailed instructions on using modules , you can refer to the module(1) manpage for more detailed information or use the command:"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "module "
+        },
+        {
+          "span": "help"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    [
+      {
+        "navstr": "Don't hesitate to "
+      },
+      {
+        "link": "contact us[/supportkc/FAQ#howwhen-may-i-contact-support-team]"
+      },
+      {
+        "navstr": " for additional software information;\nwe will gladly assist you with the installation process."
+      }
+    ]
+  ],
+  "page_text": "MareNostrum 5 (mn5)\n\nEasybuild [#easybuild]\n\nEasyBuild is a software build and installation framework that allows you to manage (scientific) software on High Performance Computing (HPC) systems in an    efficient way. With easybuild we can install a software through recipies which creates a module and also installs all the depending modules(through their own EasyBuild recipes) accordingly. For using all the softwares that have been installed in the system through easybuild, the below mentioned procedure must be followed.\n\nModules usage [#modules-usage]\n\nTo use software installed via EasyBuild on MareNostrum 5 (mn5) (MN5), follow these steps:\n\nStep 1: Load EasyBuild Apps [#step-1-load-easybuild-apps]\n\nBefore accessing any software installed via EasyBuild, load the EasyBuild apps module by running the following command:\n\n```\n module load EB/apps \n\n```\n\nStep 2: Partition-Based Modules [#step-2-partition-based-modules]\n\nDepending on the partition you are on, the system will load the appropriate modules:\n\n\t*  GPP partition (glogin nodes 1-4): Apps installed in  ``` /apps/GPP/EASYBUILD/modules/all ```  will be available.\n\t*  ACC partition (alogin nodes 1-4): Apps installed in  ``` /apps/ACC/EASYBUILD/modules/all ```  will be available.\n\nStep 3: Loading Specific Modules [#step-3-loading-specific-modules]\n\nAlways specify both the name and version of the software you want to use to ensure you load the correct module.\nThe best way to invoke a specific module of Easybuild is:\n\n\t*  By  ``` name/version ```\nWhen invoked by   ``` name ```   alone, the default module version is loaded, typically the most recent stable and recommended\nversion or the only version available in the system. So we recommend to invoke module providing the  (name/version)  to assure the module installed via Easybuild is invoked, as the modules of the system are set as default and will be the ones which will be loaded if you try to invoke using only name.\nSo, invoking by   ``` name/version ```   loads the specified version of the application. An example is shown below:\n\n```\n module load GROMACS/2024.1-foss-2023b \n\n```\n\n\t*  If you  use the softwares name only like (module load GROMACS), the default version will be loaded which is normally the default module installed in the system, which may not be the one you intend to use.\nThe commonly used commands for modules include the following:\n\n\t*  List all available modules:\n```\n module avail / module av \n```\n\t*  Load one or more modules:\n```\n module load  { module1-name/version }   { module2-name/version } \n```\n!IMPORTANT! REMARK \n\t*  It will set the necessary environment variables for the selected modules.\n\t*  Unload one or more modules: \n```\n module unload  { module1-name/version }   { module2-name/version } \n```\n!IMPORTANT! REMARK \n\t*  It will undo any environment modifications applied during the loading of the chosen modules.\n\t*  Display all loaded modules:\n```\n module list \n```\n\t*  Remove/unload all loaded modules:\n```\n module purge \n```\n\t*  Swap out a currently loaded module (module1) with another one (module2):\n```\n module switch  { module1 }   { module2 } \n```\n!IMPORTANT! note \n\t*  This can be handy, for instance, when testing multiple versions of the same software.\nFor more detailed instructions on using modules , you can refer to the module(1) manpage for more detailed information or use the command:\n\n```\n module  help \n\n```\n\nDon't hesitate to  <link>contact us[/supportkc/FAQ#howwhen-may-i-contact-support-team]</link>  for additional software information;\nwe will gladly assist you with the installation process."
+}

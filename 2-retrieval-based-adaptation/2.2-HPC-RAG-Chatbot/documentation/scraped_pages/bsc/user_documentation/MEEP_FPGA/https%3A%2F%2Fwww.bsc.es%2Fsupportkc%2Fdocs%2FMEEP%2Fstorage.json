@@ -1,0 +1,243 @@
+{
+  "File Systems": [
+    [
+      {
+        "div": [
+          {
+            "span": ""
+          },
+          {
+            "navstr": "caution"
+          }
+        ]
+      },
+      {
+        "div": [
+          {
+            "p": [
+              {
+                "navstr": "It is your responsibility as a user of our facilities to backup all your critical data. "
+              },
+              {
+                "em": "Any backup should only be done exceptionally under demand of the interested user."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    {
+      "p": [
+        "Each user has several areas of disk space for storing files. These\nareas may have size or time limits, please read carefully all this section\nto know about the policy of usage of each of these filesystems.\nThere are 2 different types of storage available in this cluster:"
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "code-inline": "Node's NFS filesystem"
+            },
+            {
+              "navstr": ": This filesystem is shared between all the nodes of the cluster. Any files needed for operation in FPGA nodes should be put first here."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "code-inline": "FPGA's NFS filesystem"
+            },
+            {
+              "navstr": ": This filesystem is shared between all FPGAs.\n"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "GPFS Filesystem [#gpfs-filesystem]": [
+    {
+      "p": [
+        "The access to the GPFS filesystem has been removed from the machine."
+      ]
+    }
+  ],
+  "Node's NFS filesystem [#nodes-nfs-filesystem]": [
+    {
+      "p": [
+        "This NFS filesystem is intended to share files between all the nodes of the cluster without relying on GPFS. Note that it is the only way to make files available to the compute nodes that have FPGAs installed in them. It is divided into the following directories:"
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "p": [
+                {
+                  "code-inline": "/nfs/apps"
+                },
+                {
+                  "navstr": ": Over this filesystem will reside the applications and libraries to be used in FPGA nodes. Take a look at the directories to know the applications available for them. For this cluster, take into account that the only applications that will be installed there are applications to be used in FPGA nodes. "
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                {
+                  "code-inline": "/nfs/home"
+                },
+                {
+                  "navstr": ": This filesystem the personal space for each user in the NFS filesystem. Every user will have their own home directory to store own developed sources and their personal data. A default "
+                },
+                {
+                  "link": "quota[#quotas]"
+                },
+                {
+                  "navstr": " will be enforced on all users to limit the amount of data stored there."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                {
+                  "code-inline": "/nfs/scratch"
+                },
+                {
+                  "navstr": ": This is a filesystem for temporary data shared between nodes."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "FPGA's NFS filesystem [#fpgas-nfs-filesystem]": [
+    {
+      "p": [
+        "This filesystem is what is \"seen\" by all the FPGAs of the cluster. Its contents are not managed by the operations team."
+      ]
+    }
+  ],
+  "Local Hard Drive [#local-hard-drive]": [
+    {
+      "p": [
+        "Every node has a local solid state drive (SSD) that can be used as a local\nscratch space to store temporary files during executions of one of your\njobs. This space is mounted over /scratch/tmp/$JOBID directory and pointed out\nby $TMPDIR environment variable. The amount of space within the /scratch\nfilesystem can be checked in each machine System Overview. All data stored in these\nlocal drives at the compute nodes will not be available from the\nlogin nodes. "
+      ]
+    },
+    {
+      "p": [
+        "You should use the directory referred to by $TMPDIR to save your temporary files during job executions.\nThis directory will automatically be cleaned after the job finishes."
+      ]
+    }
+  ],
+  "Root Filesystem [#root-filesystem]": [
+    {
+      "p": [
+        "The root file system, where the operating system is stored doesn't\nreside in the node, this is a NFS filesystem mounted from one of the\nservers."
+      ]
+    },
+    [
+      {
+        "navstr": "As this is a remote filesystem only data from the operating system\nhas to reside in this filesystem. It is NOT permitted the use of /tmp\nfor temporary user data. The local hard drive can be used for this\npurpose as you could read in "
+      },
+      {
+        "link": "Local Hard Drive[#local-hard-drive]"
+      },
+      {
+        "navstr": "."
+      }
+    ]
+  ],
+  "Quota [#quota]": [
+    {
+      "p": [
+        "There is currently no quota defined in the cluster, in the future we might implement a quota system for the node's NFS filesystem."
+      ]
+    }
+  ],
+  "FPGA Images and NFS Exports [#fpga-images-and-nfs-exports]": [
+    {
+      "table": [
+        [
+          "Directory",
+          "Hosts",
+          "FPGAs",
+          "Permissions",
+          "IP Range"
+        ],
+        [
+          "/nfsfpgacard/shared",
+          "r+w",
+          "r",
+          "Read+Write",
+          "10.5.1.0/24"
+        ],
+        [
+          "/nfsfpgacard/epi/fpga-sdv/ubuntu-jammy",
+          "r",
+          "r",
+          "Read-only",
+          "10.5.1.0/24"
+        ],
+        [
+          "/nfsfpgacard/epi/fpga-sdv/vars/\\<fpga-specific>",
+          "r",
+          "r+w",
+          "Read+Write",
+          "10.5.1.151-246"
+        ]
+      ]
+    }
+  ],
+  "SLURM Constraints for running jobs: fpganfs [#slurm-constraints-for-running-jobs-fpganfs]": [
+    [
+      {
+        "navstr": "The "
+      },
+      {
+        "code-inline": "fpganfs"
+      },
+      {
+        "navstr": " constraint ensures jobs run on nodes with access to the FPGA NFS filesystem."
+      }
+    ],
+    {
+      "p": [
+        "Example usage in SLURM script:"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "#SBATCH --constraint=fpganfs"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    [
+      {
+        "navstr": "This constraint guarantees the job is submitted to a node with active mount of "
+      },
+      {
+        "code-inline": "/nfsfpgacard"
+      },
+      {
+        "navstr": "."
+      }
+    ]
+  ],
+  "page_text": "File Systems\n\ncaution It is your responsibility as a user of our facilities to backup all your critical data. Any backup should only be done exceptionally under demand of the interested user.\nEach user has several areas of disk space for storing files. These\nareas may have size or time limits, please read carefully all this section\nto know about the policy of usage of each of these filesystems.\nThere are 2 different types of storage available in this cluster:\n\n\t*  ``` Node's NFS filesystem ``` : This filesystem is shared between all the nodes of the cluster. Any files needed for operation in FPGA nodes should be put first here.\n\t*  ``` FPGA's NFS filesystem ``` : This filesystem is shared between all FPGAs.\n\nGPFS Filesystem [#gpfs-filesystem]\n\nThe access to the GPFS filesystem has been removed from the machine.\n\nNode's NFS filesystem [#nodes-nfs-filesystem]\n\nThis NFS filesystem is intended to share files between all the nodes of the cluster without relying on GPFS. Note that it is the only way to make files available to the compute nodes that have FPGAs installed in them. It is divided into the following directories:\n\n\t*  ``` /nfs/apps ``` : Over this filesystem will reside the applications and libraries to be used in FPGA nodes. Take a look at the directories to know the applications available for them. For this cluster, take into account that the only applications that will be installed there are applications to be used in FPGA nodes.\n\t*  ``` /nfs/home ``` : This filesystem the personal space for each user in the NFS filesystem. Every user will have their own home directory to store own developed sources and their personal data. A default <link>quota[#quotas]</link> will be enforced on all users to limit the amount of data stored there.\n\t*  ``` /nfs/scratch ``` : This is a filesystem for temporary data shared between nodes.\n\nFPGA's NFS filesystem [#fpgas-nfs-filesystem]\n\nThis filesystem is what is \"seen\" by all the FPGAs of the cluster. Its contents are not managed by the operations team.\n\nLocal Hard Drive [#local-hard-drive]\n\nEvery node has a local solid state drive (SSD) that can be used as a local\nscratch space to store temporary files during executions of one of your\njobs. This space is mounted over /scratch/tmp/$JOBID directory and pointed out\nby $TMPDIR environment variable. The amount of space within the /scratch\nfilesystem can be checked in each machine System Overview. All data stored in these\nlocal drives at the compute nodes will not be available from the\nlogin nodes. \nYou should use the directory referred to by $TMPDIR to save your temporary files during job executions.\nThis directory will automatically be cleaned after the job finishes.\n\nRoot Filesystem [#root-filesystem]\n\nThe root file system, where the operating system is stored doesn't\nreside in the node, this is a NFS filesystem mounted from one of the\nservers.\nAs this is a remote filesystem only data from the operating system\nhas to reside in this filesystem. It is NOT permitted the use of /tmp\nfor temporary user data. The local hard drive can be used for this\npurpose as you could read in  <link>Local Hard Drive[#local-hard-drive]</link> .\n\nQuota [#quota]\n\nThere is currently no quota defined in the cluster, in the future we might implement a quota system for the node's NFS filesystem.\n\nFPGA Images and NFS Exports [#fpga-images-and-nfs-exports]\n\n<table>\n\tDirectory | Hosts | FPGAs | Permissions | IP Range\n\t/nfsfpgacard/shared | r+w | r | Read+Write | 10.5.1.0/24\n\t/nfsfpgacard/epi/fpga-sdv/ubuntu-jammy | r | r | Read-only | 10.5.1.0/24\n\t/nfsfpgacard/epi/fpga-sdv/vars/\\<fpga-specific> | r | r+w | Read+Write | 10.5.1.151-246\n</table>\n\nSLURM Constraints for running jobs: fpganfs [#slurm-constraints-for-running-jobs-fpganfs]\n\nThe   ``` fpganfs ```   constraint ensures jobs run on nodes with access to the FPGA NFS filesystem.\nExample usage in SLURM script:\n\n```\n #SBATCH --constraint=fpganfs \n\n```\n\nThis constraint guarantees the job is submitted to a node with active mount of   ``` /nfsfpgacard ```  ."
+}

@@ -1,0 +1,82 @@
+# This file is part of HPC-RAG software package
+# Copyright (C) by the BSC-Support Team, see www.bsc.es
+#
+# HPC-RAG is free software: you can redistribute it and/or
+# modify it under the terms of the GNU General Public License
+# as published by the Free Software Foundation; either version 3
+# of the License, or (at your option) any later version.
+#
+# HPC-RAG is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with HPC-RAG. If not, see <http://www.gnu.org/licenses/>.
+
+Bootstrap: docker
+From: condaforge/miniforge3:latest
+
+%post
+    # Install system dependencies required for Ray, vLLM, and Triton
+    apt-get update && apt-get install -y \
+        gcc \
+        g++ \
+        build-essential \
+        cmake \
+        git \
+        curl \
+        wget \
+        vim \
+        htop \
+        procps \
+        net-tools \
+        openssh-client \
+        rsync \
+        && rm -rf /var/lib/apt/lists/*
+
+    # Set working directory
+    mkdir -p /app
+
+    # Create and activate the Conda environment
+    # Must have conda or miniforge preinstalled on system
+    conda env create -f /app/requirements.yml && conda clean --all -y
+
+    mkdir -p /app/nltk_data
+    /opt/conda/bin/conda run -n .venv python - <<'PY'
+import nltk
+nltk.download('stopwords', download_dir='/app/nltk_data')
+nltk.download('punkt', download_dir='/app/nltk_data')
+nltk.download('punkt_tab', download_dir='/app/nltk_data')
+PY
+
+%files
+    requirements.yml /app/requirements.yml
+    engine /app/engine
+    config /app/config
+    vdb /app/vdb
+    documentation /app/documentation
+
+%environment
+    # Set conda environment path
+    export NLTK_DATA=/app/nltk_data
+    export PATH="/opt/conda/envs/.venv/bin:$PATH"
+    
+    # Set compiler environment variables for Triton
+    export CC=gcc
+    export CXX=g++
+    
+    # Ray and distributed computing settings
+    export RAY_DISABLE_IMPORT_WARNING=1
+    export RAY_DEDUP_LOGS=0
+    
+    # Python settings
+    export PYTHONUNBUFFERED=1
+    export PYTHONDONTWRITEBYTECODE=1
+    
+    # CUDA settings (if available)
+    export CUDA_VISIBLE_DEVICES=0,1,2,3
+
+%runscript
+    echo "Singularity container running..."
+    exec /bin/bash

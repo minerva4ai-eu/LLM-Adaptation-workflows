@@ -1,0 +1,342 @@
+{
+  "MareNostrum ONA (Quantum)": [
+    [
+      {
+        "div": [
+          {
+            "span": ""
+          },
+          {
+            "navstr": "IMPORTANT"
+          }
+        ]
+      },
+      {
+        "div": [
+          {
+            "p": [
+              {
+                "navstr": "Please be aware that "
+              },
+              {
+                "em": "accounts are designated for personal and non-transferable use"
+              },
+              {
+                "navstr": ". If the project requires access\nfrom someone else or an increase in allocated resources, the project manager is responsible for making such requests."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  ],
+  "Logging in [#logging-in]": [
+    [
+      {
+        "navstr": "You can connect to the Quantum cluster (MareNostrum Ona) using the "
+      },
+      {
+        "link": "public login nodes[#public-login-nodes]"
+      },
+      {
+        "navstr": ". All connections must be\ndone through "
+      },
+      {
+        "em": "SSH (Secure SHell)"
+      },
+      {
+        "navstr": ", for example:"
+      }
+    ],
+    {
+      "code-block": [
+        {
+          "span": "mylaptop$"
+        },
+        {
+          "span": ">"
+        },
+        {
+          "span": " "
+        },
+        {
+          "span": "ssh"
+        },
+        {
+          "span": " "
+        },
+        {
+          "span": "{"
+        },
+        {
+          "span": "username"
+        },
+        {
+          "span": "}"
+        },
+        {
+          "span": "@qlogin1.bsc.es"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    }
+  ],
+  "Public login nodes [#public-login-nodes]": [
+    {
+      "code-block": [
+        {
+          "span": "qlogin1.bsc.es"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "qlogin2.bsc.es"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "transfer1.bsc.es"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "transfer2.bsc.es"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "transfer3.bsc.es"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "transfer4.bsc.es"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    }
+  ],
+  "Accessing from/to the outside [#accessing-fromto-the-outside]": [
+    [
+      {
+        "navstr": "The login nodes are the only nodes accessible from external networks, and "
+      },
+      {
+        "em": "no connections from the cluster\nto the outside world are permitted"
+      },
+      {
+        "navstr": " for security reasons."
+      }
+    ],
+    [
+      {
+        "div": [
+          {
+            "span": ""
+          },
+          {
+            "navstr": "IMPORTANT"
+          }
+        ]
+      },
+      {
+        "div": [
+          {
+            "p": [
+              {
+                "navstr": "All file transfers from/to the outside must be executed from your local machine\nand "
+              },
+              {
+                "em": "not within the cluster"
+              },
+              {
+                "navstr": "."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  ],
+  "Examples [#examples]": [
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "p": [
+                "Copying files or directories from MareNostrum Ona to an external machine:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "mylaptop$> scp -r {username}@transfer1.bsc.es:\"Quantum_SOURCE_dir\" \"mylaptop_DEST_dir\""
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                "Copying files or directories from an external machine to MareNostrum Ona:"
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "mylaptop$> scp -r \"mylaptop_SOURCE_dir\" {username}@transfer1.bsc.es:\"Quantum_SOURCE_dir\""
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "Password change [#password-change]": [
+    [
+      {
+        "div": [
+          {
+            "span": ""
+          },
+          {
+            "navstr": "IMPORTANT"
+          }
+        ]
+      },
+      {
+        "div": [
+          {
+            "p": [
+              {
+                "navstr": "For security reasons, "
+              },
+              {
+                "em": "you must change the first password"
+              },
+              {
+                "navstr": "."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    {
+      "p": [
+        "To change the password:"
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "p": [
+                {
+                  "navstr": "Log in to the "
+                },
+                {
+                  "em": "transfer1"
+                },
+                {
+                  "navstr": " machine (use the same "
+                },
+                {
+                  "em": "username"
+                },
+                {
+                  "navstr": " and "
+                },
+                {
+                  "em": "password"
+                },
+                {
+                  "navstr": " as in the cluster):"
+                }
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "mylaptop$> ssh {username}@transfer1.bsc.es"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                {
+                  "navstr": "Run the "
+                },
+                {
+                  "em": "passwd"
+                },
+                {
+                  "navstr": " command and set a new password:"
+                }
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "transfer1$> passwd"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                {
+                  "navstr": "The new password should become effective about "
+                },
+                {
+                  "em": "5 minutes after the change"
+                },
+                {
+                  "navstr": "."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "page_text": "MareNostrum ONA (Quantum)\n\nIMPORTANT Please be aware that accounts are designated for personal and non-transferable use. If the project requires access\nfrom someone else or an increase in allocated resources, the project manager is responsible for making such requests.\n\nLogging in [#logging-in]\n\nYou can connect to the Quantum cluster (MareNostrum Ona) using the  <link>public login nodes[#public-login-nodes]</link> . All connections must be\ndone through  SSH (Secure SHell) , for example:\n\n```\n mylaptop$ >   ssh   { username } @qlogin1.bsc.es \n\n```\n\nPublic login nodes [#public-login-nodes]\n\n```\n qlogin1.bsc.es \n qlogin2.bsc.es \n\n```\n\n```\n transfer1.bsc.es \n transfer2.bsc.es \n transfer3.bsc.es \n transfer4.bsc.es \n\n```\n\nAccessing from/to the outside [#accessing-fromto-the-outside]\n\nThe login nodes are the only nodes accessible from external networks, and  no connections from the cluster\nto the outside world are permitted  for security reasons.\nIMPORTANT All file transfers from/to the outside must be executed from your local machine\nand not within the cluster.\n\nExamples [#examples]\n\n\t*  Copying files or directories from MareNostrum Ona to an external machine:\n```\n mylaptop$> scp -r {username}@transfer1.bsc.es:\"Quantum_SOURCE_dir\" \"mylaptop_DEST_dir\" \n```\n\t*  Copying files or directories from an external machine to MareNostrum Ona:\n```\n mylaptop$> scp -r \"mylaptop_SOURCE_dir\" {username}@transfer1.bsc.es:\"Quantum_SOURCE_dir\" \n```\n\nPassword change [#password-change]\n\nIMPORTANT For security reasons, you must change the first password.\nTo change the password:\n\n\t*  Log in to the transfer1 machine (use the same username and password as in the cluster):\n```\n mylaptop$> ssh {username}@transfer1.bsc.es \n```\n\t*  Run the passwd command and set a new password:\n```\n transfer1$> passwd \n```\n\t*  The new password should become effective about 5 minutes after the change."
+}

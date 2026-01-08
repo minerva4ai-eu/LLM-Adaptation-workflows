@@ -1,0 +1,95 @@
+General-Purpose Partition Applications
+
+CP2K [#cp2k]
+
+Overview [#overview]
+
+CP2K is a quantum chemistry and solid state physics software package that can perform atomistic simulations of solid state, liquid, molecular, periodic, material, crystal, and biological systems. 
+
+Test Datasets [#test-datasets]
+
+For our performance evaluation, we used the following input dataset:
+
+	*  H2O-DFT-LS.inp
+This input file is extracted from the   [Unified European Applications Benchmark Suite (UEABS)]
+CP2K dataset
+Dataset characteristics:
+
+	*  Single-point energy calculation of 2048 water molecules
+	*  Uses linear-scaling DFT
+	*  Contains 6144 atoms in total
+
+Test Case: H2O-DFT-LS.inp [#test-case-h2o-dft-lsinp]
+
+Sample Job Script [#sample-job-script]
+
+Below is a sample job script for running CP2K with the H2O-DFT-LS.inp input file:
+
+```
+ #!/bin/bash  
+  
+  #SBATCH --job-name=cp2k_run  
+  #SBATCH --nodes=1  
+  #SBATCH --ntasks-per-node=16  # Number of MPI ranks per node  
+  #SBATCH --cpus-per-task=7     # Number of OpenMP threads per MPI rank  
+  #SBATCH --time=02:00:00  
+  #SBATCH --output=cp2k_out.out  
+  #SBATCH --error=cp2k_out.err  
+  #SBATCH --account=xxxx        # Specify the account  
+  #SBATCH --partition=gpp       # Running on the GPP partition  
+  #SBATCH --qos=xxxxx           # Define the appropriate QoS  
+  
+  # Load required modules  
+ module purge 
+ module load ucx/1.16.0-gcc openmpi/5.0.5-gcc fftw/3.3.10-gcc-ompi505  cp2k/2025.1-gcc-ompi 
+  
+  # Set environment variables  
+  export   SRUN_CPUS_PER_TASK = $SLURM_CPUS_PER_TASK  
+  
+  # Run CP2K simulation  
+ srun cp2k.psmp -i H2O-DFT-LS.inp 
+  
+
+```
+
+Single Node Performance Results [#single-node-performance-results]
+
+The table below shows performance results for different  MPI rank  OpenMP thread  configurations on a single GPP node (112 cores total). Lower values of WallTime(s) indicate better performance.
+
+<table>
+	Nodes | ntasks_per_node | cpus_per_task | WallTime_Result(s)
+	1 | 2 | 56 | 626.006
+	1 | 4 | 28 | 437.37
+	1 | 7 | 16 | 388.23
+	1 | 8 | 14 | 350.677
+	1 | 14 | 8 | 328.95
+	ð1 | 16 | 7 | 312.35
+	1 | 28 | 4 | 354.404
+	1 | 56 | 2 | 355.205
+	1 | 112 | 1 | 433.78
+</table>
+
+Optimal Configuration : 16 MPI ranks  7 OpenMP thread per rank
+
+Performance Visualization [#performance-visualization]
+
+The chart below illustrates the performance of CP2K with different MPI and OpenMP configurations on a single node:
+
+Multi-Node Scaling Results [#multi-node-scaling-results]
+
+Using the optimal configuration (16 MPI ranks  7 OpenMP thread), we tested strong scaling from 1 to 16 nodes:
+
+<table>
+	Nodes | ntasks | ntasks_per_node | cpus_per_task | WallTime_Result(s) | Speedup
+	1 | 16 | 16 | 7 | 312.35 | 1.000
+	2 | 32 | 16 | 7 | 172.583 | 1.810
+	4 | 64 | 16 | 7 | 95.685 | 3.265
+	8 | 128 | 16 | 7 | 59.47 | 5.250
+	16 | 256 | 16 | 7 | 43.551 | 7.169
+</table>
+
+Multi-Node Performance Visualization [#multi-node-performance-visualization]
+
+The chart below shows the scaling performance across multiple nodes:
+
+CP2K shows good scalability in the GPP partition up to 16 nodes, achieving over 7 speedup. However, the speedup begins to taper beyond 8 nodes, indicating increasing communication overhead or limited parallel efficiency at higher node counts.

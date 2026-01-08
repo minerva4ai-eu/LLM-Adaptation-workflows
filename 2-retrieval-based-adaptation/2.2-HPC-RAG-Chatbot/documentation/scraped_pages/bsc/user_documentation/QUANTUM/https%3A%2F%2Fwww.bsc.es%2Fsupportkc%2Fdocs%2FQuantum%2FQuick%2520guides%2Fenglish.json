@@ -1,0 +1,323 @@
+{
+  "English": [],
+  "Index [#index]": [
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "link": "Login to the chip[#connectingto]"
+            },
+            {
+              "sublist": [
+                "",
+                {
+                  "list": [
+                    {
+                      "li": [
+                        {
+                          "link": "Python environment[#pythonenv]"
+                        }
+                      ]
+                    },
+                    {
+                      "li": [
+                        {
+                          "link": "Qiboconnection[#qiboconnection]"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "link": "Running jobs[#runningjobs]"
+            },
+            {
+              "sublist": [
+                "",
+                {
+                  "list": [
+                    {
+                      "li": [
+                        {
+                          "link": "Submit to queue[#submittingjobs]"
+                        }
+                      ]
+                    },
+                    {
+                      "li": [
+                        {
+                          "link": "View jobs sended[#jobs]"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "Login to the chip [#ToC-connectingto]": [
+    [
+      {
+        "div": [
+          {
+            "span": ""
+          },
+          {
+            "navstr": "IMPORTANT"
+          }
+        ]
+      },
+      {
+        "div": [
+          {
+            "p": [
+              "The accounts are for personal and non-transferable usage."
+            ]
+          }
+        ]
+      }
+    ]
+  ],
+  "Python environment [#ToC-loginnodes]": [
+    [
+      {
+        "navstr": "Remote access will be possible using the qiboconnection Python library. The minimum Python version required is "
+      },
+      {
+        "em": "3.10"
+      },
+      {
+        "navstr": ".\nIt is recommended to have a Python environment. That can be done with the conda or venv tools."
+      }
+    ],
+    {
+      "code-block": [
+        {
+          "span": "pip install qiboconnection"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    }
+  ],
+  "Qiboconnection [#ToC-qiboconnection]": [
+    {
+      "p": [
+        "We will need to import the qiboconnection API class to interact with the chip."
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "from qiboconnection.api import API"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "from qiboconnection.connection import ConnectionConfiguration"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "p": [
+        "Once imported, it will be necessary to enter the credentials."
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "configuration = ConnectionConfiguration(username = \"USER\",api_key = \"API_KEY\")"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "connection = API( configuration = configuration)"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    }
+  ],
+  "Running jobs [#ToC-runningjobs]": [],
+  "Submit to queue [#ToC-submittingjobs]": [
+    {
+      "p": [
+        "To send jobs to the chip, you must select the device. We can see the available devices with the following command:"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "connection.list_devices()"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "p": [
+        "We select the quantum chip, usually with id = 9."
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "connection.select_device_ids(device_ids=9)"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "p": [
+        "Now we can prepare the circuit that we want to run."
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "from qibo.models import Circuit"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "from qibo import gates"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "circuit = Circuit(nqubits = 1)"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "circuit.add(gates.X(0))"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "circuit.add(gates.M(0))"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "p": [
+        "Then, we execute the circuit, which will be sent to the queue."
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "job_ids = connection.execute(circuit=circuit)"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "p": [
+        "We will be able to see the status of the job and its result when it finishes with this API call:"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "results = connection.get_results(job_ids=job_ids)"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    }
+  ],
+  "View jobs sended [#ToC-jobs]": [
+    {
+      "p": [
+        "To show all the submitted jobs, we need to use the API."
+      ]
+    }
+  ],
+  "Show all the submitted jobs: [#show-all-the-submitted-jobs]": [
+    {
+      "code-block": [
+        {
+          "span": "jobs_df = connection.list_jobs().dataframe"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    }
+  ],
+  "Pending jobs: [#pending-jobs]": [
+    {
+      "code-block": [
+        {
+          "span": "jobs_df[(jobs_df['job_type']=='circuit') & (jobs_df['status']=='pending')]"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    }
+  ],
+  "Quantum circuit: [#quantum-circuit]": [
+    {
+      "code-block": [
+        {
+          "span": "circuit_data = connection.get_job(job_id=1)"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "circuit_data.description.draw()"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    }
+  ],
+  "Job result: [#job-result]": [
+    {
+      "code-block": [
+        {
+          "span": "circuit_data.result"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    }
+  ],
+  "page_text": "English\n\nIndex [#index]\n\n\t*  <link>Login to the chip[#connectingto]</link>\n\t\t**  <link>Python environment[#pythonenv]</link>\n\t\t**  <link>Qiboconnection[#qiboconnection]</link>\n\t*  <link>Running jobs[#runningjobs]</link>\n\t\t**  <link>Submit to queue[#submittingjobs]</link>\n\t\t**  <link>View jobs sended[#jobs]</link>\n\nLogin to the chip [#ToC-connectingto]\n\nIMPORTANT The accounts are for personal and non-transferable usage.\n\nPython environment [#ToC-loginnodes]\n\nRemote access will be possible using the qiboconnection Python library. The minimum Python version required is  3.10 .\nIt is recommended to have a Python environment. That can be done with the conda or venv tools.\n\n```\n pip install qiboconnection \n\n```\n\nQiboconnection [#ToC-qiboconnection]\n\nWe will need to import the qiboconnection API class to interact with the chip.\n\n```\n from qiboconnection.api import API \n from qiboconnection.connection import ConnectionConfiguration \n\n```\n\nOnce imported, it will be necessary to enter the credentials.\n\n```\n configuration = ConnectionConfiguration(username = \"USER\",api_key = \"API_KEY\") \n connection = API( configuration = configuration) \n\n```\n\nRunning jobs [#ToC-runningjobs]\n\nSubmit to queue [#ToC-submittingjobs]\n\nTo send jobs to the chip, you must select the device. We can see the available devices with the following command:\n\n```\n connection.list_devices() \n\n```\n\nWe select the quantum chip, usually with id = 9.\n\n```\n connection.select_device_ids(device_ids=9) \n\n```\n\nNow we can prepare the circuit that we want to run.\n\n```\n from qibo.models import Circuit \n from qibo import gates \n circuit = Circuit(nqubits = 1) \n circuit.add(gates.X(0)) \n circuit.add(gates.M(0)) \n\n```\n\nThen, we execute the circuit, which will be sent to the queue.\n\n```\n job_ids = connection.execute(circuit=circuit) \n\n```\n\nWe will be able to see the status of the job and its result when it finishes with this API call:\n\n```\n results = connection.get_results(job_ids=job_ids) \n\n```\n\nView jobs sended [#ToC-jobs]\n\nTo show all the submitted jobs, we need to use the API.\n\nShow all the submitted jobs: [#show-all-the-submitted-jobs]\n\n```\n jobs_df = connection.list_jobs().dataframe \n\n```\n\nPending jobs: [#pending-jobs]\n\n```\n jobs_df[(jobs_df['job_type']=='circuit') & (jobs_df['status']=='pending')] \n\n```\n\nQuantum circuit: [#quantum-circuit]\n\n```\n circuit_data = connection.get_job(job_id=1) \n circuit_data.description.draw() \n\n```\n\nJob result: [#job-result]\n\n```\n circuit_data.result \n\n```"
+}

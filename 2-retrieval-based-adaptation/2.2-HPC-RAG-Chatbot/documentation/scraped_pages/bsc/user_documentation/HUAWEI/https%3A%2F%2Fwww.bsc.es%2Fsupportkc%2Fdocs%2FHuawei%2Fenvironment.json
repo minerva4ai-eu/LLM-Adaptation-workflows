@@ -1,0 +1,498 @@
+{
+  "Software Environment": [
+    {
+      "p": [
+        "This cluster has OpenHPC available for software management."
+      ]
+    },
+    {
+      "p": [
+        "All the software and numerical libraries installed by Support at the cluster can be found at /apps/."
+      ]
+    },
+    {
+      "p": [
+        "The software installed using OpenHPC can be found at /opt/ohpc/pub/."
+      ]
+    },
+    [
+      {
+        "navstr": "If you need something that is not there please contact us to get it installed (see "
+      },
+      {
+        "link": "Getting Help[/supportkc/FAQ#howwhen-may-i-contact-support-team]"
+      },
+      {
+        "navstr": ")."
+      }
+    ]
+  ],
+  "OpenHPC [#openhpc]": [
+    {
+      "p": [
+        "OpenHPC provides an integrated and tested collection of software components that can be used on the compute cluster."
+      ]
+    },
+    {
+      "p": [
+        "To use the software installed with OpenHPC the module \"openhpc\" needs to be loaded"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "module load openhpc"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "p": [
+        "OpenHPC uses a module hierarchy strategy. Therefore, on the \"module available\" output is shown the modules that can be loaded with the modules already loaded. Once a compiler is loaded, the modules that depend on that compiler will appear on the \"module available\" output. After choosing an MPI implementation, the modules that depend on that compiler-MPI pairing will be available. If a compiler is swapped, then Lmod automatically unloads any modules that depend on the old compiler and reloads those modules that are dependent on the new compiler."
+      ]
+    }
+  ],
+  "Compilation for the architecture [#compilation-for-the-architecture]": [
+    [
+      {
+        "navstr": "To generate code that is optimized for the target architecture and supported features, you will have to use the corresponding compile flags.\nFor compilations of MPI applications an MPI installation needs to be loaded in your session as well. For example OpenMPI via "
+      },
+      {
+        "em": "module load openmpi3/3.1.4"
+      }
+    ]
+  ],
+  "C Compilers [#c-compilers]": [
+    {
+      "p": [
+        "The GCC provided by the system is version 4.8.5. For better support of new and old hardware features we have different versions that can be loaded via the provided modules.\nFor example in the Huawei cluster you can find  GCC 8.3.0 and GCC 11.2:"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "    module load gnu8/8.3.0"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "    module load gcc/11.2"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    }
+  ],
+  "Distributed Memory Parallelism [#distributed-memory-parallelism]": [
+    {
+      "p": [
+        "To compile MPI programs it is recommended to use the following handy wrappers: mpicc, mpicxx for C and C++ source code.  You need to choose the Parallel environment first: module load openmpi3. These wrappers will include all the necessary libraries to build MPI applications without having to specify all the details by hand."
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "    % mpicc a.c -o a.exe"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "    % mpicxx a.C -o a.exe "
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    }
+  ],
+  "Shared Memory Parallelism [#shared-memory-parallelism]": [
+    [
+      {
+        "em": "OpenMP"
+      },
+      {
+        "navstr": " directives are fully supported by the GCC C and C++ compilers. To use it, the flag -fopenmp must be added to the compile line."
+      }
+    ],
+    {
+      "code-block": [
+        {
+          "span": "    % gcc -fopenmp -o exename filename.c"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "    % g++ -fopenmp -o exename filename.C"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    }
+  ],
+  "FORTRAN Compilers [#fortran-compilers]": [
+    {
+      "p": [
+        "In the cluster you can find these compilers :"
+      ]
+    },
+    {
+      "p": [
+        "gfortran -> GNU Compilers for FORTRAN"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "    % "
+        },
+        {
+          "span": "man"
+        },
+        {
+          "span": " gfortran"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "p": [
+        "By default, the compilers expect all FORTRAN source files to have\nthe extension \".f\", and all FORTRAN source files that require\npreprocessing to have the extension \".F\". The same applies to FORTRAN 90 source files with extensions \".f90\" and \".F90\"."
+      ]
+    }
+  ],
+  "Distributed Memory Parallelism [#distributed-memory-parallelism-1]": [
+    {
+      "p": [
+        "In order to use MPI, again you can use the wrappers mpif77 or mpif90 depending on the source code type. You can always man mpif77 to see a detailed list of options to configure the wrappers, ie: change the default compiler."
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "    % mpif77 a.f -o a.exe"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    }
+  ],
+  "Shared Memory Parallelism [#shared-memory-parallelism-1]": [
+    {
+      "p": [
+        "OpenMP directives are fully supported by the GCC Fortran compiler when the option \"-fopenmp\" is set:"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "    % gfortran -fopenmp "
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    }
+  ],
+  "Modules Environment [#modules-environment]": [
+    [
+      {
+        "navstr": "The Environment Modules package ("
+      },
+      {
+        "link": "http://modules.sourceforge.net/[http://modules.sourceforge.net/]"
+      },
+      {
+        "navstr": ") provides a dynamic modification of a user's environment via modulefiles. Each modulefile contains the information needed to configure the shell for an application or a compilation. Modules can be loaded and unloaded dynamically, in a clean fashion. All popular shells are supported, including bash, ksh, zsh, sh, csh, tcsh, as well as some scripting languages such as perl."
+      }
+    ],
+    {
+      "p": [
+        "Installed software packages are divided into five categories: "
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "navstr": "Environment: modulefiles dedicated to prepare the environment, for example, get all necessary variables to use openmpi to compile or run programs"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "Tools: useful tools which can be used at any time (php, perl, ...)"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "Applications: High Performance Computers programs (GROMACS, ...)"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "Libraries: Those are tipycally loaded at a compilation time, they load into the environment the correct compiler and linker flags (FFTW, LAPACK, ...)"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "Compilers: Compiler suites available for the system (intel, gcc, ...)"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "Modules tool usage [#modules-tool-usage]": [
+    {
+      "p": [
+        "Modules can be invoked in two ways: by name alone or by name and version. Invoking them by name implies loading the default module version. This is usually the most recent version that has been tested to be stable (recommended) or the only version available. "
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "    % module load gnu8"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "p": [
+        "Invoking by version loads the version specified of the application. As of this writing, the previous command and the following one load the same module."
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "    % module load openmpi3/3.1.4"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "p": [
+        "The most important commands for modules are these:"
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "em": "module list"
+            },
+            {
+              "navstr": " shows all the loaded modules"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "em": "module avail"
+            },
+            {
+              "navstr": " shows all the modules the user is able to load"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "em": "module purge"
+            },
+            {
+              "navstr": " removes all the loaded modules"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "em": "module load \\<modulename >"
+            },
+            {
+              "navstr": "  loads the necessary environment variables for the selected modulefile (PATH, MANPATH, LD"
+            },
+            {
+              "navstr": ""
+            },
+            {
+              "navstr": "_"
+            },
+            {
+              "navstr": ""
+            },
+            {
+              "navstr": "LIBRARY"
+            },
+            {
+              "navstr": ""
+            },
+            {
+              "navstr": "_"
+            },
+            {
+              "navstr": ""
+            },
+            {
+              "navstr": "PATH...)"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "em": "module unload \\<modulename >"
+            },
+            {
+              "navstr": " removes all environment changes made by module load command"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "em": "module switch \\<oldmodule >  \\<newmodule >"
+            },
+            {
+              "navstr": " unloads the first module (oldmodule) and loads the second module (newmodule)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "p": [
+        "You can run \"module help\" any time to check the command's usage and options or check the module(1) manpage for further information."
+      ]
+    }
+  ],
+  "Module custom stack size [#module-custom-stack-size]": [
+    {
+      "p": [
+        "The stack size is 10 MB by default. You can check your stack size at any time using the command:"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "    % "
+        },
+        {
+          "span": "ulimit"
+        },
+        {
+          "span": " -s"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "p": [
+        "If by any chance this stack size doesn't fit your needs, you can add to your job script a command to have a custom set value after the module load commands. This way, you can have an appropiate stack size while using the compute nodes:"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "    % "
+        },
+        {
+          "span": "ulimit"
+        },
+        {
+          "span": " -Ss "
+        },
+        {
+          "span": "<"
+        },
+        {
+          "span": "new_size_in_KB"
+        },
+        {
+          "span": ">"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    }
+  ],
+  "Default Modules [#default-modules]": [
+    {
+      "p": [
+        "To improve your experience, a set of default modules is automatically loaded when you log into a cluster via SSH or connect using SCP or rsync. These modules provide a solid starting point for compiling your applications."
+      ]
+    },
+    {
+      "p": [
+        "If you prefer to prevent these modules from being loaded during login or when connecting via SCP or rsync, you can disable this behavior by running the following command on any of the login nodes of the machine:"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "touch"
+        },
+        {
+          "span": " "
+        },
+        {
+          "span": "${"
+        },
+        {
+          "span": "HOME"
+        },
+        {
+          "span": "}"
+        },
+        {
+          "span": "/.avoid_load_def_modules."
+        },
+        {
+          "span": "${BSC_MACHINE}"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    [
+      {
+        "navstr": "This command creates a file in your home directory with the name "
+      },
+      {
+        "code-inline": ".avoid_load_def_modules.hua"
+      },
+      {
+        "navstr": ". When you connect to a cluster, if this file is detected in your home directory, the default modules will not be loaded automatically."
+      }
+    ]
+  ],
+  "page_text": "Software Environment\n\nThis cluster has OpenHPC available for software management.\nAll the software and numerical libraries installed by Support at the cluster can be found at /apps/.\nThe software installed using OpenHPC can be found at /opt/ohpc/pub/.\nIf you need something that is not there please contact us to get it installed (see  <link>Getting Help[/supportkc/FAQ#howwhen-may-i-contact-support-team]</link> ).\n\nOpenHPC [#openhpc]\n\nOpenHPC provides an integrated and tested collection of software components that can be used on the compute cluster.\nTo use the software installed with OpenHPC the module \"openhpc\" needs to be loaded\n\n```\n module load openhpc \n\n```\n\nOpenHPC uses a module hierarchy strategy. Therefore, on the \"module available\" output is shown the modules that can be loaded with the modules already loaded. Once a compiler is loaded, the modules that depend on that compiler will appear on the \"module available\" output. After choosing an MPI implementation, the modules that depend on that compiler-MPI pairing will be available. If a compiler is swapped, then Lmod automatically unloads any modules that depend on the old compiler and reloads those modules that are dependent on the new compiler.\n\nCompilation for the architecture [#compilation-for-the-architecture]\n\nTo generate code that is optimized for the target architecture and supported features, you will have to use the corresponding compile flags.\nFor compilations of MPI applications an MPI installation needs to be loaded in your session as well. For example OpenMPI via  module load openmpi3/3.1.4\n\nC Compilers [#c-compilers]\n\nThe GCC provided by the system is version 4.8.5. For better support of new and old hardware features we have different versions that can be loaded via the provided modules.\nFor example in the Huawei cluster you can find  GCC 8.3.0 and GCC 11.2:\n\n```\n     module load gnu8/8.3.0 \n     module load gcc/11.2 \n\n```\n\nDistributed Memory Parallelism [#distributed-memory-parallelism]\n\nTo compile MPI programs it is recommended to use the following handy wrappers: mpicc, mpicxx for C and C++ source code.  You need to choose the Parallel environment first: module load openmpi3. These wrappers will include all the necessary libraries to build MPI applications without having to specify all the details by hand.\n\n```\n     % mpicc a.c -o a.exe \n     % mpicxx a.C -o a.exe  \n\n```\n\nShared Memory Parallelism [#shared-memory-parallelism]\n\nOpenMP  directives are fully supported by the GCC C and C++ compilers. To use it, the flag -fopenmp must be added to the compile line.\n\n```\n     % gcc -fopenmp -o exename filename.c \n     % g++ -fopenmp -o exename filename.C \n\n```\n\nFORTRAN Compilers [#fortran-compilers]\n\nIn the cluster you can find these compilers :\ngfortran -> GNU Compilers for FORTRAN\n\n```\n     %  man  gfortran \n\n```\n\nBy default, the compilers expect all FORTRAN source files to have\nthe extension \".f\", and all FORTRAN source files that require\npreprocessing to have the extension \".F\". The same applies to FORTRAN 90 source files with extensions \".f90\" and \".F90\".\n\nDistributed Memory Parallelism [#distributed-memory-parallelism-1]\n\nIn order to use MPI, again you can use the wrappers mpif77 or mpif90 depending on the source code type. You can always man mpif77 to see a detailed list of options to configure the wrappers, ie: change the default compiler.\n\n```\n     % mpif77 a.f -o a.exe \n\n```\n\nShared Memory Parallelism [#shared-memory-parallelism-1]\n\nOpenMP directives are fully supported by the GCC Fortran compiler when the option \"-fopenmp\" is set:\n\n```\n     % gfortran -fopenmp  \n\n```\n\nModules Environment [#modules-environment]\n\nThe Environment Modules package ( <link>http://modules.sourceforge.net/[http://modules.sourceforge.net/]</link> ) provides a dynamic modification of a user's environment via modulefiles. Each modulefile contains the information needed to configure the shell for an application or a compilation. Modules can be loaded and unloaded dynamically, in a clean fashion. All popular shells are supported, including bash, ksh, zsh, sh, csh, tcsh, as well as some scripting languages such as perl.\nInstalled software packages are divided into five categories: \n\n\t*  Environment: modulefiles dedicated to prepare the environment, for example, get all necessary variables to use openmpi to compile or run programs\n\t*  Tools: useful tools which can be used at any time (php, perl, ...)\n\t*  Applications: High Performance Computers programs (GROMACS, ...)\n\t*  Libraries: Those are tipycally loaded at a compilation time, they load into the environment the correct compiler and linker flags (FFTW, LAPACK, ...)\n\t*  Compilers: Compiler suites available for the system (intel, gcc, ...)\n\nModules tool usage [#modules-tool-usage]\n\nModules can be invoked in two ways: by name alone or by name and version. Invoking them by name implies loading the default module version. This is usually the most recent version that has been tested to be stable (recommended) or the only version available. \n\n```\n     % module load gnu8 \n\n```\n\nInvoking by version loads the version specified of the application. As of this writing, the previous command and the following one load the same module.\n\n```\n     % module load openmpi3/3.1.4 \n\n```\n\nThe most important commands for modules are these:\n\n\t*  module list shows all the loaded modules\n\t*  module avail shows all the modules the user is able to load\n\t*  module purge removes all the loaded modules\n\t*  module load \\<modulename >  loads the necessary environment variables for the selected modulefile (PATH, MANPATH, LD_LIBRARY_PATH...)\n\t*  module unload \\<modulename > removes all environment changes made by module load command\n\t*  module switch \\<oldmodule >  \\<newmodule > unloads the first module (oldmodule) and loads the second module (newmodule)\nYou can run \"module help\" any time to check the command's usage and options or check the module(1) manpage for further information.\n\nModule custom stack size [#module-custom-stack-size]\n\nThe stack size is 10 MB by default. You can check your stack size at any time using the command:\n\n```\n     %  ulimit  -s \n\n```\n\nIf by any chance this stack size doesn't fit your needs, you can add to your job script a command to have a custom set value after the module load commands. This way, you can have an appropiate stack size while using the compute nodes:\n\n```\n     %  ulimit  -Ss  < new_size_in_KB > \n\n```\n\nDefault Modules [#default-modules]\n\nTo improve your experience, a set of default modules is automatically loaded when you log into a cluster via SSH or connect using SCP or rsync. These modules provide a solid starting point for compiling your applications.\nIf you prefer to prevent these modules from being loaded during login or when connecting via SCP or rsync, you can disable this behavior by running the following command on any of the login nodes of the machine:\n\n```\n touch   ${ HOME } /.avoid_load_def_modules. ${BSC_MACHINE} \n\n```\n\nThis command creates a file in your home directory with the name   ``` .avoid_load_def_modules.hua ```  . When you connect to a cluster, if this file is detected in your home directory, the default modules will not be loaded automatically."
+}

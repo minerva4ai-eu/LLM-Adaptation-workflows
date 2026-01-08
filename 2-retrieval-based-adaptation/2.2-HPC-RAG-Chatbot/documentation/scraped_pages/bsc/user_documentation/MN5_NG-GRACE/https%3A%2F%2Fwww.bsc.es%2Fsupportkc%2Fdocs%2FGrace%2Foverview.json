@@ -1,0 +1,283 @@
+{
+  "NG-GRACE": [],
+  "System overview [#system-overview]": [
+    [
+      {
+        "em": "NG-GRACE"
+      },
+      {
+        "navstr": " is a high-performance computing (HPC) cluster that\nconsists of 408 nodes, each powered by NVIDIA's Grace CPU Superchip. This\nhigh-efficiency, ARM-based processor is specifically designed to meet the\ndemanding memory and processing needs of HPC and AI tasks. The system, developed by\nGIGABYTE, is housed in H263-V60-AAW1 servers, which have a 2U form factor. Each\nserver chassis contains four air-cooled, half-width nodes that are optimized for\nscientific and data-intensive applications."
+      }
+    ],
+    [
+      {
+        "navstr": "This setup provides a total of "
+      },
+      {
+        "em": "58,752 processor cores"
+      },
+      {
+        "navstr": " and "
+      },
+      {
+        "em": "33.8TB of main memory"
+      },
+      {
+        "navstr": ",\nas detailed in the table below:"
+      }
+    ],
+    {
+      "table": [
+        [
+          "Node type",
+          "Node count",
+          "Cores per node",
+          "Main memory per node"
+        ],
+        [
+          "Grace - General Purpose (GP)",
+          "408",
+          "144",
+          "240GB"
+        ]
+      ]
+    },
+    [
+      {
+        "em": "NG-GRACE nodes"
+      },
+      {
+        "navstr": " are primarily equipped with the following specifications:"
+      }
+    ],
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "navstr": "2x NVIDIA Grace 72C 3.1GHz"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "2x Die 120GB 4266MHz LPDDR5"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "800GB NVMe local storage"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "NVIDIA/Mellanox ConnectX-7 NDR200 InfiniBand ("
+            },
+            {
+              "em": "200Gb/s total bandwidth per node"
+            },
+            {
+              "navstr": ", OSFP, PCIe 5.0 x16)"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "Topology of a compute node [#topology-of-a-compute-node]": [
+    [
+      {
+        "navstr": "This is a high-level analysis of the "
+      },
+      {
+        "code-inline": "lstopo"
+      },
+      {
+        "navstr": " command output from a compute node with two\nNVIDIA Grace processors."
+      }
+    ],
+    {
+      "p": [
+        ""
+      ]
+    }
+  ],
+  "Node-Level Overview [#node-level-overview]": [
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "em": "Memory Configuration:"
+            },
+            {
+              "navstr": " The system has a total of 240GB, allocated across two NUMA nodes."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "em": "Processor Packages:"
+            },
+            {
+              "navstr": " The node comprises "
+            },
+            {
+              "em": "two sockets"
+            },
+            {
+              "navstr": " (Socket L#0 and Socket L#1).\nEach socket is associated with its own NUMA node and L3 cache."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "NUMA Nodes and Memory Distribution [#numa-nodes-and-memory-distribution]": [
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "em": "NUMA Node L#0:"
+            },
+            {
+              "navstr": " 120GB of memory."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "em": "NUMA Node L#1:"
+            },
+            {
+              "navstr": " 120GB of memory."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "Cache Hierarchy [#cache-hierarchy]": [
+    {
+      "p": [
+        "Each socket has a similar cache architecture:"
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "em": "L3 Cache:"
+            },
+            {
+              "navstr": " 114MB per socket."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "em": "L2 Cache:"
+            },
+            {
+              "navstr": " 1MB (1024KB) per core."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "em": "L1 Cache:"
+            },
+            {
+              "navstr": " Each core has two types of L1 cache:"
+            },
+            {
+              "sublist": [
+                "",
+                {
+                  "list": [
+                    {
+                      "li": [
+                        {
+                          "em": "L1d Cache (Data):"
+                        },
+                        {
+                          "navstr": " 64KB"
+                        }
+                      ]
+                    },
+                    {
+                      "li": [
+                        {
+                          "em": "L1i Cache (Instructions):"
+                        },
+                        {
+                          "navstr": " 64KB"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "Cores and Processing Units (PUs) [#cores-and-processing-units-pus]": [
+    [
+      {
+        "navstr": "Each socket contains "
+      },
+      {
+        "em": "72 cores"
+      },
+      {
+        "navstr": ", totaling "
+      },
+      {
+        "em": "144 cores"
+      },
+      {
+        "navstr": " across the two sockets. The cores are structured as follows:"
+      }
+    ],
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "navstr": "Each core has a dedicated L1 and L2 cache."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "Each core is represented by a Processing Unit (PU), designated by PU L#."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "Summary [#summary]": [
+    {
+      "p": [
+        "This setup indicates a high-performance system with ample L3 cache, large memory, and dual NVIDIA Grace processors, which collectively offer robust parallel processing capabilities for workloads requiring high memory bandwidth and multi-threading."
+      ]
+    }
+  ],
+  "page_text": "NG-GRACE\n\nSystem overview [#system-overview]\n\nNG-GRACE  is a high-performance computing (HPC) cluster that\nconsists of 408 nodes, each powered by NVIDIA's Grace CPU Superchip. This\nhigh-efficiency, ARM-based processor is specifically designed to meet the\ndemanding memory and processing needs of HPC and AI tasks. The system, developed by\nGIGABYTE, is housed in H263-V60-AAW1 servers, which have a 2U form factor. Each\nserver chassis contains four air-cooled, half-width nodes that are optimized for\nscientific and data-intensive applications.\nThis setup provides a total of  58,752 processor cores  and  33.8TB of main memory ,\nas detailed in the table below:\n\n<table>\n\tNode type | Node count | Cores per node | Main memory per node\n\tGrace - General Purpose (GP) | 408 | 144 | 240GB\n</table>\n\nNG-GRACE nodes  are primarily equipped with the following specifications:\n\n\t*  2x NVIDIA Grace 72C 3.1GHz\n\t*  2x Die 120GB 4266MHz LPDDR5\n\t*  800GB NVMe local storage\n\t*  NVIDIA/Mellanox ConnectX-7 NDR200 InfiniBand (200Gb/s total bandwidth per node, OSFP, PCIe 5.0 x16)\n\nTopology of a compute node [#topology-of-a-compute-node]\n\nThis is a high-level analysis of the   ``` lstopo ```   command output from a compute node with two\nNVIDIA Grace processors.\n\nNode-Level Overview [#node-level-overview]\n\n\t*  Memory Configuration: The system has a total of 240GB, allocated across two NUMA nodes.\n\t*  Processor Packages: The node comprises two sockets (Socket L#0 and Socket L#1).\nEach socket is associated with its own NUMA node and L3 cache.\n\nNUMA Nodes and Memory Distribution [#numa-nodes-and-memory-distribution]\n\n\t*  NUMA Node L#0: 120GB of memory.\n\t*  NUMA Node L#1: 120GB of memory.\n\nCache Hierarchy [#cache-hierarchy]\n\nEach socket has a similar cache architecture:\n\n\t*  L3 Cache: 114MB per socket.\n\t*  L2 Cache: 1MB (1024KB) per core.\n\t*  L1 Cache: Each core has two types of L1 cache:\n\t\t**  L1d Cache (Data):\t 64KB\n\t\t**  L1i Cache (Instructions):\t 64KB\n\nCores and Processing Units (PUs) [#cores-and-processing-units-pus]\n\nEach socket contains  72 cores , totaling  144 cores  across the two sockets. The cores are structured as follows:\n\n\t*  Each core has a dedicated L1 and L2 cache.\n\t*  Each core is represented by a Processing Unit (PU), designated by PU L#.\n\nSummary [#summary]\n\nThis setup indicates a high-performance system with ample L3 cache, large memory, and dual NVIDIA Grace processors, which collectively offer robust parallel processing capabilities for workloads requiring high memory bandwidth and multi-threading."
+}

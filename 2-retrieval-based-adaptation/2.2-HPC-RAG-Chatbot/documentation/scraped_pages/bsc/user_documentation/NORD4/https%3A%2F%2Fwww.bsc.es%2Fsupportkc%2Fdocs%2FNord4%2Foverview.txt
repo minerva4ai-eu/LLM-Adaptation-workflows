@@ -1,0 +1,28 @@
+Nord4
+
+System Overview [#system-overview]
+
+Nord4 is a supercomputer based on Intel Xeon Platinum processors from the Skylake generation, and a part of the old MareNostrum 4 cluster.
+It is a Lenovo system composed of SD530 Compute Racks, an Intel Omni-Path high performance network interconnect and running SuSE Linux Enterprise Server as operating system.
+This general-purpose block consists of 1 rack housing 72 nodes with a grand total of 3456 processor cores.
+Compute nodes are equipped with:
+
+	*  2 socket Intel Xeon Platinum 8160 CPU with 24 cores each @ 2.10GHz for a total of 48 cores per node
+	*  L1d 32K; L1i cache 32K; L2 cache 1024K; L3 cache 33792K
+	*  96 GB of main memory 1.880 GB/core, 12x 8GB 2667Mhz DIMM (216 nodes high memory, 10368 cores with 7.928 GB/core)
+	*  100 Gbit/s Intel Omni-Path HFI Silicon 100 Series PCI-E adapter
+	*  10 Gbit Ethernet
+	*  200 GB local SSD available as temporary storage during jobs ($TMPDIR=/scratch/tmp/[jobid])
+The processors support well-known vectorization instructions such as SSE, AVX up to  <link>AVX-512[https://software.intel.com/en-us/blogs/2013/avx-512-instructions]</link> .
+Remember that the BIOS and kernel reserves memory, so the actual total usable RAM that commands like "free" or "lstopo" report will be slighlty lower than 96GB (~94GB).
+
+Login Nodes [#login-nodes]
+
+You can connect to Nord4 using three public login nodes. Please note that only incoming connections are allowed in the whole cluster. The logins are:
+
+```
+ n4login1.bsc.es 
+ n4login2.bsc.es 
+ n4login3.bsc.es 
+
+```

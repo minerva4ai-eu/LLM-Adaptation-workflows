@@ -1,0 +1,889 @@
+{
+  "Running MPI apps on Singularity": [
+    [
+      {
+        "p": [
+          {
+            "navstr": "Running MPI programs in singularity is fairly simple, the only pre-requisite is that a version of MPI compatible with the host's is installed within the container. Doing this is easy, since you can stage an MPI installation in a Singularity definition file. Singularity supports both OpenMPI and MPICH; in the following example, based on the "
+          },
+          {
+            "link": "official documentation[https://docs.sylabs.io/guides/3.10/user-guide/mpi.html]"
+          },
+          {
+            "navstr": ", we will install OpenMPI 4.1.2 in a container:"
+          }
+        ]
+      },
+      {
+        "code-block": [
+          {
+            "span": "Bootstrap: "
+          },
+          {
+            "span": "docker"
+          },
+          {
+            "span": ""
+          },
+          {
+            "br": "\n"
+          },
+          {
+            "span": "From: ubuntu:18.04"
+          },
+          {
+            "br": "\n"
+          },
+          {
+            "span": ""
+          },
+          {
+            "br": "\n"
+          },
+          {
+            "span": "%files"
+          },
+          {
+            "br": "\n"
+          },
+          {
+            "span": "    mpitest.c /opt"
+          },
+          {
+            "br": "\n"
+          },
+          {
+            "span": ""
+          },
+          {
+            "br": "\n"
+          },
+          {
+            "span": "%environment"
+          },
+          {
+            "br": "\n"
+          },
+          {
+            "span": "    "
+          },
+          {
+            "span": "# Point to OPENMPI binaries, libraries man pages"
+          },
+          {
+            "span": ""
+          },
+          {
+            "br": "\n"
+          },
+          {
+            "span": "    "
+          },
+          {
+            "span": "export"
+          },
+          {
+            "span": " "
+          },
+          {
+            "span": "OPENMPI_DIR"
+          },
+          {
+            "span": "="
+          },
+          {
+            "span": "/opt/openmpi-4.1.2"
+          },
+          {
+            "br": "\n"
+          },
+          {
+            "span": "    "
+          },
+          {
+            "span": "export"
+          },
+          {
+            "span": " "
+          },
+          {
+            "span": "PATH"
+          },
+          {
+            "span": "="
+          },
+          {
+            "span": "\""
+          },
+          {
+            "span": "$OPENMPI_DIR"
+          },
+          {
+            "span": "/bin:"
+          },
+          {
+            "span": "$PATH"
+          },
+          {
+            "span": "\""
+          },
+          {
+            "span": ""
+          },
+          {
+            "br": "\n"
+          },
+          {
+            "span": "    "
+          },
+          {
+            "span": "export"
+          },
+          {
+            "span": " "
+          },
+          {
+            "span": "LD_LIBRARY_PATH"
+          },
+          {
+            "span": "="
+          },
+          {
+            "span": "\""
+          },
+          {
+            "span": "$OPENMPI_DIR"
+          },
+          {
+            "span": "/lib:"
+          },
+          {
+            "span": "$LD_LIBRARY_PATH"
+          },
+          {
+            "span": "\""
+          },
+          {
+            "span": ""
+          },
+          {
+            "br": "\n"
+          },
+          {
+            "span": "    "
+          },
+          {
+            "span": "export"
+          },
+          {
+            "span": " "
+          },
+          {
+            "span": "MANPATH"
+          },
+          {
+            "span": "="
+          },
+          {
+            "span": "$OPENMPI_DIR"
+          },
+          {
+            "span": "/share/man:"
+          },
+          {
+            "span": "$MANPATH"
+          },
+          {
+            "span": ""
+          },
+          {
+            "br": "\n"
+          },
+          {
+            "span": ""
+          },
+          {
+            "br": "\n"
+          },
+          {
+            "span": "%post"
+          },
+          {
+            "br": "\n"
+          },
+          {
+            "span": "    "
+          },
+          {
+            "span": "echo"
+          },
+          {
+            "span": " "
+          },
+          {
+            "span": "\"Installing required packages...\""
+          },
+          {
+            "span": ""
+          },
+          {
+            "br": "\n"
+          },
+          {
+            "span": "    "
+          },
+          {
+            "span": "export"
+          },
+          {
+            "span": " "
+          },
+          {
+            "span": "DEBIAN_FRONTEND"
+          },
+          {
+            "span": "="
+          },
+          {
+            "span": "noninteractive"
+          },
+          {
+            "br": "\n"
+          },
+          {
+            "span": "    "
+          },
+          {
+            "span": "apt-get"
+          },
+          {
+            "span": " update "
+          },
+          {
+            "span": "&&"
+          },
+          {
+            "span": " "
+          },
+          {
+            "span": "apt-get"
+          },
+          {
+            "span": " "
+          },
+          {
+            "span": "install"
+          },
+          {
+            "span": " -y "
+          },
+          {
+            "span": "wget"
+          },
+          {
+            "span": " "
+          },
+          {
+            "span": "git"
+          },
+          {
+            "span": " "
+          },
+          {
+            "span": "bash"
+          },
+          {
+            "span": " gcc gfortran g++ "
+          },
+          {
+            "span": "make"
+          },
+          {
+            "span": ""
+          },
+          {
+            "br": "\n"
+          },
+          {
+            "span": ""
+          },
+          {
+            "br": "\n"
+          },
+          {
+            "span": "    "
+          },
+          {
+            "span": "# Information about the version of OPENMPI to use"
+          },
+          {
+            "span": ""
+          },
+          {
+            "br": "\n"
+          },
+          {
+            "span": "    "
+          },
+          {
+            "span": "export"
+          },
+          {
+            "span": " "
+          },
+          {
+            "span": "OPENMPI_VERSION"
+          },
+          {
+            "span": "="
+          },
+          {
+            "span": "4.1"
+          },
+          {
+            "span": ".2"
+          },
+          {
+            "br": "\n"
+          },
+          {
+            "span": "    "
+          },
+          {
+            "span": "export"
+          },
+          {
+            "span": " "
+          },
+          {
+            "span": "OPENMPI_MINOR"
+          },
+          {
+            "span": "="
+          },
+          {
+            "span": "4.1"
+          },
+          {
+            "span": ""
+          },
+          {
+            "br": "\n"
+          },
+          {
+            "span": "    "
+          },
+          {
+            "span": "export"
+          },
+          {
+            "span": " "
+          },
+          {
+            "span": "OPENMPI_URL"
+          },
+          {
+            "span": "="
+          },
+          {
+            "span": "\"https://download.open-mpi.org/release/open-mpi/v"
+          },
+          {
+            "span": "$OPENMPI_MINOR"
+          },
+          {
+            "span": "/openmpi-"
+          },
+          {
+            "span": "$OPENMPI_VERSION"
+          },
+          {
+            "span": ".tar.gz\""
+          },
+          {
+            "span": ""
+          },
+          {
+            "br": "\n"
+          },
+          {
+            "span": "    "
+          },
+          {
+            "span": "export"
+          },
+          {
+            "span": " "
+          },
+          {
+            "span": "OPENMPI_DIR"
+          },
+          {
+            "span": "="
+          },
+          {
+            "span": "/opt/openmpi-"
+          },
+          {
+            "span": "$OPENMPI_VERSION"
+          },
+          {
+            "span": ""
+          },
+          {
+            "br": "\n"
+          },
+          {
+            "span": ""
+          },
+          {
+            "br": "\n"
+          },
+          {
+            "span": "    "
+          },
+          {
+            "span": "echo"
+          },
+          {
+            "span": " "
+          },
+          {
+            "span": "\"Installing OPENMPI...\""
+          },
+          {
+            "span": ""
+          },
+          {
+            "br": "\n"
+          },
+          {
+            "span": "    "
+          },
+          {
+            "span": "mkdir"
+          },
+          {
+            "span": " -p /tmp/openmpi"
+          },
+          {
+            "br": "\n"
+          },
+          {
+            "span": "    "
+          },
+          {
+            "span": "mkdir"
+          },
+          {
+            "span": " -p /opt"
+          },
+          {
+            "br": "\n"
+          },
+          {
+            "span": "    "
+          },
+          {
+            "span": "# Download"
+          },
+          {
+            "span": ""
+          },
+          {
+            "br": "\n"
+          },
+          {
+            "span": "    "
+          },
+          {
+            "span": "cd"
+          },
+          {
+            "span": " /tmp/openmpi "
+          },
+          {
+            "span": "&&"
+          },
+          {
+            "span": " "
+          },
+          {
+            "span": "wget"
+          },
+          {
+            "span": " -O openmpi-"
+          },
+          {
+            "span": "$OPENMPI_VERSION"
+          },
+          {
+            "span": ".tar.gz "
+          },
+          {
+            "span": "$OPENMPI_URL"
+          },
+          {
+            "span": " "
+          },
+          {
+            "span": "&&"
+          },
+          {
+            "span": " "
+          },
+          {
+            "span": "tar"
+          },
+          {
+            "span": " xzf openmpi-"
+          },
+          {
+            "span": "$OPENMPI_VERSION"
+          },
+          {
+            "span": ".tar.gz"
+          },
+          {
+            "br": "\n"
+          },
+          {
+            "span": "    "
+          },
+          {
+            "span": "# Compile and install"
+          },
+          {
+            "span": ""
+          },
+          {
+            "br": "\n"
+          },
+          {
+            "span": "    "
+          },
+          {
+            "span": "cd"
+          },
+          {
+            "span": " /tmp/openmpi/openmpi-"
+          },
+          {
+            "span": "$OPENMPI_VERSION"
+          },
+          {
+            "span": " "
+          },
+          {
+            "span": "&&"
+          },
+          {
+            "span": " ./configure --prefix"
+          },
+          {
+            "span": "="
+          },
+          {
+            "span": "$OPENMPI_DIR"
+          },
+          {
+            "span": " "
+          },
+          {
+            "span": "&&"
+          },
+          {
+            "span": " "
+          },
+          {
+            "span": "make"
+          },
+          {
+            "span": " "
+          },
+          {
+            "span": "install"
+          },
+          {
+            "span": ""
+          },
+          {
+            "br": "\n"
+          },
+          {
+            "span": ""
+          },
+          {
+            "br": "\n"
+          },
+          {
+            "span": "    "
+          },
+          {
+            "span": "# Set env variables so we can compile our application"
+          },
+          {
+            "span": ""
+          },
+          {
+            "br": "\n"
+          },
+          {
+            "span": "    "
+          },
+          {
+            "span": "export"
+          },
+          {
+            "span": " "
+          },
+          {
+            "span": "PATH"
+          },
+          {
+            "span": "="
+          },
+          {
+            "span": "$OPENMPI_DIR"
+          },
+          {
+            "span": "/bin:"
+          },
+          {
+            "span": "$PATH"
+          },
+          {
+            "span": ""
+          },
+          {
+            "br": "\n"
+          },
+          {
+            "span": "    "
+          },
+          {
+            "span": "export"
+          },
+          {
+            "span": " "
+          },
+          {
+            "span": "LD_LIBRARY_PATH"
+          },
+          {
+            "span": "="
+          },
+          {
+            "span": "$OPENMPI_DIR"
+          },
+          {
+            "span": "/lib:"
+          },
+          {
+            "span": "$LD_LIBRARY_PATH"
+          },
+          {
+            "span": ""
+          },
+          {
+            "br": "\n"
+          },
+          {
+            "span": ""
+          },
+          {
+            "br": "\n"
+          },
+          {
+            "span": "    "
+          },
+          {
+            "span": "echo"
+          },
+          {
+            "span": " "
+          },
+          {
+            "span": "\"Compiling the MPI application...\""
+          },
+          {
+            "span": ""
+          },
+          {
+            "br": "\n"
+          },
+          {
+            "span": "    "
+          },
+          {
+            "span": "cd"
+          },
+          {
+            "span": " /opt "
+          },
+          {
+            "span": "&&"
+          },
+          {
+            "span": " mpicc -o mpitest mpitest.c"
+          },
+          {
+            "br": "\n"
+          },
+          {
+            "span": ""
+          },
+          {
+            "br": "\n"
+          }
+        ]
+      },
+      {
+        "p": [
+          {
+            "navstr": "As you can see, the image is taken from the docker hub, and uses the Ubuntu 18.04 distribution.\nThis definition file has three separate sections, the first one being the "
+          },
+          {
+            "link": "%files[https://docs.sylabs.io/guides/3.10/user-guide/definition_files.html#files]"
+          },
+          {
+            "navstr": " section, which copies the specified file from the host system into the container's file system. Then the "
+          },
+          {
+            "link": "%environment[https://docs.sylabs.io/guides/3.10/user-guide/definition_files.html#environment]"
+          },
+          {
+            "navstr": " section, which sets environment variables at runtime, in this case it adds the corresponding paths to the MPI installation to the "
+          },
+          {
+            "em": "PATH"
+          },
+          {
+            "navstr": ", "
+          },
+          {
+            "em": "LD_LIBRARY_PATH"
+          },
+          {
+            "navstr": " and "
+          },
+          {
+            "em": "MANPATH"
+          },
+          {
+            "navstr": " variables. Finally the "
+          },
+          {
+            "link": "%post[https://docs.sylabs.io/guides/3.10/user-guide/definition_files.html#post]"
+          },
+          {
+            "navstr": " section, where most of the stuff is done, since it's where you usually install programs."
+          }
+        ]
+      },
+      {
+        "p": [
+          "The OpenMPI installation is a fairly straight-forward source code installation, you may see that a lot of environment variables are declared here, these help make the rest of the commands more generic, to facilitate a possible future installation using a different version, and will not be exported at runtime.\nThe rest of the installation consists on the usual steps: download and untar the source code, create a build directory, run the configure script and set the prefix to the desired directory, and finally run make install."
+        ]
+      },
+      {
+        "code-block": [
+          {
+            "span": "username@laptop$ "
+          },
+          {
+            "span": "sudo"
+          },
+          {
+            "span": " singularity build mpi-image1.sif mpi-image1.def"
+          },
+          {
+            "br": "\n"
+          }
+        ]
+      },
+      {
+        "p": [
+          "The singularity build command must be executed using root privileges, and may take a short while, but after the installation is done the final step will be to compile the provided program and voila! The image has been built."
+        ]
+      },
+      {
+        "p": [
+          "Now to actually run this container in an HPC cluster you should copy to the desired cluster, in this case Marenostrum 4:"
+        ]
+      },
+      {
+        "code-block": [
+          {
+            "span": "username@laptop$ "
+          },
+          {
+            "span": "scp"
+          },
+          {
+            "span": " mpi-image1.sif username@mn1.bsc.es:/desired/directory/"
+          },
+          {
+            "br": "\n"
+          }
+        ]
+      },
+      {
+        "p": [
+          "Now it's time to load the required modules. Any version of Singularity should do the job, so the lastest one installed works just fine. As for OpenMPI, it should, as mentioned before, be a version compatible with the one installed in the container. Since OpenMPI 4.1.2 is available, it will be the best choice:"
+        ]
+      },
+      {
+        "code-block": [
+          {
+            "span": "username@login1$ module load openmpi/4.1.2 singularity/3.7.3"
+          },
+          {
+            "br": "\n"
+          }
+        ]
+      },
+      {
+        "p": [
+          "Finally, it's time to run the container with the MPI application. Singularity uses the hybrid approach for MPI executions, meaning you should execute mpirun or the equivalent command to the singularity command, and then both MPI will work in tandem to instantiate the corresponding jobs. The final command should look something like this:"
+        ]
+      },
+      {
+        "code-block": [
+          {
+            "span": "username@login1$ mpirun -np "
+          },
+          {
+            "span": "4"
+          },
+          {
+            "span": " singularity "
+          },
+          {
+            "span": "exec"
+          },
+          {
+            "span": " mpi-image1.sif /opt/mpitest"
+          },
+          {
+            "br": "\n"
+          }
+        ]
+      },
+      {
+        "p": [
+          {
+            "navstr": "For more general information about Singularity don't forget to check the "
+          },
+          {
+            "link": "user guide[/supportkc/docs-utilities/singularity]"
+          },
+          {
+            "navstr": "."
+          }
+        ]
+      }
+    ]
+  ],
+  "page_text": "Running MPI apps on Singularity\n\nRunning MPI programs in singularity is fairly simple, the only pre-requisite is that a version of MPI compatible with the host's is installed within the container. Doing this is easy, since you can stage an MPI installation in a Singularity definition file. Singularity supports both OpenMPI and MPICH; in the following example, based on the <link>official documentation[https://docs.sylabs.io/guides/3.10/user-guide/mpi.html]</link>, we will install OpenMPI 4.1.2 in a container: \n```\n Bootstrap:  docker  \n From: ubuntu:18.04 \n  \n %files \n     mpitest.c /opt \n  \n %environment \n      # Point to OPENMPI binaries, libraries man pages  \n      export   OPENMPI_DIR = /opt/openmpi-4.1.2 \n      export   PATH = \" $OPENMPI_DIR /bin: $PATH \"  \n      export   LD_LIBRARY_PATH = \" $OPENMPI_DIR /lib: $LD_LIBRARY_PATH \"  \n      export   MANPATH = $OPENMPI_DIR /share/man: $MANPATH  \n  \n %post \n      echo   \"Installing required packages...\"  \n      export   DEBIAN_FRONTEND = noninteractive \n      apt-get  update  &&   apt-get   install  -y  wget   git   bash  gcc gfortran g++  make  \n  \n      # Information about the version of OPENMPI to use  \n      export   OPENMPI_VERSION = 4.1 .2 \n      export   OPENMPI_MINOR = 4.1  \n      export   OPENMPI_URL = \"https://download.open-mpi.org/release/open-mpi/v $OPENMPI_MINOR /openmpi- $OPENMPI_VERSION .tar.gz\"  \n      export   OPENMPI_DIR = /opt/openmpi- $OPENMPI_VERSION  \n  \n      echo   \"Installing OPENMPI...\"  \n      mkdir  -p /tmp/openmpi \n      mkdir  -p /opt \n      # Download  \n      cd  /tmp/openmpi  &&   wget  -O openmpi- $OPENMPI_VERSION .tar.gz  $OPENMPI_URL   &&   tar  xzf openmpi- $OPENMPI_VERSION .tar.gz \n      # Compile and install  \n      cd  /tmp/openmpi/openmpi- $OPENMPI_VERSION   &&  ./configure --prefix = $OPENMPI_DIR   &&   make   install  \n  \n      # Set env variables so we can compile our application  \n      export   PATH = $OPENMPI_DIR /bin: $PATH  \n      export   LD_LIBRARY_PATH = $OPENMPI_DIR /lib: $LD_LIBRARY_PATH  \n  \n      echo   \"Compiling the MPI application...\"  \n      cd  /opt  &&  mpicc -o mpitest mpitest.c \n  \n\n```\n As you can see, the image is taken from the docker hub, and uses the Ubuntu 18.04 distribution.\nThis definition file has three separate sections, the first one being the <link>%files[https://docs.sylabs.io/guides/3.10/user-guide/definition_files.html#files]</link> section, which copies the specified file from the host system into the container's file system. Then the <link>%environment[https://docs.sylabs.io/guides/3.10/user-guide/definition_files.html#environment]</link> section, which sets environment variables at runtime, in this case it adds the corresponding paths to the MPI installation to the PATH, LD_LIBRARY_PATH and MANPATH variables. Finally the <link>%post[https://docs.sylabs.io/guides/3.10/user-guide/definition_files.html#post]</link> section, where most of the stuff is done, since it's where you usually install programs. The OpenMPI installation is a fairly straight-forward source code installation, you may see that a lot of environment variables are declared here, these help make the rest of the commands more generic, to facilitate a possible future installation using a different version, and will not be exported at runtime.\nThe rest of the installation consists on the usual steps: download and untar the source code, create a build directory, run the configure script and set the prefix to the desired directory, and finally run make install. \n```\n username@laptop$  sudo  singularity build mpi-image1.sif mpi-image1.def \n\n```\n The singularity build command must be executed using root privileges, and may take a short while, but after the installation is done the final step will be to compile the provided program and voila! The image has been built. Now to actually run this container in an HPC cluster you should copy to the desired cluster, in this case Marenostrum 4: \n```\n username@laptop$  scp  mpi-image1.sif username@mn1.bsc.es:/desired/directory/ \n\n```\n Now it's time to load the required modules. Any version of Singularity should do the job, so the lastest one installed works just fine. As for OpenMPI, it should, as mentioned before, be a version compatible with the one installed in the container. Since OpenMPI 4.1.2 is available, it will be the best choice: \n```\n username@login1$ module load openmpi/4.1.2 singularity/3.7.3 \n\n```\n Finally, it's time to run the container with the MPI application. Singularity uses the hybrid approach for MPI executions, meaning you should execute mpirun or the equivalent command to the singularity command, and then both MPI will work in tandem to instantiate the corresponding jobs. The final command should look something like this: \n```\n username@login1$ mpirun -np  4  singularity  exec  mpi-image1.sif /opt/mpitest \n\n```\n For more general information about Singularity don't forget to check the <link>user guide[/supportkc/docs-utilities/singularity]</link>."
+}

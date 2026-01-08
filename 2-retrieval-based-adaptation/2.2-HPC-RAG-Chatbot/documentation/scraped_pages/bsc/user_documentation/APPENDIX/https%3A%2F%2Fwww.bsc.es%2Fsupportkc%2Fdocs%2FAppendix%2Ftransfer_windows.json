@@ -1,0 +1,185 @@
+{
+  "Transferring files on Windows": [],
+  "Transferring files on Windows [#transferring-files-on-windows]": [
+    [
+      {
+        "navstr": "To transfer files to or from the cluster you need a secure FTP (SFTP) o\nsecure copy (SCP) client. There are several different clients, but as\npreviously mentioned, we recommend using the Putty clients for\ntransferring files: "
+      },
+      {
+        "em": "psftp"
+      },
+      {
+        "navstr": " and "
+      },
+      {
+        "em": "pscp"
+      },
+      {
+        "navstr": ".\nYou can find them at the same web page as PuTTY\n("
+      },
+      {
+        "link": "http://www.putty.org[http://www.putty.org/]"
+      },
+      {
+        "navstr": "), you just have to go\nto the download page for PuTTY and you will see them in the \"alternative\nbinary files\" section of the page. They will most likely be included in\nthe general PuTTY installer too."
+      }
+    ],
+    {
+      "p": [
+        "Some other possible tools for users requiring graphical file\ntransfers could be:"
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "navstr": "WinSCP: Freeware SCP and SFTP client for Windows ("
+            },
+            {
+              "link": "http://www.winscp.net[http://www.winscp.net]"
+            },
+            {
+              "navstr": ")"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "Solar-PuTTY: Free alternative to PuTTY that also has graphical interfaces for SCP/SFTP. ("
+            },
+            {
+              "link": "https://www.solarwinds.com/free-tools/solar-putty[https://www.solarwinds.com/free-tools/solar-putty]"
+            },
+            {
+              "navstr": ")"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "Using PSFTP [#using-psftp]": [
+    {
+      "p": [
+        "You will need a command window to execute psftp (press start\nbutton, click run and type cmd). The program first asks for the machine\nname (transfer3.bsc.es for example), and then for the username and password. Once you\nare connected, it's like a Unix command line."
+      ]
+    },
+    [
+      {
+        "navstr": "With command "
+      },
+      {
+        "em": "help"
+      },
+      {
+        "navstr": " you will obtain a list of\nall possible commands. But the most useful are:"
+      }
+    ],
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "navstr": "get file"
+            },
+            {
+              "navstr": ""
+            },
+            {
+              "navstr": "_"
+            },
+            {
+              "navstr": ""
+            },
+            {
+              "navstr": "name : To transfer from the cluster to your local machine."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "put file"
+            },
+            {
+              "navstr": ""
+            },
+            {
+              "navstr": "_"
+            },
+            {
+              "navstr": ""
+            },
+            {
+              "navstr": "name : To transfer a file from your local machine to the cluster."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "cd directory : To change remote working directory."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "dir : To list contents of a remote directory."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "lcd directory : To change local working directory."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "!dir : To list contents of a local directory."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "p": [
+        "You will be able to copy files from your local machine to the cluster,\nand from the cluster to your local machine. The syntax is the same that cp\ncommand except that for remote files you need to specify the remote\nmachine:"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "Copy a file from the cluster:"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "> pscp.exe username@transfer3.bsc.es:remote_file local_file"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "Copy a file to the cluster:"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "> pscp.exe local_file username@transfer3.bsc.es:remote_file"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    }
+  ],
+  "page_text": "Transferring files on Windows\n\nTransferring files on Windows [#transferring-files-on-windows]\n\nTo transfer files to or from the cluster you need a secure FTP (SFTP) o\nsecure copy (SCP) client. There are several different clients, but as\npreviously mentioned, we recommend using the Putty clients for\ntransferring files:  psftp  and  pscp .\nYou can find them at the same web page as PuTTY\n( <link>http://www.putty.org[http://www.putty.org/]</link> ), you just have to go\nto the download page for PuTTY and you will see them in the \"alternative\nbinary files\" section of the page. They will most likely be included in\nthe general PuTTY installer too.\nSome other possible tools for users requiring graphical file\ntransfers could be:\n\n\t*  WinSCP: Freeware SCP and SFTP client for Windows (<link>http://www.winscp.net[http://www.winscp.net]</link>)\n\t*  Solar-PuTTY: Free alternative to PuTTY that also has graphical interfaces for SCP/SFTP. (<link>https://www.solarwinds.com/free-tools/solar-putty[https://www.solarwinds.com/free-tools/solar-putty]</link>)\n\nUsing PSFTP [#using-psftp]\n\nYou will need a command window to execute psftp (press start\nbutton, click run and type cmd). The program first asks for the machine\nname (transfer3.bsc.es for example), and then for the username and password. Once you\nare connected, it's like a Unix command line.\nWith command  help  you will obtain a list of\nall possible commands. But the most useful are:\n\n\t*  get file_name : To transfer from the cluster to your local machine.\n\t*  put file_name : To transfer a file from your local machine to the cluster.\n\t*  cd directory : To change remote working directory.\n\t*  dir : To list contents of a remote directory.\n\t*  lcd directory : To change local working directory.\n\t*  !dir : To list contents of a local directory.\nYou will be able to copy files from your local machine to the cluster,\nand from the cluster to your local machine. The syntax is the same that cp\ncommand except that for remote files you need to specify the remote\nmachine:\n\n```\n Copy a file from the cluster: \n > pscp.exe username@transfer3.bsc.es:remote_file local_file \n Copy a file to the cluster: \n > pscp.exe local_file username@transfer3.bsc.es:remote_file \n\n```"
+}

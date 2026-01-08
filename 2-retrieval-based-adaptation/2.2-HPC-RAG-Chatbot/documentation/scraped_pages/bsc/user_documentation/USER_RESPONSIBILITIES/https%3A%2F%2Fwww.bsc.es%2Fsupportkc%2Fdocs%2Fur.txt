@@ -1,0 +1,9 @@
+User Responsibilities
+
+Before getting access to your account,  both you and your responsible  have to sign the User Responsibilities document, otherwise, your account won't be processed. To do this you should carry out the following steps:
+
+	*  You should log in at the portal with your email and password associated with your account (HPC Portal, HPC Accounts, User Portal): <link>https://hpcportal.bsc.es/[https://hpcportal.bsc.es/]</link>. Bear in mind that this account is separated from your LDAP account (BSC email, etc) and HPC account (Machine access).
+info In case of a first access or forgotten password, you can reset it from the following link: https://hpcportal.bsc.es/recover-password
+
+	*  Access the following link within the email that support has sent you and read/accept the terms and conditions.
+caution If you are a RES user, to perform the above steps follow the links in the RES Intranet Area: <link>Log in[https://www.bsc.es/res-intranet/]</link> and <link>Recover Password[https://www.bsc.es/res-intranet/recover-password]</link>

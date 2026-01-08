@@ -1,0 +1,545 @@
+{
+  "File Systems": [
+    [
+      {
+        "div": [
+          {
+            "span": ""
+          },
+          {
+            "navstr": "caution"
+          }
+        ]
+      },
+      {
+        "div": [
+          {
+            "p": [
+              {
+                "navstr": "It is your responsibility as a user of our facilities to backup all your critical data. "
+              },
+              {
+                "em": "We only guarantee a daily backup of user data under /gpfs/home. Any other backup should only be done exceptionally under demand of the interested user."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    {
+      "p": [
+        "Each user has several areas of disk space for storing files. These areas may have size or time limits, please read carefully all this section to know about the policy of usage of each of these filesystems. There are 5 different types of storage available in the cluster:"
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "code-inline": "All-flash:"
+            },
+            {
+              "navstr": " mounted on "
+            },
+            {
+              "em": "/local"
+            },
+            {
+              "navstr": " is a shared filesystem which offers the best performance and it is accessible from all nodes"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "code-inline": "GPFS filesystem:"
+            },
+            {
+              "navstr": " GPFS is a distributed networked filesystem which has two partitions in this machine gpfs_home and gpfs_projects. Both can be accessed from login nodes and Data Transfer Machine but only gpfs_home is mounted on computing nodes too."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "code-inline": "S3 Storage:"
+            },
+            {
+              "navstr": " An extra filesystem accessible from login node to store data objects"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "code-inline": "Local drive:"
+            },
+            {
+              "navstr": " Every node has an internal drive"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "code-inline": "Root filesystem:"
+            },
+            {
+              "navstr": " Is the filesystem where the operating system resides"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "Shared Filesystems [#shared-filesystems]": [
+    [
+      {
+        "navstr": "On Huawei cluster we have 2 filesystems shared between all nodes: "
+      },
+      {
+        "em": "All-flash"
+      },
+      {
+        "navstr": " and "
+      },
+      {
+        "em": "GPFS"
+      },
+      {
+        "navstr": ". The "
+      },
+      {
+        "em": "All-flash"
+      },
+      {
+        "navstr": " filesystem consists on an OceanStore Dorado 5000 V6 with 39TB of total capacity over NVMe disks. It is mounted on "
+      },
+      {
+        "em": "/local"
+      },
+      {
+        "navstr": ". Besides, the IBM General Parallel File System (GPFS) is a high-performance shared-disk file system providing fast, reliable data access from all nodes of the cluster to a global filesystem."
+      }
+    ],
+    {
+      "p": [
+        "The following mounting points are used in the cluster:"
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "p": [
+                {
+                  "code-inline": "/local"
+                },
+                {
+                  "navstr": ": Mounts this Huawei exclusive filesystem with a 100G link, which offers the best performance for your jobs on the cluster. Every user has their own space in the path "
+                },
+                {
+                  "em": "/local/ < unixgroup > / < username >"
+                },
+                {
+                  "navstr": ". It is suggested to move/copy your data files here in order to perform your executions and use it as a working directory. "
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                {
+                  "code-inline": "/apps"
+                },
+                {
+                  "navstr": ": Over this filesystem will reside the applications and libraries that have already been installed on the machine. Take a look at the directories to know the applications available for general use."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                {
+                  "code-inline": "/home"
+                },
+                {
+                  "navstr": ": This filesystem has the home directories of all the users, and when you log in you start in your home directory by default. Every user will have their own home directory to store own developed sources and their personal data. A default quota will be enforced on all users to limit the amount of data stored there. Also, it is highly discouraged to run jobs from this filesystem. Please run your jobs on your groups /local instead."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                {
+                  "code-inline": "/gpfs/projects"
+                },
+                {
+                  "navstr": ": In addition to the home directory, there is a directory in /gpfs/projects for each group of users. For instance, the group bsc01 will have a /gpfs/projects/bsc01 directory ready to use. This space is intended to store data that needs to be shared between the users of the same group or project. A quota per group will be enforced depending on the space assigned by Access Committee. It is the projects manager responsibility to determine and coordinate the better use of this space, and how it is distributed or shared between their users. This filesystem is mounted on computing nodes but using a 10G link shared between the rest of GPFS filesystems, so it is highly recommended to transfer your data and launch your jobs from "
+                },
+                {
+                  "em": "/local/ < unixgroup > / < username >"
+                },
+                {
+                  "navstr": " in order to get a better performance."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                {
+                  "code-inline": "/gpfs/scratch"
+                },
+                {
+                  "navstr": ": In addition to the home directory and projects, there is a directory in /gpfs/scratch for each user. A quota per group will be enforced depending on the space assigned. This filesystem is mounted on computing nodes but using a 10G link shared between the rest of GPFS filesystems, so it is highly recommended to transfer your data and launch your jobs from "
+                },
+                {
+                  "em": "/local/ < unixgroup > / < username >"
+                },
+                {
+                  "navstr": " in order to get a better performance."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "S3 Storage [#s3-storage]": [
+    [
+      {
+        "navstr": "Storage node exclusive for Huawei cluster which consists on a OceanStore 100D P110 with 154TB of total capacity.  Under the hood, it has 36 SATA disks of 7.277TB for data storage and 6 NVMe of 1.455TB for metadata. Here you can create your own space (aka bucket) and upload/download files (aka objects). For the first access you need to request the credentials t to "
+      },
+      {
+        "em": "support@bsc.es"
+      },
+      {
+        "navstr": " and configure as follows:"
+      }
+    ],
+    {
+      "code-block": [
+        {
+          "span": "  $ aws configure"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "  AWS Access Key ID "
+        },
+        {
+          "span": "["
+        },
+        {
+          "span": "None"
+        },
+        {
+          "span": "]"
+        },
+        {
+          "span": ": BE900FAC20E29D230B "
+        },
+        {
+          "span": "#Access Certificate Provided"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "  AWS Secret Access Key "
+        },
+        {
+          "span": "["
+        },
+        {
+          "span": "None"
+        },
+        {
+          "span": "]"
+        },
+        {
+          "span": ": kock7ORh4d4gt/R127Tx1afWbuYGAjeSywJca1  "
+        },
+        {
+          "span": "#Security Certificate Provided"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "  Default region name "
+        },
+        {
+          "span": "["
+        },
+        {
+          "span": "None"
+        },
+        {
+          "span": "]"
+        },
+        {
+          "span": ": "
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "  Default output "
+        },
+        {
+          "span": "format"
+        },
+        {
+          "span": " "
+        },
+        {
+          "span": "["
+        },
+        {
+          "span": "None"
+        },
+        {
+          "span": "]"
+        },
+        {
+          "span": ": json"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "p": [
+        "Once configured, you can load the following module with a pre-defined function which ease its usage:"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "  module load s3"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "p": [
+        "And those are the funcions for using this storage node:"
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "code-inline": "s3_bucket-create <bucket-name>"
+            },
+            {
+              "navstr": ": creates a new bucket with name "
+            },
+            {
+              "em": "<bucket-name >"
+            },
+            {
+              "navstr": " for storing files (aka objects)."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "code-inline": "s3_bucket-delete <bucket-name>"
+            },
+            {
+              "navstr": ": deletes the backed "
+            },
+            {
+              "em": "<bucket-name >"
+            },
+            {
+              "navstr": " and all objects it could contain."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "code-inline": "s3_bucket-list"
+            },
+            {
+              "navstr": ": displays the list of buckets created."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "code-inline": "s3_file-put <bucket-name> <file-name>"
+            },
+            {
+              "navstr": ": stores the file "
+            },
+            {
+              "em": "<file-name >"
+            },
+            {
+              "navstr": " into the bucket "
+            },
+            {
+              "em": "<bucket-name >"
+            },
+            {
+              "navstr": "."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "code-inline": "s3_file-get <bucket-name> <file-name>"
+            },
+            {
+              "navstr": ": retrieves the file "
+            },
+            {
+              "em": "<file-name >"
+            },
+            {
+              "navstr": " from the bucket "
+            },
+            {
+              "em": "<bucket-name >"
+            },
+            {
+              "navstr": ". "
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "code-inline": "s3_file-list <bucket-name>"
+            },
+            {
+              "navstr": ": displays the list of files stored on the bucket "
+            },
+            {
+              "em": "<bucket-name >"
+            },
+            {
+              "navstr": "."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "code-inline": "s3_file-delete <bucket-name> <file-name>"
+            },
+            {
+              "navstr": ": deletes the file "
+            },
+            {
+              "em": "<file-name >"
+            },
+            {
+              "navstr": " from the bucket "
+            },
+            {
+              "em": "<bucket-name >"
+            },
+            {
+              "navstr": "."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "Local Drive [#local-drive]": [
+    {
+      "p": [
+        "Every node has a local (or several) drive that can be used as a local scratch space to store temporary files during executions of one of your jobs. This space is mounted over /scratch/tmp/$JOBID directory and pointed out by $TMPDIR environment variable. If the node also has NVMe drives available, that extra space can be accessed through the path pointed by the $NVMEDIR variable (/nvme)."
+      ]
+    },
+    {
+      "p": [
+        "The amount of space within the /scratch filesystem depends on which node you are using. Here are the specifications for each type of node:"
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "navstr": "General purpose node: SAS 10K with 225GB available."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "AI Training node: SSD with 840GB and 3 NVMe drives with 11TB in total."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "AI Inference node: SSD with 840GB."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "p": [
+        "All data stored in these local drives at the compute nodes will not be available from the login nodes. You should use the directory referred to by $TMPDIR (or $NVMEDIR if it applies) to save your temporary files during job executions. This directory will automatically be cleaned after the job finishes."
+      ]
+    }
+  ],
+  "Root Filesystem [#root-filesystem]": [
+    {
+      "p": [
+        "The root file system, where the operating system is stored has its own partition. "
+      ]
+    },
+    [
+      {
+        "navstr": "There is a separate partition of the local drive mounted on /tmp that can be used for storing user data\nas you can read in "
+      },
+      {
+        "link": "Local Drive[#local-drive]"
+      },
+      {
+        "navstr": "."
+      }
+    ]
+  ],
+  "page_text": "File Systems\n\ncaution It is your responsibility as a user of our facilities to backup all your critical data. We only guarantee a daily backup of user data under /gpfs/home. Any other backup should only be done exceptionally under demand of the interested user.\nEach user has several areas of disk space for storing files. These areas may have size or time limits, please read carefully all this section to know about the policy of usage of each of these filesystems. There are 5 different types of storage available in the cluster:\n\n\t*  ``` All-flash: ```  mounted on /local is a shared filesystem which offers the best performance and it is accessible from all nodes\n\t*  ``` GPFS filesystem: ```  GPFS is a distributed networked filesystem which has two partitions in this machine gpfs_home and gpfs_projects. Both can be accessed from login nodes and Data Transfer Machine but only gpfs_home is mounted on computing nodes too.\n\t*  ``` S3 Storage: ```  An extra filesystem accessible from login node to store data objects\n\t*  ``` Local drive: ```  Every node has an internal drive\n\t*  ``` Root filesystem: ```  Is the filesystem where the operating system resides\n\nShared Filesystems [#shared-filesystems]\n\nOn Huawei cluster we have 2 filesystems shared between all nodes:  All-flash  and  GPFS . The  All-flash  filesystem consists on an OceanStore Dorado 5000 V6 with 39TB of total capacity over NVMe disks. It is mounted on  /local . Besides, the IBM General Parallel File System (GPFS) is a high-performance shared-disk file system providing fast, reliable data access from all nodes of the cluster to a global filesystem.\nThe following mounting points are used in the cluster:\n\n\t*  ``` /local ``` : Mounts this Huawei exclusive filesystem with a 100G link, which offers the best performance for your jobs on the cluster. Every user has their own space in the path /local/ < unixgroup > / < username >. It is suggested to move/copy your data files here in order to perform your executions and use it as a working directory.\n\t*  ``` /apps ``` : Over this filesystem will reside the applications and libraries that have already been installed on the machine. Take a look at the directories to know the applications available for general use.\n\t*  ``` /home ``` : This filesystem has the home directories of all the users, and when you log in you start in your home directory by default. Every user will have their own home directory to store own developed sources and their personal data. A default quota will be enforced on all users to limit the amount of data stored there. Also, it is highly discouraged to run jobs from this filesystem. Please run your jobs on your groups /local instead.\n\t*  ``` /gpfs/projects ``` : In addition to the home directory, there is a directory in /gpfs/projects for each group of users. For instance, the group bsc01 will have a /gpfs/projects/bsc01 directory ready to use. This space is intended to store data that needs to be shared between the users of the same group or project. A quota per group will be enforced depending on the space assigned by Access Committee. It is the projects manager responsibility to determine and coordinate the better use of this space, and how it is distributed or shared between their users. This filesystem is mounted on computing nodes but using a 10G link shared between the rest of GPFS filesystems, so it is highly recommended to transfer your data and launch your jobs from /local/ < unixgroup > / < username > in order to get a better performance.\n\t*  ``` /gpfs/scratch ``` : In addition to the home directory and projects, there is a directory in /gpfs/scratch for each user. A quota per group will be enforced depending on the space assigned. This filesystem is mounted on computing nodes but using a 10G link shared between the rest of GPFS filesystems, so it is highly recommended to transfer your data and launch your jobs from /local/ < unixgroup > / < username > in order to get a better performance.\n\nS3 Storage [#s3-storage]\n\nStorage node exclusive for Huawei cluster which consists on a OceanStore 100D P110 with 154TB of total capacity.  Under the hood, it has 36 SATA disks of 7.277TB for data storage and 6 NVMe of 1.455TB for metadata. Here you can create your own space (aka bucket) and upload/download files (aka objects). For the first access you need to request the credentials t to  support@bsc.es  and configure as follows:\n\n```\n   $ aws configure \n   AWS Access Key ID  [ None ] : BE900FAC20E29D230B  #Access Certificate Provided  \n   AWS Secret Access Key  [ None ] : kock7ORh4d4gt/R127Tx1afWbuYGAjeSywJca1   #Security Certificate Provided  \n   Default region name  [ None ] :  \n   Default output  format   [ None ] : json \n\n```\n\nOnce configured, you can load the following module with a pre-defined function which ease its usage:\n\n```\n   module load s3 \n\n```\n\nAnd those are the funcions for using this storage node:\n\n\t*  ``` s3_bucket-create <bucket-name> ``` : creates a new bucket with name <bucket-name > for storing files (aka objects).\n\t*  ``` s3_bucket-delete <bucket-name> ``` : deletes the backed <bucket-name > and all objects it could contain.\n\t*  ``` s3_bucket-list ``` : displays the list of buckets created.\n\t*  ``` s3_file-put <bucket-name> <file-name> ``` : stores the file <file-name > into the bucket <bucket-name >.\n\t*  ``` s3_file-get <bucket-name> <file-name> ``` : retrieves the file <file-name > from the bucket <bucket-name >.\n\t*  ``` s3_file-list <bucket-name> ``` : displays the list of files stored on the bucket <bucket-name >.\n\t*  ``` s3_file-delete <bucket-name> <file-name> ``` : deletes the file <file-name > from the bucket <bucket-name >.\n\nLocal Drive [#local-drive]\n\nEvery node has a local (or several) drive that can be used as a local scratch space to store temporary files during executions of one of your jobs. This space is mounted over /scratch/tmp/$JOBID directory and pointed out by $TMPDIR environment variable. If the node also has NVMe drives available, that extra space can be accessed through the path pointed by the $NVMEDIR variable (/nvme).\nThe amount of space within the /scratch filesystem depends on which node you are using. Here are the specifications for each type of node:\n\n\t*  General purpose node: SAS 10K with 225GB available.\n\t*  AI Training node: SSD with 840GB and 3 NVMe drives with 11TB in total.\n\t*  AI Inference node: SSD with 840GB.\nAll data stored in these local drives at the compute nodes will not be available from the login nodes. You should use the directory referred to by $TMPDIR (or $NVMEDIR if it applies) to save your temporary files during job executions. This directory will automatically be cleaned after the job finishes.\n\nRoot Filesystem [#root-filesystem]\n\nThe root file system, where the operating system is stored has its own partition. \nThere is a separate partition of the local drive mounted on /tmp that can be used for storing user data\nas you can read in  <link>Local Drive[#local-drive]</link> ."
+}

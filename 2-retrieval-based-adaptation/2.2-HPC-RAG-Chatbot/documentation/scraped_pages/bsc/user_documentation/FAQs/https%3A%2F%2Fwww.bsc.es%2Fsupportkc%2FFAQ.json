@@ -1,0 +1,1317 @@
+{
+  "Frequently Asked Questions": [
+    {
+      "div": [
+        {
+          "list": [
+            {
+              "li": [
+                {
+                  "link": "General[#general]"
+                },
+                {
+                  "sublist": [
+                    "",
+                    {
+                      "list": [
+                        {
+                          "li": [
+                            {
+                              "link": "Backup Policy[#backup-policy]"
+                            }
+                          ]
+                        },
+                        {
+                          "li": [
+                            {
+                              "link": "Which filesystems do I have available? What is the intended usage?[#which-filesystems-do-i-have-available-what-is-the-intended-usage]"
+                            }
+                          ]
+                        },
+                        {
+                          "li": [
+                            {
+                              "link": "How can I check how much free disk have I available? What is a quota?[#how-can-i-check-how-much-free-disk-have-i-available-what-is-a-quota]"
+                            }
+                          ]
+                        },
+                        {
+                          "li": [
+                            {
+                              "link": "Why can't I login into HPC|Portal?[#why-cant-i-login-into-hpcportal]"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "li": [
+                {
+                  "link": "Connections[#connections]"
+                },
+                {
+                  "sublist": [
+                    "",
+                    {
+                      "list": [
+                        {
+                          "li": [
+                            {
+                              "link": "Why can't I connect/download/update... from logins to ...?[#why-cant-i-connectdownloadupdate-from-logins-to-]"
+                            }
+                          ]
+                        },
+                        {
+                          "li": [
+                            {
+                              "link": "Why is my SSH Key not working?[#why-is-my-ssh-key-not-working]"
+                            }
+                          ]
+                        },
+                        {
+                          "li": [
+                            {
+                              "link": "How can I open a GUI in the logins?[#how-can-i-open-a-gui-in-the-logins]"
+                            }
+                          ]
+                        },
+                        {
+                          "li": [
+                            {
+                              "link": "ERROR: \"/usr/bin/manpath: can't set the locale; make sure $LC_* and $LANG are correct\" or \"cannot set LC_CTYPE locale\"[#error-usrbinmanpath-cant-set-the-locale-make-sure-lc_-and-lang-are-correct-or-cannot-set-lc_ctype-locale]"
+                            }
+                          ]
+                        },
+                        {
+                          "li": [
+                            {
+                              "link": "What is this \"connect to host XXX.bsc.es port 22: Connection refused\" error?[#what-is-this-connect-to-host-xxxbsces-port-22-connection-refused-error]"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "li": [
+                {
+                  "link": "Data sharing and deletion[#data-sharing-and-deletion]"
+                },
+                {
+                  "sublist": [
+                    "",
+                    {
+                      "list": [
+                        {
+                          "li": [
+                            {
+                              "link": "If you want to share a folder with a user of your same group[#if-you-want-to-share-a-folder-with-a-user-of-your-same-group]"
+                            }
+                          ]
+                        },
+                        {
+                          "li": [
+                            {
+                              "link": "If you want to share a folder with a user of a different group[#if-you-want-to-share-a-folder-with-a-user-of-a-different-group]"
+                            }
+                          ]
+                        },
+                        {
+                          "li": [
+                            {
+                              "link": "If you want to share a folder with a different group but it is composed by the same people[#if-you-want-to-share-a-folder-with-a-different-group-but-it-is-composed-by-the-same-people]"
+                            }
+                          ]
+                        },
+                        {
+                          "li": [
+                            {
+                              "link": "You need the data from someone who no longer works at BSC, or from yourself with another account[#you-need-the-data-from-someone-who-no-longer-works-at-bsc-or-from-yourself-with-another-account]"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "li": [
+                {
+                  "link": "Executions[#executions]"
+                },
+                {
+                  "sublist": [
+                    "",
+                    {
+                      "list": [
+                        {
+                          "li": [
+                            {
+                              "link": "I am preparing a pipeline and I want to quickly test job sbmission/job environment.[#i-am-preparing-a-pipeline-and-i-want-to-quickly-test-job-sbmissionjob-environment]"
+                            }
+                          ]
+                        },
+                        {
+                          "li": [
+                            {
+                              "link": "I was copying data/compiling/executing something in the login and the process was killed. Why?[#i-was-copying-datacompilingexecuting-something-in-the-login-and-the-process-was-killed-why]"
+                            }
+                          ]
+                        },
+                        {
+                          "li": [
+                            {
+                              "link": "My job failed and I see a message like \"OOM Killed...\" in the logs. What is this?[#my-job-failed-and-i-see-a-message-like-oom-killed-in-the-logs-what-is-this]"
+                            }
+                          ]
+                        },
+                        {
+                          "li": [
+                            {
+                              "link": "My job has been waiting for a long time. How can I check when it will be executed?[#my-job-has-been-waiting-for-a-long-time-how-can-i-check-when-it-will-be-executed]"
+                            }
+                          ]
+                        },
+                        {
+                          "li": [
+                            {
+                              "link": "I need to use Nextflow, but I don't have an internet connection on the clusters. What do I do?[#i-need-to-use-nextflow-but-i-dont-have-an-internet-connection-on-the-clusters-what-do-i-do]"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "li": [
+                {
+                  "link": "Performance Tuning[#performance-tuning]"
+                },
+                {
+                  "sublist": [
+                    "",
+                    {
+                      "list": [
+                        {
+                          "li": [
+                            {
+                              "link": "At ... we saw that using the mpi option ... gives up to ... speedup. Have you seen a similar behavior at ...?[#at--we-saw-that-using-the-mpi-option--gives-up-to--speedup-have-you-seen-a-similar-behavior-at-]"
+                            }
+                          ]
+                        },
+                        {
+                          "li": [
+                            {
+                              "link": "I have found performance problems, what should I do?[#i-have-found-performance-problems-what-should-i-do]"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "li": [
+                {
+                  "link": "Support Team[#support-team]"
+                },
+                {
+                  "sublist": [
+                    "",
+                    {
+                      "list": [
+                        {
+                          "li": [
+                            {
+                              "link": "How/when may I contact Support Team?[#howwhen-may-i-contact-support-team]"
+                            }
+                          ]
+                        },
+                        {
+                          "li": [
+                            {
+                              "link": "Who may access the resources of BSC?[#who-may-access-the-resources-of-bsc]"
+                            }
+                          ]
+                        },
+                        {
+                          "li": [
+                            {
+                              "link": "How can I get access to BSC for computing?[#how-can-i-get-access-to-bsc-for-computing]"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "General [#general]": [],
+  "Backup Policy [#backup-policy]": [
+    [
+      {
+        "navstr": "The Backup Policy at BSC for the HPC machines is to backup daily the contents of $HOME. For each present file a\nfew versions may be stored. For deleted files, after a few weeks only the last version is kept. "
+      },
+      {
+        "em": "If your files are stored elsewhere in the\nfilesystem, there's no backup available"
+      },
+      {
+        "navstr": " (unless you specifically request for those files to be backed up to the Support Team)."
+      }
+    ]
+  ],
+  "Which filesystems do I have available? What is the intended usage? [#which-filesystems-do-i-have-available-what-is-the-intended-usage]": [
+    {
+      "p": [
+        "Most of our machines use a shared filesystem (GPFS) across them, so all your data is accessible from your account in all of them. Also,\nquotas are enforced to limit user data on filesystem. Those machines present the following structure:"
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "navstr": "/gpfs/home"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "/apps"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "/gpfs/projects"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "/gpfs/scratch"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "/gpfs/tapes/hpc"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "p": [
+        "Also there is a local hard disk available in each node but not shared nor accessible from anywhere else but the node:"
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "navstr": "/scratch/tmp"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "Filesystems overview [#filesystems-overview]": [
+    {
+      "div": []
+    },
+    {
+      "table": [
+        [
+          "Filesystem",
+          "Intended",
+          "Permissions",
+          "BackUp",
+          "Extra comment"
+        ],
+        [
+          "/gpfs/home",
+          "Personal files",
+          "User",
+          "Yes (daily)",
+          ""
+        ],
+        [
+          "/apps",
+          "Applications",
+          "Only BSC Support",
+          "Yes",
+          "Contact BSC Support to request access to licensed software"
+        ],
+        [
+          "/gpfs/projects",
+          "Inputs and results or share data with your group",
+          "Group",
+          "Yes",
+          ""
+        ],
+        [
+          "/gpfs/scratch",
+          "Temporary or intermediate files used",
+          "User",
+          "No",
+          ""
+        ],
+        [
+          "/gpfs/tapes/hpc",
+          "Long-term data storage",
+          "Group",
+          "No",
+          "Only browsable fromData Transferand accessed throughdtcommands"
+        ],
+        [
+          "/scratch/tmp",
+          "Local disk. Temporary files that don't need to be recovered",
+          "User",
+          "No",
+          ""
+        ]
+      ]
+    }
+  ],
+  "/gpfs/home [#gpfshome]": [
+    {
+      "p": [
+        "This is your home filesystem where you should store your personal and configuration files and is private even for other members of\nyour team."
+      ]
+    },
+    {
+      "p": [
+        "This filesystem is backed up once a day."
+      ]
+    }
+  ],
+  "/apps [#apps]": [
+    [
+      {
+        "navstr": "This is where applications are installed in the machine. Users are not allowed to install software or modify existing installations.\nSome of the applications may require licenses to be used and its access may be restricted. If your group holds a valid license for any\nof such software and you can't access the software, do not hesitate to contact our "
+      },
+      {
+        "link": "Support Team[#howwhen-may-i-contact-support-team]"
+      },
+      {
+        "navstr": "."
+      }
+    ]
+  ],
+  "/gpfs/projects [#gpfsprojects]": [
+    {
+      "p": [
+        "This filesystem is intended to store the inputs and results of your executions and to share data with other group members."
+      ]
+    },
+    {
+      "p": [
+        "This filesystem is continuously backed up."
+      ]
+    }
+  ],
+  "/gpfs/scratch [#gpfsscratch]": [
+    {
+      "p": [
+        "This filesystem presents the highest performance for distributed read and write and should be used to store the temporary or intermediate\nfiles used by your executions. You may copy your inputs to these filesystem for the execution and retrieve the results to /gpfs/projects\nfor analysis."
+      ]
+    },
+    {
+      "p": [
+        "This filesystem is not backed up and data older than 15 days may be deleted without warning if space is needed."
+      ]
+    }
+  ],
+  "/gpfs/tapes/hpc [#gpfstapeshpc]": [
+    [
+      {
+        "navstr": "This filesystem is intended for long-term data storage and is only browsable from "
+      },
+      {
+        "link": "Data Transfer[/supportkc/docs/storage#data-transfer-machine]"
+      },
+      {
+        "navstr": ". It may be accessed through "
+      },
+      {
+        "link": "dtcommands[/supportkc/docs/dtmachines#active-archive-management]"
+      }
+    ],
+    {
+      "p": [
+        "There is no backup of data. All project's data may remain there up to a year after end of project to account for project renovations\nin non-contiguous periods."
+      ]
+    }
+  ],
+  "/scratch/tmp [#scratchtmp]": [
+    [
+      {
+        "navstr": "This disk is intended for temporary files that don't need to be recovered, like mesh partitions local to the node or MPI temporary\ncommunications between nodes. The data is not recoverable after the job. Do not confound with "
+      },
+      {
+        "link": "/gpfs/scratch[#gpfsscratch]"
+      },
+      {
+        "navstr": "."
+      }
+    ]
+  ],
+  "How can I check how much free disk have I available? What is a quota? [#how-can-i-check-how-much-free-disk-have-i-available-what-is-a-quota]": [
+    {
+      "p": [
+        "All the filesystems you have available have a quota set. These quotas limit the amount of space usable by a user or group of users.\nWe provide some convenience tools to check the usage and limits of quotas depending on the machine you are connected to. Mind that the\nfilesystem is shared so the limits and status is the same across all machines."
+      ]
+    },
+    [
+      {
+        "navstr": "You can use the command "
+      },
+      {
+        "code-inline": "bsc_quota"
+      },
+      {
+        "navstr": " from the "
+      },
+      {
+        "link": "bsc _ commands bundle[/supportkc/docs/bsc_commands]"
+      },
+      {
+        "navstr": "\nwhich aggregates information about all filesystems in a comprehensive way."
+      }
+    ]
+  ],
+  "Why can't I login into HPC|Portal? [#why-cant-i-login-into-hpcportal]": [
+    [
+      {
+        "navstr": "Your account for HPC Portal is different and a separate thing from your account for accessing the machines, it only works for HPC Portal and does not interfere in any way with your machine's account. If it is your first time logging in, please follow the steps explained in the "
+      },
+      {
+        "link": "HPC Portal[/supportkc/docs-utilities/hpc_portal]"
+      },
+      {
+        "navstr": " section."
+      }
+    ]
+  ],
+  "Connections [#connections]": [],
+  "Why can't I connect/download/update... from logins to ...? [#why-cant-i-connectdownloadupdate-from-logins-to-]": [
+    {
+      "p": [
+        "For security reasons, our clusters are unable to open outgoing connections to other machines, either internal\n(other BSC facilities) or external, but they will accept incoming connections. You must upload all needed data\nto the cluster by yourself and download it the same way."
+      ]
+    }
+  ],
+  "Why is my SSH Key not working? [#why-is-my-ssh-key-not-working]": [
+    {
+      "p": [
+        "If you have installed an SSH key on your account as an authorized key, but it still asks for a password when you attempt to login, you should check the following:"
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "p": [
+                "If you have changed the default filename of the file in which the key is stored, you should specify the full-path to the private key when you log in with SSH. For example:"
+              ]
+            },
+            {
+              "p": [
+                {
+                  "navstr": "$ ssh -i /home/user/.ssh/custom_key "
+                },
+                {
+                  "link": "username@machine.bsc.es[mailto:username@machine.bsc.es]"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                "If you have changed the permissions from your $HOME, $HOME/.ssh or $HOME.ssh/authorized_keys, it may be the problem."
+              ]
+            },
+            {
+              "sublist": [
+                "",
+                {
+                  "list": [
+                    {
+                      "li": [
+                        {
+                          "navstr": "The $HOME directory must have \"rwx\" permissions for the \"user\", and it must not have \"w\" permissions for group or others."
+                        }
+                      ]
+                    },
+                    {
+                      "li": [
+                        {
+                          "navstr": "The $HOME/.ssh must have \"rwx\" permissions for the \"user\", and it must not have any permissions for group or others."
+                        }
+                      ]
+                    },
+                    {
+                      "li": [
+                        {
+                          "navstr": "The $HOME/.ssh/authorized_keys must have \"rw\" permissions for the \"user\", and it must not have any permissions for group or others."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                "If you have set a passphrase to your ssh-key, you will need to enter the passphrase every time you log in."
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                {
+                  "navstr": "If nothing from the previous points work, please contact "
+                },
+                {
+                  "link": "Support[#howwhen-may-i-contact-support-team]"
+                },
+                {
+                  "navstr": "."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "How can I open a GUI in the logins? [#how-can-i-open-a-gui-in-the-logins]": [
+    {
+      "p": [
+        "To open GUIs you need to connect with parameter -X in your ssh connection (in Linux/OSX) or with some kind\nof x11 Forwarding (Windows). Examples:"
+      ]
+    }
+  ],
+  "Linux/OSX [#linuxosx]": [
+    {
+      "code-block": [
+        {
+          "span": "   "
+        },
+        {
+          "span": "ssh"
+        },
+        {
+          "span": " -X -l username "
+        },
+        {
+          "span": "<"
+        },
+        {
+          "span": "login.bsc.es"
+        },
+        {
+          "span": ">"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    }
+  ],
+  "ERROR: \"/usr/bin/manpath: can't set the locale; make sure $LC_*and $LANG are correct\" or \"cannot set LC_CTYPE locale\" [#error-usrbinmanpath-cant-set-the-locale-make-sure-lc_-and-lang-are-correct-or-cannot-set-lc_ctype-locale]": [
+    {
+      "p": [
+        "This error is related to the locale (the language dependent character encoding) of your system being different/incompatible\nwith MareNostrum's. If you find yourself in this situation, please try the following:"
+      ]
+    }
+  ],
+  "All [#all]": [
+    {
+      "code-block": [
+        {
+          "span": "    "
+        },
+        {
+          "span": "LANG"
+        },
+        {
+          "span": "="
+        },
+        {
+          "span": "es_ES.UTF-8 "
+        },
+        {
+          "span": "ssh"
+        },
+        {
+          "span": " -l username "
+        },
+        {
+          "span": "<"
+        },
+        {
+          "span": "login.bsc.es"
+        },
+        {
+          "span": ">"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    }
+  ],
+  "MacOsX [#macosx]": [
+    {
+      "p": [
+        "Some Mac versions have a bug in the terminal that ignores the previous setting and causes this error. You should be able to\ndisable this behaviour by unchecking \"Set locale environment variables on startup\" in Terminal Settings -> Advanced."
+      ]
+    }
+  ],
+  "What is this \"connect to host XXX.bsc.es port 22: Connection refused\" error? [#what-is-this-connect-to-host-xxxbsces-port-22-connection-refused-error]": [
+    {
+      "p": [
+        "You are probably banned from the login node you are trying to access after some failed password attempts. To check if this is the problem, you can try to access to another login node from the same machine. "
+      ]
+    },
+    [
+      {
+        "navstr": "To unban you, please send a mail to "
+      },
+      {
+        "link": "Support[/supportkc/contact]"
+      },
+      {
+        "navstr": " specifying your public IP address and the login node you are getting the connection refused from. You can know your public IP from websites like: "
+      },
+      {
+        "link": "https://whatismyipaddress.com/[https://whatismyipaddress.com/]"
+      }
+    ]
+  ],
+  "Data sharing and deletion [#data-sharing-and-deletion]": [
+    {
+      "p": [
+        " If you want to give access to a folder to another user, our policy for every case is the following:"
+      ]
+    }
+  ],
+  "If you want to share a folder with a user of your same group [#if-you-want-to-share-a-folder-with-a-user-of-your-same-group]": [
+    {
+      "p": [
+        " You can do it by yourself by changing the permissions of the folder. The command is:"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "chmod"
+        },
+        {
+          "span": " "
+        },
+        {
+          "span": "<"
+        },
+        {
+          "span": "-R"
+        },
+        {
+          "span": ">"
+        },
+        {
+          "span": " g+"
+        },
+        {
+          "span": "<"
+        },
+        {
+          "span": "r/w/x"
+        },
+        {
+          "span": ">"
+        },
+        {
+          "span": " path/to/folder"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    [
+      {
+        "navstr": " The option \"-R\" is used in case you want it to be recursive, and \"r/w/x\" stands for reading permissions, write permissions and execution permissions respectively. You can specify more than one at the same time. In case the folder is from someone that is not available at the moment (vacations, off work, etc...), you can contact "
+      },
+      {
+        "link": "Support[#howwhen-may-i-contact-support-team]"
+      },
+      {
+        "navstr": " in order to grant you permissions, but the Responsible's authorization will be needed."
+      }
+    ]
+  ],
+  "If you want to share a folder with a user of a different group [#if-you-want-to-share-a-folder-with-a-user-of-a-different-group]": [
+    [
+      {
+        "navstr": " You will have to contact our "
+      },
+      {
+        "link": "Support Team[#howwhen-may-i-contact-support-team]"
+      },
+      {
+        "navstr": " if you accomplish all these requisites: "
+      }
+    ],
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "navstr": "Data is stored under /gpfs/projects/"
+            },
+            {
+              "navstr": ""
+            },
+            {
+              "navstr": "<"
+            },
+            {
+              "navstr": ""
+            },
+            {
+              "navstr": "unixgroup"
+            },
+            {
+              "navstr": ""
+            },
+            {
+              "navstr": ">"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "The responsible of the unixgroup approves (put them in CC in the mail so we can check their \"OK\")"
+            }
+          ]
+        }
+      ]
+    },
+    [
+      {
+        "navstr": "It is not allowed to share data under "
+      },
+      {
+        "code-inline": "/gpfs/scratch"
+      },
+      {
+        "navstr": " nor "
+      },
+      {
+        "code-inline": "/gpfs/home"
+      },
+      {
+        "navstr": ". After the Responsible has given its permission, we will grant you access to it."
+      }
+    ],
+    [
+      {
+        "navstr": "For more complex operations (sharing data across multiple people from different groups, for example), please contact "
+      },
+      {
+        "link": "Support[#howwhen-may-i-contact-support-team]"
+      },
+      {
+        "navstr": "."
+      }
+    ]
+  ],
+  "If you want to share a folder with a different group but it is composed by the same people [#if-you-want-to-share-a-folder-with-a-different-group-but-it-is-composed-by-the-same-people]": [
+    [
+      {
+        "navstr": "Please contact our "
+      },
+      {
+        "link": "Support Team[#howwhen-may-i-contact-support-team]"
+      },
+      {
+        "navstr": " with the PI from the other group in copy (so they can give us their \"OK\"), and we will grant you the desired secondary group."
+      }
+    ]
+  ],
+  "You need the data from someone who no longer works at BSC, or from yourself with another account [#you-need-the-data-from-someone-who-no-longer-works-at-bsc-or-from-yourself-with-another-account]": [
+    [
+      {
+        "navstr": "Please contact our "
+      },
+      {
+        "link": "Support Team[#howwhen-may-i-contact-support-team]"
+      },
+      {
+        "navstr": " specifying the files that you need and your username, in order to change the data's owner to you. If you have various accounts, we can grant you the requested secondary group so it is easier for you to navigate through the filesystem."
+      }
+    ],
+    {
+      "p": [
+        "If you need to delete that data, unfortunately, we cannot do that for you. After changing the owner of this data, you will have to delete it by yourself. "
+      ]
+    }
+  ],
+  "Executions [#executions]": [],
+  "I am preparing a pipeline and I want to quickly test job sbmission/job environment. [#i-am-preparing-a-pipeline-and-i-want-to-quickly-test-job-sbmissionjob-environment]": [
+    {
+      "p": [
+        "All accounts have access to a high priority qos named \"debug\". Submitting jobs to this qos will allow users to enter execuion faster.\nHowever, it implies certain limitations to jobs \"timelimit\" (2h) and size. Specific limits can be checked using the command \"bsc_queues\".\nJobs can be submitted to the debug qos by adding the following to the jobscript (SLURM), depending on your machine/partition:"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "$ #SBATCH --qos=debug"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "$ #SBATCH --qos=gp_debug"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "$ #SBATCH --qos=acc_debug"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "p": [
+        "Additionally, in the clusters with SLURM available, the users will be able to request compute node/s in which to try different commands\ninteractively, to run commands in the same environment as a job. These resources can be requested interactively in the terminal of any of the login\nnodes, by running the following (1 task example):"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "$ salloc -n 1 --qos=debug"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "p": [
+        "The salloc command can be combined with any of the other slurm sbatch constraints, in order to request for different tasks, nodes..."
+      ]
+    }
+  ],
+  "I was copying data/compiling/executing something in the login and the process was killed. Why? [#i-was-copying-datacompilingexecuting-something-in-the-login-and-the-process-was-killed-why]": [
+    {
+      "p": [
+        "The logins in our facilities have 5 minutes CPU time limit. This means that any execution requiring more than that is\nautomatically killed."
+      ]
+    },
+    [
+      {
+        "navstr": "You may avoid this restriction by using the queues (interactive queue or standard job) to either compile or execute\nsomething depending of your interactive needs. To transfer files, you may use "
+      },
+      {
+        "link": "Data Transfer commands[/supportkc/docs/dtmachines#active-archive-management]"
+      },
+      {
+        "navstr": " inside our cluster's filesystems or connect to our "
+      },
+      {
+        "link": "Data Transfer Machines[#data-transfer-machine]"
+      },
+      {
+        "navstr": ", where uploads and downloads are not time limited."
+      }
+    ]
+  ],
+  "My job failed and I see a message like \"OOM Killed...\" in the logs. What is this? [#my-job-failed-and-i-see-a-message-like-oom-killed-in-the-logs-what-is-this]": [
+    {
+      "p": [
+        "This is a message from the OS kernel stating that your process was consuming too much memory, exceeding the node's limits\nand was thus killed. "
+      ]
+    },
+    [
+      {
+        "navstr": "If you encounter such problem you should try to change how many processes are executed on the same node. It is recommended\nyou contact our "
+      },
+      {
+        "link": "Support Team[#howwhen-may-i-contact-support-team]"
+      },
+      {
+        "navstr": " if it's the first time you try to tweak this settings."
+      }
+    ]
+  ],
+  "My job has been waiting for a long time. How can I check when it will be executed? [#my-job-has-been-waiting-for-a-long-time-how-can-i-check-when-it-will-be-executed]": [
+    {
+      "p": [
+        "There is no reliable prediction of when a certain job will start its execution, as the priorities in the queue are composed by several factors;\nthus, this value may change due to the presence of other jobs. The system is designed so all jobs will be\nexecuted eventually, but it may take longer for some of them."
+      ]
+    },
+    {
+      "p": [
+        "If you are working in a cluster managed by SLURM, you can check the expected start time and resources to be allocated for pending jobs doing:"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "$ squeue --start"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "p": [
+        "You should consider that as an estimation, so it can vary through time. It might start sooner or later than the time expected by the scheduler."
+      ]
+    }
+  ],
+  "I need to use Nextflow, but I don't have an internet connection on the clusters. What do I do? [#i-need-to-use-nextflow-but-i-dont-have-an-internet-connection-on-the-clusters-what-do-i-do]": [
+    {
+      "p": [
+        "First of all, we don't directly support the use of Nextflow in our HPC clusters, since it is a workflow prone to issues if you don't have an internet connection.\nHowever, if you really need to use it, you have some options."
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "p": [
+                "If you are a MN4 user from the BSC, you can use MN4's login0. This is the only login node with internet connection, so you can run a very barebones version of your Nextflow pipeline in order to get all your dependencies downloaded.\nOnce that is done, you should be able to run the pipeline on compute nodes using the batch system."
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                "If you use any other machine or don't have access to MN4's login0, you can try a workaround. You can try to run the pipeline in your local computer and then copy the generated nextflow environment to your desired cluster. With a bit of luck, this can be enough to have all the necessary dependencies sorted out to run in the compute nodes. This environment should be composed of: "
+              ]
+            },
+            {
+              "sublist": [
+                "",
+                {
+                  "list": [
+                    {
+                      "li": [
+                        {
+                          "navstr": "The .nextflow directory in your home directory"
+                        }
+                      ]
+                    },
+                    {
+                      "li": [
+                        {
+                          "navstr": "All directories generated by your pipeline"
+                        }
+                      ]
+                    },
+                    {
+                      "li": [
+                        {
+                          "navstr": "The pipeline itself"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "Performance Tuning [#performance-tuning]": [],
+  "At[...]we saw that using the mpi option[...]gives up to[...]speedup. Have you seen a similar behavior at[...]? [#at--we-saw-that-using-the-mpi-option--gives-up-to--speedup-have-you-seen-a-similar-behavior-at-]": [
+    [
+      {
+        "navstr": "We have seen that the tuning options of our different MPI implementations have very different outcomes depending on the application, the number of nodes used and sometimes, even on the input. We recommend that you benchmark different options to see which is best for your application, and if you have any doubt, contact  "
+      },
+      {
+        "link": "Support Team[#howwhen-may-i-contact-support-team]"
+      },
+      {
+        "navstr": " to check the issue together. They will be happy to help you find the best possible environment and software stack for your execution."
+      }
+    ],
+    {
+      "p": [
+        "Our general recommendations are:"
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "navstr": "Prefer intel compilers for most cases (only x86 nodes, for MN5 ACC, we usually use Nvidia compilers with better performance, or GNU with good behavior)"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "When using Intel MKL math libraries, prefer intel compilers and IntelMPI implementation over OpenMPI (to compile with MKL, you can check the linking flags and libraries required here: "
+            },
+            {
+              "link": "https://www.intel.com/content/www/us/en/developer/tools/oneapi/onemkl-link-line-advisor.html[https://www.intel.com/content/www/us/en/developer/tools/oneapi/onemkl-link-line-advisor.html]"
+            },
+            {
+              "navstr": ")"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "For big executions (with more than 250 nodes), it is better to contact support to check the scalability and performance before launching production jobs, to be sure the execution will perform properly and the usage of the hours will be effective."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "I have found performance problems, what should I do? [#i-have-found-performance-problems-what-should-i-do]": [
+    {
+      "p": [
+        "First, you should find a method to reproduce the problem and confirm after some tests that it is reproducible (a node may sometimes have memory/network problems, so if the performance problem only happened one time, it most likely\nwas caused by a temporary problem). "
+      ]
+    },
+    [
+      {
+        "navstr": "After that, you should provide all relevant information to the "
+      },
+      {
+        "link": "Support Team[#howwhen-may-i-contact-support-team]"
+      },
+      {
+        "navstr": " by e-mail, alongside instructions on how to reproduce your tests. The Support Team will investigate the issue and contact you as soon as possible with our recommendations."
+      }
+    ]
+  ],
+  "Support Team [#support-team]": [],
+  "How/when may I contact Support Team? [#howwhen-may-i-contact-support-team]": [
+    [
+      {
+        "navstr": "You may send an e-mail any time and it will be answered on the next working day on office hours ("
+      },
+      {
+        "em": "9:00 - 17:00"
+      },
+      {
+        "navstr": " Barcelona time). Bank holidays according to Barcelona's schedule."
+      }
+    ],
+    {
+      "table": [
+        [
+          "Type of user",
+          "Mail Address"
+        ],
+        [
+          "BSC employees",
+          "support AT bsc DOT es"
+        ],
+        [
+          "RES users",
+          "res_support AT bsc DOT es"
+        ],
+        [
+          "EuroHPC users",
+          "eurohpc_support AT bsc DOT es"
+        ],
+        [
+          "Quantum clusters",
+          "quantum_support AT bsc DOT es"
+        ]
+      ]
+    },
+    [
+      {
+        "div": [
+          {
+            "span": ""
+          },
+          {
+            "navstr": "REMEMBER"
+          }
+        ]
+      },
+      {
+        "div": [
+          {
+            "p": [
+              "When reaching out to support, please remember to include all applicable information in your email:"
+            ]
+          },
+          {
+            "list": [
+              {
+                "li": [
+                  {
+                    "navstr": "Username:"
+                  }
+                ]
+              },
+              {
+                "li": [
+                  {
+                    "navstr": "Unixgroup/Project:"
+                  }
+                ]
+              },
+              {
+                "li": [
+                  {
+                    "navstr": "Machine (login node):"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "list": [
+              {
+                "li": [
+                  {
+                    "navstr": "Job ID:"
+                  }
+                ]
+              },
+              {
+                "li": [
+                  {
+                    "navstr": "Software/package + version:"
+                  }
+                ]
+              },
+              {
+                "li": [
+                  {
+                    "navstr": "Loaded modules:"
+                  }
+                ]
+              },
+              {
+                "li": [
+                  {
+                    "navstr": "Path to the working directory:"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "list": [
+              {
+                "li": [
+                  {
+                    "navstr": "Error message:"
+                  }
+                ]
+              },
+              {
+                "li": [
+                  {
+                    "navstr": "Exact steps for us to reproduce the issue:"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  ],
+  "Who may access the resources of BSC? [#who-may-access-the-resources-of-bsc]": [
+    {
+      "p": [
+        "Scientific access to BSC's HPC resources is granted through some national and international research projects:"
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "navstr": "Barcelona Supercomputing Center personnel or associated institutions"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "link": "Spanish Supercomputing Network (RES)[http://www.res.es]"
+            },
+            {
+              "navstr": " granted projects"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "How can I get access to BSC for computing? [#how-can-i-get-access-to-bsc-for-computing]": [
+    {
+      "p": [
+        "There are periodic proposal submission deadlines for new and continuing projects 3 times a year. Visit each Access Project's website to\ncheck when the next submission deadline is."
+      ]
+    }
+  ],
+  "page_text": "Frequently Asked Questions\n\n\t*  <link>General[#general]</link>\n\t\t**  <link>Backup Policy[#backup-policy]</link>\n\t\t**  <link>Which filesystems do I have available? What is the intended usage?[#which-filesystems-do-i-have-available-what-is-the-intended-usage]</link>\n\t\t**  <link>How can I check how much free disk have I available? What is a quota?[#how-can-i-check-how-much-free-disk-have-i-available-what-is-a-quota]</link>\n\t\t**  <link>Why can't I login into HPC|Portal?[#why-cant-i-login-into-hpcportal]</link>\n\t*  <link>Connections[#connections]</link>\n\t\t**  <link>Why can't I connect/download/update... from logins to ...?[#why-cant-i-connectdownloadupdate-from-logins-to-]</link>\n\t\t**  <link>Why is my SSH Key not working?[#why-is-my-ssh-key-not-working]</link>\n\t\t**  <link>How can I open a GUI in the logins?[#how-can-i-open-a-gui-in-the-logins]</link>\n\t\t**  <link>ERROR: \"/usr/bin/manpath: can't set the locale; make sure $LC_* and $LANG are correct\" or \"cannot set LC_CTYPE locale\"[#error-usrbinmanpath-cant-set-the-locale-make-sure-lc_-and-lang-are-correct-or-cannot-set-lc_ctype-locale]</link>\n\t\t**  <link>What is this \"connect to host XXX.bsc.es port 22: Connection refused\" error?[#what-is-this-connect-to-host-xxxbsces-port-22-connection-refused-error]</link>\n\t*  <link>Data sharing and deletion[#data-sharing-and-deletion]</link>\n\t\t**  <link>If you want to share a folder with a user of your same group[#if-you-want-to-share-a-folder-with-a-user-of-your-same-group]</link>\n\t\t**  <link>If you want to share a folder with a user of a different group[#if-you-want-to-share-a-folder-with-a-user-of-a-different-group]</link>\n\t\t**  <link>If you want to share a folder with a different group but it is composed by the same people[#if-you-want-to-share-a-folder-with-a-different-group-but-it-is-composed-by-the-same-people]</link>\n\t\t**  <link>You need the data from someone who no longer works at BSC, or from yourself with another account[#you-need-the-data-from-someone-who-no-longer-works-at-bsc-or-from-yourself-with-another-account]</link>\n\t*  <link>Executions[#executions]</link>\n\t\t**  <link>I am preparing a pipeline and I want to quickly test job sbmission/job environment.[#i-am-preparing-a-pipeline-and-i-want-to-quickly-test-job-sbmissionjob-environment]</link>\n\t\t**  <link>I was copying data/compiling/executing something in the login and the process was killed. Why?[#i-was-copying-datacompilingexecuting-something-in-the-login-and-the-process-was-killed-why]</link>\n\t\t**  <link>My job failed and I see a message like \"OOM Killed...\" in the logs. What is this?[#my-job-failed-and-i-see-a-message-like-oom-killed-in-the-logs-what-is-this]</link>\n\t\t**  <link>My job has been waiting for a long time. How can I check when it will be executed?[#my-job-has-been-waiting-for-a-long-time-how-can-i-check-when-it-will-be-executed]</link>\n\t\t**  <link>I need to use Nextflow, but I don't have an internet connection on the clusters. What do I do?[#i-need-to-use-nextflow-but-i-dont-have-an-internet-connection-on-the-clusters-what-do-i-do]</link>\n\t*  <link>Performance Tuning[#performance-tuning]</link>\n\t\t**  <link>At ... we saw that using the mpi option ... gives up to ... speedup. Have you seen a similar behavior at ...?[#at--we-saw-that-using-the-mpi-option--gives-up-to--speedup-have-you-seen-a-similar-behavior-at-]</link>\n\t\t**  <link>I have found performance problems, what should I do?[#i-have-found-performance-problems-what-should-i-do]</link>\n\t*  <link>Support Team[#support-team]</link>\n\t\t**  <link>How/when may I contact Support Team?[#howwhen-may-i-contact-support-team]</link>\n\t\t**  <link>Who may access the resources of BSC?[#who-may-access-the-resources-of-bsc]</link>\n\t\t**  <link>How can I get access to BSC for computing?[#how-can-i-get-access-to-bsc-for-computing]</link>\n\nGeneral [#general]\n\nBackup Policy [#backup-policy]\n\nThe Backup Policy at BSC for the HPC machines is to backup daily the contents of $HOME. For each present file a\nfew versions may be stored. For deleted files, after a few weeks only the last version is kept.  If your files are stored elsewhere in the\nfilesystem, there's no backup available  (unless you specifically request for those files to be backed up to the Support Team).\n\nWhich filesystems do I have available? What is the intended usage? [#which-filesystems-do-i-have-available-what-is-the-intended-usage]\n\nMost of our machines use a shared filesystem (GPFS) across them, so all your data is accessible from your account in all of them. Also,\nquotas are enforced to limit user data on filesystem. Those machines present the following structure:\n\n\t*  /gpfs/home\n\t*  /apps\n\t*  /gpfs/projects\n\t*  /gpfs/scratch\n\t*  /gpfs/tapes/hpc\nAlso there is a local hard disk available in each node but not shared nor accessible from anywhere else but the node:\n\n\t*  /scratch/tmp\n\nFilesystems overview [#filesystems-overview]\n\n<table>\n\tFilesystem | Intended | Permissions | BackUp | Extra comment\n\t/gpfs/home | Personal files | User | Yes (daily) | \n\t/apps | Applications | Only BSC Support | Yes | Contact BSC Support to request access to licensed software\n\t/gpfs/projects | Inputs and results or share data with your group | Group | Yes | \n\t/gpfs/scratch | Temporary or intermediate files used | User | No | \n\t/gpfs/tapes/hpc | Long-term data storage | Group | No | Only browsable fromData Transferand accessed throughdtcommands\n\t/scratch/tmp | Local disk. Temporary files that don't need to be recovered | User | No | \n</table>\n\n/gpfs/home [#gpfshome]\n\nThis is your home filesystem where you should store your personal and configuration files and is private even for other members of\nyour team.\nThis filesystem is backed up once a day.\n\n/apps [#apps]\n\nThis is where applications are installed in the machine. Users are not allowed to install software or modify existing installations.\nSome of the applications may require licenses to be used and its access may be restricted. If your group holds a valid license for any\nof such software and you can't access the software, do not hesitate to contact our  <link>Support Team[#howwhen-may-i-contact-support-team]</link> .\n\n/gpfs/projects [#gpfsprojects]\n\nThis filesystem is intended to store the inputs and results of your executions and to share data with other group members.\nThis filesystem is continuously backed up.\n\n/gpfs/scratch [#gpfsscratch]\n\nThis filesystem presents the highest performance for distributed read and write and should be used to store the temporary or intermediate\nfiles used by your executions. You may copy your inputs to these filesystem for the execution and retrieve the results to /gpfs/projects\nfor analysis.\nThis filesystem is not backed up and data older than 15 days may be deleted without warning if space is needed.\n\n/gpfs/tapes/hpc [#gpfstapeshpc]\n\nThis filesystem is intended for long-term data storage and is only browsable from  <link>Data Transfer[/supportkc/docs/storage#data-transfer-machine]</link> . It may be accessed through  <link>dtcommands[/supportkc/docs/dtmachines#active-archive-management]</link>\nThere is no backup of data. All project's data may remain there up to a year after end of project to account for project renovations\nin non-contiguous periods.\n\n/scratch/tmp [#scratchtmp]\n\nThis disk is intended for temporary files that don't need to be recovered, like mesh partitions local to the node or MPI temporary\ncommunications between nodes. The data is not recoverable after the job. Do not confound with  <link>/gpfs/scratch[#gpfsscratch]</link> .\n\nHow can I check how much free disk have I available? What is a quota? [#how-can-i-check-how-much-free-disk-have-i-available-what-is-a-quota]\n\nAll the filesystems you have available have a quota set. These quotas limit the amount of space usable by a user or group of users.\nWe provide some convenience tools to check the usage and limits of quotas depending on the machine you are connected to. Mind that the\nfilesystem is shared so the limits and status is the same across all machines.\nYou can use the command   ``` bsc_quota ```   from the  <link>bsc _ commands bundle[/supportkc/docs/bsc_commands]</link> \nwhich aggregates information about all filesystems in a comprehensive way.\n\nWhy can't I login into HPC|Portal? [#why-cant-i-login-into-hpcportal]\n\nYour account for HPC Portal is different and a separate thing from your account for accessing the machines, it only works for HPC Portal and does not interfere in any way with your machine's account. If it is your first time logging in, please follow the steps explained in the  <link>HPC Portal[/supportkc/docs-utilities/hpc_portal]</link>  section.\n\nConnections [#connections]\n\nWhy can't I connect/download/update... from logins to ...? [#why-cant-i-connectdownloadupdate-from-logins-to-]\n\nFor security reasons, our clusters are unable to open outgoing connections to other machines, either internal\n(other BSC facilities) or external, but they will accept incoming connections. You must upload all needed data\nto the cluster by yourself and download it the same way.\n\nWhy is my SSH Key not working? [#why-is-my-ssh-key-not-working]\n\nIf you have installed an SSH key on your account as an authorized key, but it still asks for a password when you attempt to login, you should check the following:\n\n\t*  If you have changed the default filename of the file in which the key is stored, you should specify the full-path to the private key when you log in with SSH. For example:$ ssh -i /home/user/.ssh/custom_key <link>username@machine.bsc.es[mailto:username@machine.bsc.es]</link>\n\t*  If you have changed the permissions from your $HOME, $HOME/.ssh or $HOME.ssh/authorized_keys, it may be the problem.\n\t\t**  The $HOME directory must have \"rwx\" permissions for the \"user\", and it must not have \"w\" permissions for group or others.\n\t\t**  The $HOME/.ssh must have \"rwx\" permissions for the \"user\", and it must not have any permissions for group or others.\n\t\t**  The $HOME/.ssh/authorized_keys must have \"rw\" permissions for the \"user\", and it must not have any permissions for group or others.\n\t*  If you have set a passphrase to your ssh-key, you will need to enter the passphrase every time you log in.\n\t*  If nothing from the previous points work, please contact <link>Support[#howwhen-may-i-contact-support-team]</link>.\n\nHow can I open a GUI in the logins? [#how-can-i-open-a-gui-in-the-logins]\n\nTo open GUIs you need to connect with parameter -X in your ssh connection (in Linux/OSX) or with some kind\nof x11 Forwarding (Windows). Examples:\n\nLinux/OSX [#linuxosx]\n\n```\n     ssh  -X -l username  < login.bsc.es > \n\n```\n\nERROR: \"/usr/bin/manpath: can't set the locale; make sure $LC_*and $LANG are correct\" or \"cannot set LC_CTYPE locale\" [#error-usrbinmanpath-cant-set-the-locale-make-sure-lc_-and-lang-are-correct-or-cannot-set-lc_ctype-locale]\n\nThis error is related to the locale (the language dependent character encoding) of your system being different/incompatible\nwith MareNostrum's. If you find yourself in this situation, please try the following:\n\nAll [#all]\n\n```\n      LANG = es_ES.UTF-8  ssh  -l username  < login.bsc.es > \n\n```\n\nMacOsX [#macosx]\n\nSome Mac versions have a bug in the terminal that ignores the previous setting and causes this error. You should be able to\ndisable this behaviour by unchecking \"Set locale environment variables on startup\" in Terminal Settings -> Advanced.\n\nWhat is this \"connect to host XXX.bsc.es port 22: Connection refused\" error? [#what-is-this-connect-to-host-xxxbsces-port-22-connection-refused-error]\n\nYou are probably banned from the login node you are trying to access after some failed password attempts. To check if this is the problem, you can try to access to another login node from the same machine. \nTo unban you, please send a mail to  <link>Support[/supportkc/contact]</link>  specifying your public IP address and the login node you are getting the connection refused from. You can know your public IP from websites like:  <link>https://whatismyipaddress.com/[https://whatismyipaddress.com/]</link>\n\nData sharing and deletion [#data-sharing-and-deletion]\n\n If you want to give access to a folder to another user, our policy for every case is the following:\n\nIf you want to share a folder with a user of your same group [#if-you-want-to-share-a-folder-with-a-user-of-your-same-group]\n\n You can do it by yourself by changing the permissions of the folder. The command is:\n\n```\n chmod   < -R >  g+ < r/w/x >  path/to/folder \n\n```\n\nThe option \"-R\" is used in case you want it to be recursive, and \"r/w/x\" stands for reading permissions, write permissions and execution permissions respectively. You can specify more than one at the same time. In case the folder is from someone that is not available at the moment (vacations, off work, etc...), you can contact  <link>Support[#howwhen-may-i-contact-support-team]</link>  in order to grant you permissions, but the Responsible's authorization will be needed.\n\nIf you want to share a folder with a user of a different group [#if-you-want-to-share-a-folder-with-a-user-of-a-different-group]\n\nYou will have to contact our  <link>Support Team[#howwhen-may-i-contact-support-team]</link>  if you accomplish all these requisites:\n\n\t*  Data is stored under /gpfs/projects/<unixgroup>\n\t*  The responsible of the unixgroup approves (put them in CC in the mail so we can check their \"OK\")\nIt is not allowed to share data under   ``` /gpfs/scratch ```   nor   ``` /gpfs/home ```  . After the Responsible has given its permission, we will grant you access to it.\nFor more complex operations (sharing data across multiple people from different groups, for example), please contact  <link>Support[#howwhen-may-i-contact-support-team]</link> .\n\nIf you want to share a folder with a different group but it is composed by the same people [#if-you-want-to-share-a-folder-with-a-different-group-but-it-is-composed-by-the-same-people]\n\nPlease contact our  <link>Support Team[#howwhen-may-i-contact-support-team]</link>  with the PI from the other group in copy (so they can give us their \"OK\"), and we will grant you the desired secondary group.\n\nYou need the data from someone who no longer works at BSC, or from yourself with another account [#you-need-the-data-from-someone-who-no-longer-works-at-bsc-or-from-yourself-with-another-account]\n\nPlease contact our  <link>Support Team[#howwhen-may-i-contact-support-team]</link>  specifying the files that you need and your username, in order to change the data's owner to you. If you have various accounts, we can grant you the requested secondary group so it is easier for you to navigate through the filesystem.\nIf you need to delete that data, unfortunately, we cannot do that for you. After changing the owner of this data, you will have to delete it by yourself. \n\nExecutions [#executions]\n\nI am preparing a pipeline and I want to quickly test job sbmission/job environment. [#i-am-preparing-a-pipeline-and-i-want-to-quickly-test-job-sbmissionjob-environment]\n\nAll accounts have access to a high priority qos named \"debug\". Submitting jobs to this qos will allow users to enter execuion faster.\nHowever, it implies certain limitations to jobs \"timelimit\" (2h) and size. Specific limits can be checked using the command \"bsc_queues\".\nJobs can be submitted to the debug qos by adding the following to the jobscript (SLURM), depending on your machine/partition:\n\n```\n $ #SBATCH --qos=debug \n $ #SBATCH --qos=gp_debug \n $ #SBATCH --qos=acc_debug \n\n```\n\nAdditionally, in the clusters with SLURM available, the users will be able to request compute node/s in which to try different commands\ninteractively, to run commands in the same environment as a job. These resources can be requested interactively in the terminal of any of the login\nnodes, by running the following (1 task example):\n\n```\n $ salloc -n 1 --qos=debug \n\n```\n\nThe salloc command can be combined with any of the other slurm sbatch constraints, in order to request for different tasks, nodes...\n\nI was copying data/compiling/executing something in the login and the process was killed. Why? [#i-was-copying-datacompilingexecuting-something-in-the-login-and-the-process-was-killed-why]\n\nThe logins in our facilities have 5 minutes CPU time limit. This means that any execution requiring more than that is\nautomatically killed.\nYou may avoid this restriction by using the queues (interactive queue or standard job) to either compile or execute\nsomething depending of your interactive needs. To transfer files, you may use  <link>Data Transfer commands[/supportkc/docs/dtmachines#active-archive-management]</link>  inside our cluster's filesystems or connect to our  <link>Data Transfer Machines[#data-transfer-machine]</link> , where uploads and downloads are not time limited.\n\nMy job failed and I see a message like \"OOM Killed...\" in the logs. What is this? [#my-job-failed-and-i-see-a-message-like-oom-killed-in-the-logs-what-is-this]\n\nThis is a message from the OS kernel stating that your process was consuming too much memory, exceeding the node's limits\nand was thus killed. \nIf you encounter such problem you should try to change how many processes are executed on the same node. It is recommended\nyou contact our  <link>Support Team[#howwhen-may-i-contact-support-team]</link>  if it's the first time you try to tweak this settings.\n\nMy job has been waiting for a long time. How can I check when it will be executed? [#my-job-has-been-waiting-for-a-long-time-how-can-i-check-when-it-will-be-executed]\n\nThere is no reliable prediction of when a certain job will start its execution, as the priorities in the queue are composed by several factors;\nthus, this value may change due to the presence of other jobs. The system is designed so all jobs will be\nexecuted eventually, but it may take longer for some of them.\nIf you are working in a cluster managed by SLURM, you can check the expected start time and resources to be allocated for pending jobs doing:\n\n```\n $ squeue --start \n\n```\n\nYou should consider that as an estimation, so it can vary through time. It might start sooner or later than the time expected by the scheduler.\n\nI need to use Nextflow, but I don't have an internet connection on the clusters. What do I do? [#i-need-to-use-nextflow-but-i-dont-have-an-internet-connection-on-the-clusters-what-do-i-do]\n\nFirst of all, we don't directly support the use of Nextflow in our HPC clusters, since it is a workflow prone to issues if you don't have an internet connection.\nHowever, if you really need to use it, you have some options.\n\n\t*  If you are a MN4 user from the BSC, you can use MN4's login0. This is the only login node with internet connection, so you can run a very barebones version of your Nextflow pipeline in order to get all your dependencies downloaded.\nOnce that is done, you should be able to run the pipeline on compute nodes using the batch system.\n\t*  If you use any other machine or don't have access to MN4's login0, you can try a workaround. You can try to run the pipeline in your local computer and then copy the generated nextflow environment to your desired cluster. With a bit of luck, this can be enough to have all the necessary dependencies sorted out to run in the compute nodes. This environment should be composed of: \n\t\t**  The .nextflow directory in your home directory\n\t\t**  All directories generated by your pipeline\n\t\t**  The pipeline itself\n\nPerformance Tuning [#performance-tuning]\n\nAt[...]we saw that using the mpi option[...]gives up to[...]speedup. Have you seen a similar behavior at[...]? [#at--we-saw-that-using-the-mpi-option--gives-up-to--speedup-have-you-seen-a-similar-behavior-at-]\n\nWe have seen that the tuning options of our different MPI implementations have very different outcomes depending on the application, the number of nodes used and sometimes, even on the input. We recommend that you benchmark different options to see which is best for your application, and if you have any doubt, contact   <link>Support Team[#howwhen-may-i-contact-support-team]</link>  to check the issue together. They will be happy to help you find the best possible environment and software stack for your execution.\nOur general recommendations are:\n\n\t*  Prefer intel compilers for most cases (only x86 nodes, for MN5 ACC, we usually use Nvidia compilers with better performance, or GNU with good behavior)\n\t*  When using Intel MKL math libraries, prefer intel compilers and IntelMPI implementation over OpenMPI (to compile with MKL, you can check the linking flags and libraries required here: <link>https://www.intel.com/content/www/us/en/developer/tools/oneapi/onemkl-link-line-advisor.html[https://www.intel.com/content/www/us/en/developer/tools/oneapi/onemkl-link-line-advisor.html]</link>)\n\t*  For big executions (with more than 250 nodes), it is better to contact support to check the scalability and performance before launching production jobs, to be sure the execution will perform properly and the usage of the hours will be effective.\n\nI have found performance problems, what should I do? [#i-have-found-performance-problems-what-should-i-do]\n\nFirst, you should find a method to reproduce the problem and confirm after some tests that it is reproducible (a node may sometimes have memory/network problems, so if the performance problem only happened one time, it most likely\nwas caused by a temporary problem). \nAfter that, you should provide all relevant information to the  <link>Support Team[#howwhen-may-i-contact-support-team]</link>  by e-mail, alongside instructions on how to reproduce your tests. The Support Team will investigate the issue and contact you as soon as possible with our recommendations.\n\nSupport Team [#support-team]\n\nHow/when may I contact Support Team? [#howwhen-may-i-contact-support-team]\n\nYou may send an e-mail any time and it will be answered on the next working day on office hours ( 9:00 - 17:00  Barcelona time). Bank holidays according to Barcelona's schedule.\n\n<table>\n\tType of user | Mail Address\n\tBSC employees | support AT bsc DOT es\n\tRES users | res_support AT bsc DOT es\n\tEuroHPC users | eurohpc_support AT bsc DOT es\n\tQuantum clusters | quantum_support AT bsc DOT es\n</table>\n\nREMEMBER When reaching out to support, please remember to include all applicable information in your email: \n\t*  Username:\n\t*  Unixgroup/Project:\n\t*  Machine (login node): \n\t*  Job ID:\n\t*  Software/package + version:\n\t*  Loaded modules:\n\t*  Path to the working directory: \n\t*  Error message:\n\t*  Exact steps for us to reproduce the issue:\n\nWho may access the resources of BSC? [#who-may-access-the-resources-of-bsc]\n\nScientific access to BSC's HPC resources is granted through some national and international research projects:\n\n\t*  Barcelona Supercomputing Center personnel or associated institutions\n\t*  <link>Spanish Supercomputing Network (RES)[http://www.res.es]</link> granted projects\n\nHow can I get access to BSC for computing? [#how-can-i-get-access-to-bsc-for-computing]\n\nThere are periodic proposal submission deadlines for new and continuing projects 3 times a year. Visit each Access Project's website to\ncheck when the next submission deadline is."
+}

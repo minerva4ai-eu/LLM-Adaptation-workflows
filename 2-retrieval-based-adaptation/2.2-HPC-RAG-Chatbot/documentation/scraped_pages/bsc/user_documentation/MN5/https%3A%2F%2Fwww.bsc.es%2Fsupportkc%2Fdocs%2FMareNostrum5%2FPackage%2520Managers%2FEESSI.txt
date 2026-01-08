@@ -1,0 +1,85 @@
+MareNostrum 5 (mn5)
+
+EESSI [#eessi]
+
+EESSI  (European Environment for Scientific Software Installations) is a collaborative project aimed at providing a unified, high-performance scientific software stack for HPC systems. The project
+emphasizes performance, automation, reproducibility and cross-site collaboration and it supports multiple CPU architectures and Linux distributions.
+
+EESSI Setup [#eessi-setup]
+
+We have deployed the EESSI repository version 2025.06 on an internal virtual machine (VM). To keep the software stack up-to-date, a daily rsync synchronizes the content from this VM to transfer1 (Storage5).
+The environment modules are configured to point to   ``` /cvmfs/software.eessi.io ```  . To handle this, we have created a symbolic link from   ``` /cvmfs/software.eessi.io ```   to   ``` /gpfs/apps/EESSI ```   on the HPC system, ensuring smooth access to the software installations.
+
+Modules usage [#modules-usage]
+
+Step 1: Load EESSI mode [#step-1-load-eessi-mode]
+
+Before accessing any software installed via EESSI, load the EESSI module by running the following command:
+
+```
+ module load eessi 
+
+```
+
+Step 2: Partition-Based Modules [#step-2-partition-based-modules]
+
+Depending on the partition, different module paths are used:
+
+	*  GPP partition (glogin nodes 1-4): Modules are loaded from the CPU-only path:   ``` /gpfs/apps/EESSI/versions/2023.06/software/linux/x86_64/intel/sapphirerapids/modules/all ```
+	*  ACC partition (alogin nodes 1-4): The same CPU-only modules are also loaded from there. Additionally, since EESSI detects the presence of H100 GPUs, it loads extra GPU-optimized modules from:   ``` /gpfs/apps/EESSI/versions/2023.06/software/linux/x86_64/intel/sapphirerapids/accel/nvidia/cc90/modules/all ```
+Currently, only a limited number of modules are available for this GPU architecture, but the EESSI project is actively working to expand support.
+
+Step 3: Loading Specific Modules [#step-3-loading-specific-modules]
+
+EESSI uses EasyBuild to compile and manage its software stack. As a result, the module naming and organization follow the same conventions as EasyBuild. 
+The naming convention follows the pattern   ``` <name>/<version> ```   . When invoked by   ``` name ```   alone, the default module version is loaded, typically the most recent stable and recommended. So always specify both the software name and its version to ensure the correct module is loaded.
+Invoking by   ``` name/version ```   loads the specified version of the application. An example is shown below:
+
+```
+ module load GROMACS/2024.1-foss-2023b 
+
+```
+
+	*  If you  use the softwares name only like (module load GROMACS), the default version will be loaded which is normally the default module installed in the system, which may not be the one you intend to use.
+The commonly used commands for modules include the following:
+
+	*  List all available modules:
+```
+ module avail / module av 
+```
+The command  ``` module avail ```  shows all modules provided by EESSI, plus any additional modules that are already set up by the partition environment.
+	*  Load one or more modules:
+```
+ module load  { module1-name/version }   { module2-name/version } 
+```
+!IMPORTANT! REMARK 
+	*  It will set the necessary environment variables for the selected modules.
+	*  Unload one or more modules: 
+```
+ module unload  { module1-name/version }   { module2-name/version } 
+```
+!IMPORTANT! REMARK 
+	*  It will undo any environment modifications applied during the loading of the chosen modules.
+	*  Display all loaded modules:
+```
+ module list 
+```
+	*  Remove/unload all loaded modules:
+```
+ module purge 
+```
+	*  Swap out a currently loaded module (module1) with another one (module2):
+```
+ module switch  { module1 }   { module2 } 
+```
+!IMPORTANT! note 
+	*  This can be handy, for instance, when testing multiple versions of the same software.
+For more detailed instructions on using modules , you can refer to the module(1) manpage for more detailed information or use the command:
+
+```
+ module  help 
+
+```
+
+Don't hesitate to  <link>contact us[/supportkc/FAQ#howwhen-may-i-contact-support-team]</link>  for additional software information;
+we will gladly assist you with the installation process.

@@ -1,0 +1,837 @@
+{
+  "MareNostrum 5 (mn5)": [],
+  "NEW essential changes! [#new-essential-changes]": [
+    [
+      {
+        "div": [
+          {
+            "span": ""
+          },
+          {
+            "navstr": "info"
+          }
+        ]
+      },
+      {
+        "div": [
+          {
+            "p": [
+              {
+                "em": "This information is provisional and will be available only during the"
+              },
+              {
+                "navstr": " pre-production "
+              },
+              {
+                "em": "period."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  ],
+  "HPC user accounts management [#hpc-user-accounts-management]": [
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "p": [
+                {
+                  "navstr": "Users will now have a "
+                },
+                {
+                  "em": "unique username"
+                },
+                {
+                  "navstr": " associated with their (institutional) email address:"
+                }
+              ]
+            },
+            {
+              "sublist": [
+                "",
+                {
+                  "list": [
+                    {
+                      "li": [
+                        {
+                          "navstr": "Your "
+                        },
+                        {
+                          "em": "username"
+                        },
+                        {
+                          "navstr": " can now have resource assignments for "
+                        },
+                        {
+                          "em": "multiple projects"
+                        },
+                        {
+                          "navstr": " such as BSC, RES, EuroHPC, etc."
+                        }
+                      ]
+                    },
+                    {
+                      "li": [
+                        {
+                          "navstr": "Your username belongs to a primary Unix group (typically corresponding to your institution but without any\nresource allocation) and will have "
+                        },
+                        {
+                          "em": "an associated secondary group per project"
+                        },
+                        {
+                          "navstr": " with resource allocation."
+                        }
+                      ]
+                    },
+                    {
+                      "li": [
+                        {
+                          "navstr": "So you must use "
+                        },
+                        {
+                          "em": "newgrp"
+                        },
+                        {
+                          "navstr": " (Linux) and "
+                        },
+                        {
+                          "em": "account"
+                        },
+                        {
+                          "navstr": " (Slurm) with the secondary group\nto manage your projects' data and jobs."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                "A slight modification is applied to existing BSC staff usernames:"
+              ]
+            },
+            {
+              "sublist": [
+                "",
+                {
+                  "list": [
+                    {
+                      "li": [
+                        {
+                          "navstr": "bscXXYYY "
+                        },
+                        {
+                          "navstr": ""
+                        },
+                        {
+                          "navstr": ""
+                        },
+                        {
+                          "navstr": ""
+                        },
+                        {
+                          "navstr": " "
+                        },
+                        {
+                          "em": "bsc0XXYYY"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                {
+                  "navstr": "A new bsc_command has been developed to easily switch between your projects, called "
+                },
+                {
+                  "link": "bsc_project[/supportkc/docs/bsc_commands#bsc_project]"
+                },
+                {
+                  "navstr": "."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "Submitting jobs [#submitting-jobs]": [
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "p": [
+                {
+                  "navstr": "When submitting a job, it is now mandatory to specify both the "
+                },
+                {
+                  "em": "account"
+                },
+                {
+                  "navstr": " (which will be the same as the secondary group associated with your project) and the Slurm "
+                },
+                {
+                  "em": "queue"
+                },
+                {
+                  "navstr": ". "
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                "By specifying the queue, you can send jobs from any login node to any partition."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "Available storage spaces [#available-storage-spaces]": [
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "navstr": "New (empty) filesystems:"
+            },
+            {
+              "code-block": [
+                {
+                  "span": "/gpfs/home      "
+                },
+                {
+                  "span": "#one per user account (username)"
+                },
+                {
+                  "span": ""
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "/gpfs/projects  "
+                },
+                {
+                  "span": "#one per project (secondary group)"
+                },
+                {
+                  "span": ""
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "/gpfs/scratch   "
+                },
+                {
+                  "span": "#one per project (secondary group)"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    [
+      {
+        "div": [
+          {
+            "span": ""
+          },
+          {
+            "navstr": "Backups"
+          }
+        ]
+      },
+      {
+        "div": [
+          {
+            "p": [
+              "We keep incremental backups of /gpfs/home, /gpfs/apps and /gpfs/projects, the frequency of which depends on the amount of data. That said, it is your responsibility as a user of our facilities to backup all your critical data."
+            ]
+          },
+          {
+            "table": [
+              [
+                "Filesystem",
+                "Time to complete copy"
+              ],
+              [
+                "/gpfs/home",
+                "~1 day"
+              ],
+              [
+                "/gpfs/apps",
+                "~1 day"
+              ],
+              [
+                "/gpfs/projects",
+                "3~4 days"
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  ],
+  "MareNostrum 4 and (old) Storage filesystems [#marenostrum-4-and-old-storage-filesystems]": [
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "navstr": "The final location for your old MN4-Storage data is as follows:"
+            },
+            {
+              "code-block": [
+                {
+                  "span": "/gpfs/home/"
+                },
+                {
+                  "span": "<"
+                },
+                {
+                  "span": "PRIMARY_GROUP"
+                },
+                {
+                  "span": ">"
+                },
+                {
+                  "span": "/"
+                },
+                {
+                  "span": "$USER"
+                },
+                {
+                  "span": "/MN4/"
+                },
+                {
+                  "span": "<"
+                },
+                {
+                  "span": "MN4_USER"
+                },
+                {
+                  "span": ">"
+                },
+                {
+                  "span": ""
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "/gpfs/projects/"
+                },
+                {
+                  "span": "<"
+                },
+                {
+                  "span": "GROUP"
+                },
+                {
+                  "span": ">"
+                },
+                {
+                  "span": "/MN4/"
+                },
+                {
+                  "span": "<"
+                },
+                {
+                  "span": "GROUP"
+                },
+                {
+                  "span": ">"
+                },
+                {
+                  "span": ""
+                },
+                {
+                  "br": "\n"
+                },
+                {
+                  "span": "/gpfs/scratch/"
+                },
+                {
+                  "span": "<"
+                },
+                {
+                  "span": "GROUP"
+                },
+                {
+                  "span": ">"
+                },
+                {
+                  "span": "/MN4/"
+                },
+                {
+                  "span": "<"
+                },
+                {
+                  "span": "GROUP"
+                },
+                {
+                  "span": ">"
+                },
+                {
+                  "span": "/"
+                },
+                {
+                  "span": "<"
+                },
+                {
+                  "span": "MN4_USER"
+                },
+                {
+                  "span": ">"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "Slurm changes with performance implications [#slurm-changes-with-performance-implications]": [
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "p": [
+                {
+                  "navstr": "Due to modifications in the current Slurm version, "
+                },
+                {
+                  "em": "srun"
+                },
+                {
+                  "navstr": " no longer considers "
+                },
+                {
+                  "code-inline": "SLURM_CPUS_PER_TASK"
+                },
+                {
+                  "navstr": " and\ndoes not inherit the "
+                },
+                {
+                  "code-inline": "--cpus-per-task"
+                },
+                {
+                  "navstr": " option from "
+                },
+                {
+                  "em": "sbatch"
+                },
+                {
+                  "navstr": "."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                {
+                  "navstr": "Therefore, it is necessary to specify explicitly "
+                },
+                {
+                  "code-inline": "--cpus-per-task"
+                },
+                {
+                  "navstr": " in your "
+                },
+                {
+                  "em": "srun"
+                },
+                {
+                  "navstr": " commands or set the environment variable "
+                },
+                {
+                  "code-inline": "SRUN_CPUS_PER_TASK"
+                },
+                {
+                  "navstr": " instead, for example:"
+                }
+              ]
+            },
+            {
+              "sublist": [
+                "",
+                {
+                  "list": [
+                    {
+                      "li": [
+                        {
+                          "p": [
+                            "Example 1:"
+                          ]
+                        },
+                        {
+                          "code-block": [
+                            {
+                              "span": "[...]"
+                            },
+                            {
+                              "br": "\n"
+                            },
+                            {
+                              "span": "#SBATCH -n 1"
+                            },
+                            {
+                              "br": "\n"
+                            },
+                            {
+                              "span": "#SBATCH -c 2"
+                            },
+                            {
+                              "br": "\n"
+                            },
+                            {
+                              "span": ""
+                            },
+                            {
+                              "br": "\n"
+                            },
+                            {
+                              "span": "srun --cpus-per-task=2 ./openmp_binary"
+                            },
+                            {
+                              "br": "\n"
+                            },
+                            {
+                              "span": ""
+                            },
+                            {
+                              "br": "\n"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "li": [
+                        {
+                          "p": [
+                            "Example 2:"
+                          ]
+                        },
+                        {
+                          "code-block": [
+                            {
+                              "span": "[...]"
+                            },
+                            {
+                              "br": "\n"
+                            },
+                            {
+                              "span": "#SBATCH -n 1"
+                            },
+                            {
+                              "br": "\n"
+                            },
+                            {
+                              "span": "#SBATCH -c 2"
+                            },
+                            {
+                              "br": "\n"
+                            },
+                            {
+                              "span": ""
+                            },
+                            {
+                              "br": "\n"
+                            },
+                            {
+                              "span": "export SRUN_CPUS_PER_TASK=${SLURM_CPUS_PER_TASK}"
+                            },
+                            {
+                              "br": "\n"
+                            },
+                            {
+                              "span": ""
+                            },
+                            {
+                              "br": "\n"
+                            },
+                            {
+                              "span": "srun ./openmp_binary"
+                            },
+                            {
+                              "br": "\n"
+                            },
+                            {
+                              "span": ""
+                            },
+                            {
+                              "br": "\n"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    [
+      {
+        "div": [
+          {
+            "span": ""
+          },
+          {
+            "navstr": "WARNING"
+          }
+        ]
+      },
+      {
+        "div": [
+          {
+            "list": [
+              {
+                "li": [
+                  {
+                    "navstr": "This only applies to srun, not mpirun."
+                  }
+                ]
+              },
+              {
+                "li": [
+                  {
+                    "navstr": "This becomes crucial when executing with more than one thread per process."
+                  }
+                ]
+              },
+              {
+                "li": [
+                  {
+                    "navstr": "If the aforementioned is excluded, thread pinning (thread affinity) will be adversely affected,\nresulting in "
+                  },
+                  {
+                    "em": "threads overlapping on the same cores"
+                  },
+                  {
+                    "navstr": " (hardware threads)."
+                  }
+                ]
+              },
+              {
+                "li": [
+                  {
+                    "navstr": "This will have a "
+                  },
+                  {
+                    "em": "direct impact on the application's performance"
+                  },
+                  {
+                    "navstr": "."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "p": [
+                {
+                  "navstr": "When using mpirun instead of srun, the SLURM"
+                },
+                {
+                  "navstr": ""
+                },
+                {
+                  "navstr": "_"
+                },
+                {
+                  "navstr": ""
+                },
+                {
+                  "navstr": "CPU"
+                },
+                {
+                  "navstr": ""
+                },
+                {
+                  "navstr": "_"
+                },
+                {
+                  "navstr": ""
+                },
+                {
+                  "navstr": "BIND variable must be set to \"none\":"
+                }
+              ]
+            },
+            {
+              "code-block": [
+                {
+                  "span": "export SLURM_CPU_BIND=none"
+                },
+                {
+                  "br": "\n"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "p": [
+                "When using the Nvidia HPC SDK in the accelerated partition, MPI binaries must be run using mpirun, rather than srun. This is due to the Slurm inside the Nvidia SDK not being entirely compatible with Marenostrum5's Slurm configuration, causing it to fail."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "Other considerations [#other-considerations]": [],
+  "Remote Operation Error [#remote-operation-error]": [
+    {
+      "p": [
+        "If you run into an error similar to this one:"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "[gs15r1b68:2016180:0:2016180] ib_mlx5_log.c:179 Remote operation error on mlx5_0:1/IB (synd 0x14 vend 0x89 hw_synd 0/0)"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "[gs15r1b68:2016180:0:2016180] ib_mlx5_log.c:179 DCI QP 0x1b270 wqe[106]: SEND s-e [rqpn 0xce03 rlid 4285] [va 0x7f072bdf5400 len 65 lkey 0xb300f5]"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "p": [
+        "Check that you are using an UCX module, as this error comes from a known bug in the system-wide installation of UCX, running this command should fix the issue:"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "module load ucx"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    }
+  ],
+  "Floating-Point Exception Error [#floating-point-exception-error]": [
+    {
+      "p": [
+        "Another error you might encounter is a floating-point exception, which appears as:"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "Program received signal SIGFPE: Floating-point exception - erroneousarithmetic operation."
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "p": [
+        "This error could also be related to the UCX module. To address it, try loading the UCX module with:"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "module load ucx"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "p": [
+        "By loading the UCX module, you should be able to resolve both types of errors."
+      ]
+    }
+  ],
+  "Hyper-Threading [#hyper-threading]": [
+    {
+      "p": [
+        "All nodes in MareNostrum 5 (mn5) come with Hyper-Threading capability. In this regard, unless you explicitly request to run on SMT, you don't need to\nbe concerned, and you can continue configuring your jobs just as you did in MN4."
+      ]
+    },
+    [
+      {
+        "div": [
+          {
+            "span": ""
+          },
+          {
+            "navstr": "info"
+          }
+        ]
+      },
+      {
+        "div": [
+          {
+            "p": [
+              "We'll soon provide guidance on effective utilization for those interested in leveraging this new functionality."
+            ]
+          }
+        ]
+      }
+    ]
+  ],
+  "page_text": "MareNostrum 5 (mn5)\n\nNEW essential changes! [#new-essential-changes]\n\ninfo This information is provisional and will be available only during the pre-production period.\n\nHPC user accounts management [#hpc-user-accounts-management]\n\n\t*  Users will now have a unique username associated with their (institutional) email address:\n\t\t**  Your \tusername\t can now have resource assignments for \tmultiple projects\t such as BSC, RES, EuroHPC, etc.\n\t\t**  Your username belongs to a primary Unix group (typically corresponding to your institution but without any\nresource allocation) and will have \tan associated secondary group per project\t with resource allocation.\n\t\t**  So you must use \tnewgrp\t (Linux) and \taccount\t (Slurm) with the secondary group\nto manage your projects' data and jobs.\n\t*  A slight modification is applied to existing BSC staff usernames:\n\t\t**  bscXXYYY \t\t\t\t \tbsc0XXYYY\n\t*  A new bsc_command has been developed to easily switch between your projects, called <link>bsc_project[/supportkc/docs/bsc_commands#bsc_project]</link>.\n\nSubmitting jobs [#submitting-jobs]\n\n\t*  When submitting a job, it is now mandatory to specify both the account (which will be the same as the secondary group associated with your project) and the Slurm queue.\n\t*  By specifying the queue, you can send jobs from any login node to any partition.\n\nAvailable storage spaces [#available-storage-spaces]\n\n\t*  New (empty) filesystems:\n```\n /gpfs/home       #one per user account (username)  \n /gpfs/projects   #one per project (secondary group)  \n /gpfs/scratch    #one per project (secondary group) \n```\nBackups We keep incremental backups of /gpfs/home, /gpfs/apps and /gpfs/projects, the frequency of which depends on the amount of data. That said, it is your responsibility as a user of our facilities to backup all your critical data. \n\n<table>\n\tFilesystem | Time to complete copy\n\t/gpfs/home | ~1 day\n\t/gpfs/apps | ~1 day\n\t/gpfs/projects | 3~4 days\n</table>\n\nMareNostrum 4 and (old) Storage filesystems [#marenostrum-4-and-old-storage-filesystems]\n\n\t*  The final location for your old MN4-Storage data is as follows:\n```\n /gpfs/home/ < PRIMARY_GROUP > / $USER /MN4/ < MN4_USER >  \n /gpfs/projects/ < GROUP > /MN4/ < GROUP >  \n /gpfs/scratch/ < GROUP > /MN4/ < GROUP > / < MN4_USER > \n```\n\nSlurm changes with performance implications [#slurm-changes-with-performance-implications]\n\n\t*  Due to modifications in the current Slurm version, srun no longer considers  ``` SLURM_CPUS_PER_TASK ```  and\ndoes not inherit the  ``` --cpus-per-task ```  option from sbatch.\n\t*  Therefore, it is necessary to specify explicitly  ``` --cpus-per-task ```  in your srun commands or set the environment variable  ``` SRUN_CPUS_PER_TASK ```  instead, for example:\n\t\t**  Example 1:\t\n```\n [...] \n #SBATCH -n 1 \n #SBATCH -c 2 \n  \n srun --cpus-per-task=2 ./openmp_binary \n  \n```\n\t\t**  Example 2:\t\n```\n [...] \n #SBATCH -n 1 \n #SBATCH -c 2 \n  \n export SRUN_CPUS_PER_TASK=${SLURM_CPUS_PER_TASK} \n  \n srun ./openmp_binary \n  \n```\nWARNING \n\t*  This only applies to srun, not mpirun.\n\t*  This becomes crucial when executing with more than one thread per process.\n\t*  If the aforementioned is excluded, thread pinning (thread affinity) will be adversely affected,\nresulting in threads overlapping on the same cores (hardware threads).\n\t*  This will have a direct impact on the application's performance.\n\n\t*  When using mpirun instead of srun, the SLURM_CPU_BIND variable must be set to \"none\":\n```\n export SLURM_CPU_BIND=none \n```\n\t*  When using the Nvidia HPC SDK in the accelerated partition, MPI binaries must be run using mpirun, rather than srun. This is due to the Slurm inside the Nvidia SDK not being entirely compatible with Marenostrum5's Slurm configuration, causing it to fail.\n\nOther considerations [#other-considerations]\n\nRemote Operation Error [#remote-operation-error]\n\nIf you run into an error similar to this one:\n\n```\n [gs15r1b68:2016180:0:2016180] ib_mlx5_log.c:179 Remote operation error on mlx5_0:1/IB (synd 0x14 vend 0x89 hw_synd 0/0) \n [gs15r1b68:2016180:0:2016180] ib_mlx5_log.c:179 DCI QP 0x1b270 wqe[106]: SEND s-e [rqpn 0xce03 rlid 4285] [va 0x7f072bdf5400 len 65 lkey 0xb300f5] \n\n```\n\nCheck that you are using an UCX module, as this error comes from a known bug in the system-wide installation of UCX, running this command should fix the issue:\n\n```\n module load ucx \n\n```\n\nFloating-Point Exception Error [#floating-point-exception-error]\n\nAnother error you might encounter is a floating-point exception, which appears as:\n\n```\n Program received signal SIGFPE: Floating-point exception - erroneousarithmetic operation. \n\n```\n\nThis error could also be related to the UCX module. To address it, try loading the UCX module with:\n\n```\n module load ucx \n\n```\n\nBy loading the UCX module, you should be able to resolve both types of errors.\n\nHyper-Threading [#hyper-threading]\n\nAll nodes in MareNostrum 5 (mn5) come with Hyper-Threading capability. In this regard, unless you explicitly request to run on SMT, you don't need to\nbe concerned, and you can continue configuring your jobs just as you did in MN4.\ninfo We'll soon provide guidance on effective utilization for those interested in leveraging this new functionality."
+}

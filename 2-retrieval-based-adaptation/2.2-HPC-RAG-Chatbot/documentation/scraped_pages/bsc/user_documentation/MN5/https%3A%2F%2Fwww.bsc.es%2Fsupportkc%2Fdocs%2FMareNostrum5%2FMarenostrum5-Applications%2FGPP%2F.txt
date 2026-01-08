@@ -1,0 +1,6 @@
+General-Purpose Partition Applications
+
+This section focuses on applications optimized for CPU execution on the GPP. These workloads leverage multi-core parallelism using MPI and OpenMP to maximize performance. Each application will be analyzed based on its execution setup, and strong scaling performance.
+For each dataset, we tested different combinations of  MPI ranks  and  OpenMP threads  on a single  GPP node  (featuring 112 CPU cores) to identify the optimal configuration. After finding the best configuration, we conducted strong scaling tests using multiple nodes.
+The following applications have been benchmarked and analyzed on the GPP to showcase their performance and scalability on CPU-only nodes:
+For each application, you will find its optimal configuration, strong scaling behavior, and a sample job script tailored for the GPP environment.

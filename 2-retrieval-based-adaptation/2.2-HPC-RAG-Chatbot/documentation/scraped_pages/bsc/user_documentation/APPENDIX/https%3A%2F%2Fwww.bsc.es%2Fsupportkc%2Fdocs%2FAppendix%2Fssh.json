@@ -1,0 +1,888 @@
+{
+  "SSH": [],
+  "SSH (Secure Shell) [#ssh-secure-shell]": [
+    [
+      {
+        "em": "SSH"
+      },
+      {
+        "navstr": " is a program that enables secure logins over an insecure\nnetwork. It encrypts all the data passing both ways so that it cannot be read\nif it is intercepted. It also replaces old and insecure tools like\ntelnet, rlogin, rcp, FTP, etc. SSH is a client-server software.\nBoth machines must have ssh installed for it to work."
+      }
+    ],
+    [
+      {
+        "navstr": "We have already installed a ssh server on our machines, and you must have\ninstalled an ssh client on your local machine. SSH is available without\ncharge for almost all versions of UNIX (including Linux and MacOS X).\nFor UNIX and derivatives, we recommend using the "
+      },
+      {
+        "em": "OpenSSH"
+      },
+      {
+        "navstr": " client,\ndownloadable from "
+      },
+      {
+        "link": "http://www.openssh.org[http://www.openssh.org]"
+      },
+      {
+        "navstr": ", and\nfor Windows users, we recommend using "
+      },
+      {
+        "em": "PuTTy"
+      },
+      {
+        "navstr": ", a free ssh client that can\nbe downloaded from "
+      },
+      {
+        "link": "http://www.putty.org[http://www.putty.org]"
+      },
+      {
+        "navstr": "."
+      }
+    ],
+    [
+      {
+        "navstr": "Otherwise, any client compatible with SSH version 2 can be used. If you want to try\na more straightforward client with multi-tab capabilities, we recommend using\n"
+      },
+      {
+        "link": "Solar-PuTTY[https://www.solarwinds.com/free-tools/solar-putty]"
+      },
+      {
+        "navstr": "."
+      }
+    ]
+  ],
+  "Linux (OpenSSH) [#linux-openssh]": [],
+  "Generating an SSH key pair [#generating-an-ssh-key-pair]": [
+    {
+      "p": [
+        "To generate an SSH key pair, you can run the following command:"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "ssh-keygen"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "p": [
+        "You will be prompted to accept your private key's default name and\nlocation, but you can choose another location/name at your convenience:"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "Enter file in which to save the key (/home/<username>/.ssh/id_rsa):"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    [
+      {
+        "div": [
+          {
+            "span": ""
+          },
+          {
+            "navstr": "info"
+          }
+        ]
+      },
+      {
+        "div": [
+          {
+            "p": [
+              {
+                "navstr": "By default, keys are stored in the local machine's "
+              },
+              {
+                "code-inline": "~/.ssh/"
+              },
+              {
+                "navstr": " directory."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "div": [
+          {
+            "span": ""
+          },
+          {
+            "navstr": "caution"
+          }
+        ]
+      },
+      {
+        "div": [
+          {
+            "p": [
+              {
+                "navstr": "Remember that if you create your SSH keys using a different name or location\nthan the defaults, then you'll need to "
+              },
+              {
+                "em": "explicitly point to your private key"
+              },
+              {
+                "navstr": " when you\nrun your ssh login command:"
+              }
+            ]
+          },
+          {
+            "code-block": [
+              {
+                "span": "ssh -i /path/to/my/private-key -l <username> <servername>"
+              },
+              {
+                "br": "\n"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "navstr": "The following two steps are regarding "
+      },
+      {
+        "em": "passphrase"
+      },
+      {
+        "navstr": "; creating\nyour private key without one is possible: "
+      }
+    ],
+    {
+      "code-block": [
+        {
+          "span": "Enter passphrase (empty for no passphrase):"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "Enter same passphrase again:"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "p": [
+        "In the end, you should have an output similar to this:"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "Your identification has been saved in /home/<username>/.ssh/id_rsa."
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "Your public key has been saved in /home/<username>/.ssh/id_rsa.pub."
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "The key fingerprint is:"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "SHA256:uL2hmj/FugVUKW/jvXewAPRupmUkEVzLiJXLX6DHdXk user@support"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "The key's randomart image is:"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "+---[RSA 2048]----+"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "|       .+=.    . |"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "|      .+*o... o E|"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "|      o=.*oo . . |"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "|     . .X = .    |"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "|      o+SX .     |"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "|       ++ X .    |"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "|      .o+* o o   |"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "|     .oo.o. o .  |"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "|    oo+o.  . .   |"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "+----[SHA256]-----+"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    [
+      {
+        "navstr": "Also, the "
+      },
+      {
+        "code-inline": "ssh-keygen"
+      },
+      {
+        "navstr": " command allows you to do something like this:"
+      }
+    ],
+    {
+      "code-block": [
+        {
+          "span": "#For example, to add a comment saying"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "#which user created the key "
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "#on which machine and when"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "ssh-keygen -C \"$(whoami)@$(uname -n)-$(date -I)\""
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    }
+  ],
+  "Copying the public key to the GPFS (remote server) [#copying-the-public-key-to-the-gpfs-remote-server]": [
+    [
+      {
+        "navstr": "So that you can authenticate using your SSH keys, the "
+      },
+      {
+        "em": "public key"
+      },
+      {
+        "navstr": "\nmust be added to the remote server "
+      },
+      {
+        "code-inline": "~/.ssh/authorized_keys"
+      },
+      {
+        "navstr": " file."
+      }
+    ],
+    [
+      {
+        "navstr": "The public key file shares the same name as the private key\nbut adds the suffix "
+      },
+      {
+        "em": ".pub"
+      },
+      {
+        "navstr": "."
+      }
+    ],
+    [
+      {
+        "navstr": "If your public key is "
+      },
+      {
+        "code-inline": "~/.ssh/id_rsa.pub"
+      },
+      {
+        "navstr": " (the default public key file location/name), just do the following:"
+      }
+    ],
+    {
+      "code-block": [
+        {
+          "span": "ssh-copy-id <username>@transfer1.bsc.es"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "p": [
+        "Otherwise, you must explicitly provide the path of your public key:"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "ssh-copy-id -i ~/.ssh/mykey.pub <username>@transfer1.bsc.es"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    [
+      {
+        "div": [
+          {
+            "span": ""
+          },
+          {
+            "navstr": "caution"
+          }
+        ]
+      },
+      {
+        "div": [
+          {
+            "p": [
+              {
+                "navstr": "Ensure that your "
+              },
+              {
+                "code-inline": "~/.ssh"
+              },
+              {
+                "navstr": " directory in the GPFS has the "
+              },
+              {
+                "em": "write permissions for 'group'\n(g) and 'other' (o) disabled"
+              },
+              {
+                "navstr": "; otherwise, SSH authentication will not work, and you will be\nprompted for the password anyway."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "div": [
+          {
+            "span": ""
+          },
+          {
+            "navstr": "IMPORTANT"
+          }
+        ]
+      },
+      {
+        "div": [
+          {
+            "p": [
+              {
+                "em": "Never share your private key"
+              },
+              {
+                "navstr": "; it has to remain on your local machine."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  ],
+  "Creating a config file for Linux [#creating-a-config-file-for-linux]": [
+    {
+      "p": [
+        "In Linux-based systems, a config file can be created to make the login process into\na machine faster. If properly configured, there is no need to specify the username,\nand an alias can be used for each machine. "
+      ]
+    },
+    {
+      "p": [
+        "First of all, create the config file as shown below: "
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "vim ~/.ssh/config"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "p": [
+        "Once editing it, you can specify multiple aliases for each host you want. An example for the MareNostrum5 logins would be: "
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "Host            gpp gpp1 glogin1 glogin1.bsc.es"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "HostName        glogin1.bsc.es"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "User            <your-username>"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "Host            gpp2 glogin22 glogin2.bsc.es"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "HostName        glogin2.bsc.es"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "User            <your-username>"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "Host            acc acc1 alogin1 alogin1.bsc.es"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "HostName        alogin1.bsc.es"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "User            <your-username>"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "p": [
+        "If your SSH Keys are set up correctly, you should be able to access the 'glogin1' of MareNostrum5 (glogin1.bsc.es),\nfor example, by simply executing any of the following commands: "
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "ssh glogin1"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "ssh gpp"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "ssh gpp1"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "ssh glogin1.bsc.es"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "p": [
+        "Options you use in an SSH command can also be specified in your config file: "
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "#ssh command:"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "ssh gpp1 -o ForwardX11=true"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "#~/.ssh/config file:"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "Host            gpp gpp1 glogin1 glogin1.bsc.es"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "HostName        glogin1.bsc.es"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "User            <your-username>"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "ForwardX11      true"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    }
+  ],
+  "Known issue when accessing too-old machines [#known-issue-when-accessing-too-old-machines]": [
+    [
+      {
+        "navstr": "Chances are if you've installed a newer version of the ssh client,\nyou could get an error when accessing an old machine like the BSC's cluster "
+      },
+      {
+        "em": "MinoTauro"
+      },
+      {
+        "navstr": ":"
+      }
+    ],
+    {
+      "code-block": [
+        {
+          "span": "Unable to negotiate with <your IP> port 22: no matching host key type found. Their offer: ssh-rsa,ssh-dss"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    {
+      "p": [
+        "Then you might need to add some options to your ssh command, for example:"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "ssh -o HostKeyAlgorithms=+ssh-rsa -o PubkeyAcceptedKeyTypes=+ssh-rsa <username>@mt1.bsc.es"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    },
+    [
+      {
+        "navstr": "Or in the "
+      },
+      {
+        "code-inline": "~/.ssh/config"
+      },
+      {
+        "navstr": " file: "
+      }
+    ],
+    {
+      "code-block": [
+        {
+          "span": "Host                        mt mt1 mt1.bsc.es"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "HostName                    mt1.bsc.es"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "User                        <your-username>"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "HostKeyAlgorithms           +ssh-rsa"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "PubkeyAcceptedKeyTypes      +ssh-rsa"
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    }
+  ],
+  "Windows (PuTTy) [#windows-putty]": [
+    {
+      "p": [
+        "This section describes installing, configuring and using PuTTy on\nWindows machines, as it is the most known Windows SSH client.\nNo matter your client, you will need to specify the following information:"
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "navstr": "Select SSH as default protocol"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "Select port 22"
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "Specify the remote machine and username"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "p": [
+        "For example with putty client:"
+      ]
+    },
+    {
+      "p": [
+        ""
+      ]
+    },
+    [
+      {
+        "navstr": "This is the first window that you will see at putty startup. Once\nfinished, press the "
+      },
+      {
+        "em": "Open"
+      },
+      {
+        "navstr": " button. If it is your first connection to the\nmachine, your will get a "
+      },
+      {
+        "em": "Warning"
+      },
+      {
+        "navstr": " telling you that the host key from the\nserver is unknown, and will ask you if you are agree to cache the new host\nkey, press Yes."
+      }
+    ],
+    {
+      "p": [
+        ""
+      ]
+    },
+    [
+      {
+        "div": [
+          {
+            "span": ""
+          },
+          {
+            "navstr": "caution"
+          }
+        ]
+      },
+      {
+        "div": [
+          {
+            "p": [
+              {
+                "navstr": "If you see this warning another time and you haven't modified\nor reinstalled the ssh client, please do "
+              },
+              {
+                "em": "not"
+              },
+              {
+                "navstr": " log in, and contact us as\nsoon as possible (see "
+              },
+              {
+                "link": "Getting Help[/supportkc/FAQ#howwhen-may-i-contact-support-team]"
+              },
+              {
+                "navstr": "."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    {
+      "p": [
+        "Finally, a new window will appear asking for your login and\npassword:"
+      ]
+    },
+    {
+      "p": [
+        ""
+      ]
+    }
+  ],
+  "Generating SSH keys with PuTTY [#generating-ssh-keys-with-putty]": [
+    {
+      "p": [
+        "First of all, open PuTTY Key Generator. You should select Type RSA and 2048 or 4096 bits, then hit the \"Generate\" button. "
+      ]
+    },
+    {
+      "p": [
+        ""
+      ]
+    },
+    {
+      "p": [
+        "After that, you will have to move the mouse pointer inside the blue rectangle, as in picture:"
+      ]
+    },
+    {
+      "p": [
+        ""
+      ]
+    },
+    {
+      "p": [
+        "You will find and output similar to the following picture when completed"
+      ]
+    },
+    {
+      "p": [
+        ""
+      ]
+    },
+    {
+      "p": [
+        "This is your public key, you can copy the text in the upper text box to the notepad and save the file. On the other hand, click on \"Save private key\" as in the previous picture, then export this file to your desired path. "
+      ]
+    },
+    {
+      "p": [
+        "You can close PuTTY Key Generator and open PuTTY by this time, "
+      ]
+    },
+    {
+      "p": [
+        "To use your recently saved private key go to Connection -> SSH -> Auth, click on Browse... and select the file. "
+      ]
+    },
+    {
+      "p": [
+        ""
+      ]
+    }
+  ],
+  "page_text": "SSH\n\nSSH (Secure Shell) [#ssh-secure-shell]\n\nSSH  is a program that enables secure logins over an insecure\nnetwork. It encrypts all the data passing both ways so that it cannot be read\nif it is intercepted. It also replaces old and insecure tools like\ntelnet, rlogin, rcp, FTP, etc. SSH is a client-server software.\nBoth machines must have ssh installed for it to work.\nWe have already installed a ssh server on our machines, and you must have\ninstalled an ssh client on your local machine. SSH is available without\ncharge for almost all versions of UNIX (including Linux and MacOS X).\nFor UNIX and derivatives, we recommend using the  OpenSSH  client,\ndownloadable from  <link>http://www.openssh.org[http://www.openssh.org]</link> , and\nfor Windows users, we recommend using  PuTTy , a free ssh client that can\nbe downloaded from  <link>http://www.putty.org[http://www.putty.org]</link> .\nOtherwise, any client compatible with SSH version 2 can be used. If you want to try\na more straightforward client with multi-tab capabilities, we recommend using\n <link>Solar-PuTTY[https://www.solarwinds.com/free-tools/solar-putty]</link> .\n\nLinux (OpenSSH) [#linux-openssh]\n\nGenerating an SSH key pair [#generating-an-ssh-key-pair]\n\nTo generate an SSH key pair, you can run the following command:\n\n```\n ssh-keygen \n\n```\n\nYou will be prompted to accept your private key's default name and\nlocation, but you can choose another location/name at your convenience:\n\n```\n Enter file in which to save the key (/home/<username>/.ssh/id_rsa): \n\n```\n\ninfo By default, keys are stored in the local machine's  ``` ~/.ssh/ ```  directory.\ncaution Remember that if you create your SSH keys using a different name or location\nthan the defaults, then you'll need to explicitly point to your private key when you\nrun your ssh login command: \n```\n ssh -i /path/to/my/private-key -l <username> <servername> \n\n```\nThe following two steps are regarding  passphrase ; creating\nyour private key without one is possible:\n\n```\n Enter passphrase (empty for no passphrase): \n Enter same passphrase again: \n\n```\n\nIn the end, you should have an output similar to this:\n\n```\n Your identification has been saved in /home/<username>/.ssh/id_rsa. \n Your public key has been saved in /home/<username>/.ssh/id_rsa.pub. \n The key fingerprint is: \n SHA256:uL2hmj/FugVUKW/jvXewAPRupmUkEVzLiJXLX6DHdXk user@support \n The key's randomart image is: \n +---[RSA 2048]----+ \n |       .+=.    . | \n |      .+*o... o E| \n |      o=.*oo . . | \n |     . .X = .    | \n |      o+SX .     | \n |       ++ X .    | \n |      .o+* o o   | \n |     .oo.o. o .  | \n |    oo+o.  . .   | \n +----[SHA256]-----+ \n\n```\n\nAlso, the   ``` ssh-keygen ```   command allows you to do something like this:\n\n```\n #For example, to add a comment saying \n #which user created the key  \n #on which machine and when \n  \n ssh-keygen -C \"$(whoami)@$(uname -n)-$(date -I)\" \n\n```\n\nCopying the public key to the GPFS (remote server) [#copying-the-public-key-to-the-gpfs-remote-server]\n\nSo that you can authenticate using your SSH keys, the  public key \nmust be added to the remote server   ``` ~/.ssh/authorized_keys ```   file.\nThe public key file shares the same name as the private key\nbut adds the suffix  .pub .\nIf your public key is   ``` ~/.ssh/id_rsa.pub ```   (the default public key file location/name), just do the following:\n\n```\n ssh-copy-id <username>@transfer1.bsc.es \n\n```\n\nOtherwise, you must explicitly provide the path of your public key:\n\n```\n ssh-copy-id -i ~/.ssh/mykey.pub <username>@transfer1.bsc.es \n\n```\n\ncaution Ensure that your  ``` ~/.ssh ```  directory in the GPFS has the write permissions for 'group'\n(g) and 'other' (o) disabled; otherwise, SSH authentication will not work, and you will be\nprompted for the password anyway.\nIMPORTANT Never share your private key; it has to remain on your local machine.\n\nCreating a config file for Linux [#creating-a-config-file-for-linux]\n\nIn Linux-based systems, a config file can be created to make the login process into\na machine faster. If properly configured, there is no need to specify the username,\nand an alias can be used for each machine. \nFirst of all, create the config file as shown below: \n\n```\n vim ~/.ssh/config \n\n```\n\nOnce editing it, you can specify multiple aliases for each host you want. An example for the MareNostrum5 logins would be: \n\n```\n Host            gpp gpp1 glogin1 glogin1.bsc.es \n HostName        glogin1.bsc.es \n User            <your-username> \n  \n Host            gpp2 glogin22 glogin2.bsc.es \n HostName        glogin2.bsc.es \n User            <your-username> \n  \n Host            acc acc1 alogin1 alogin1.bsc.es \n HostName        alogin1.bsc.es \n User            <your-username> \n\n```\n\nIf your SSH Keys are set up correctly, you should be able to access the 'glogin1' of MareNostrum5 (glogin1.bsc.es),\nfor example, by simply executing any of the following commands: \n\n```\n ssh glogin1 \n ssh gpp \n ssh gpp1 \n ssh glogin1.bsc.es \n\n```\n\nOptions you use in an SSH command can also be specified in your config file: \n\n```\n #ssh command: \n ssh gpp1 -o ForwardX11=true \n\n```\n\n```\n #~/.ssh/config file: \n Host            gpp gpp1 glogin1 glogin1.bsc.es \n HostName        glogin1.bsc.es \n User            <your-username> \n ForwardX11      true \n\n```\n\nKnown issue when accessing too-old machines [#known-issue-when-accessing-too-old-machines]\n\nChances are if you've installed a newer version of the ssh client,\nyou could get an error when accessing an old machine like the BSC's cluster  MinoTauro :\n\n```\n Unable to negotiate with <your IP> port 22: no matching host key type found. Their offer: ssh-rsa,ssh-dss \n\n```\n\nThen you might need to add some options to your ssh command, for example:\n\n```\n ssh -o HostKeyAlgorithms=+ssh-rsa -o PubkeyAcceptedKeyTypes=+ssh-rsa <username>@mt1.bsc.es \n\n```\n\nOr in the   ``` ~/.ssh/config ```   file:\n\n```\n Host                        mt mt1 mt1.bsc.es \n HostName                    mt1.bsc.es \n User                        <your-username> \n HostKeyAlgorithms           +ssh-rsa \n PubkeyAcceptedKeyTypes      +ssh-rsa \n\n```\n\nWindows (PuTTy) [#windows-putty]\n\nThis section describes installing, configuring and using PuTTy on\nWindows machines, as it is the most known Windows SSH client.\nNo matter your client, you will need to specify the following information:\n\n\t*  Select SSH as default protocol\n\t*  Select port 22\n\t*  Specify the remote machine and username\nFor example with putty client:\n\nThis is the first window that you will see at putty startup. Once\nfinished, press the  Open  button. If it is your first connection to the\nmachine, your will get a  Warning  telling you that the host key from the\nserver is unknown, and will ask you if you are agree to cache the new host\nkey, press Yes.\n\ncaution If you see this warning another time and you haven't modified\nor reinstalled the ssh client, please do not log in, and contact us as\nsoon as possible (see <link>Getting Help[/supportkc/FAQ#howwhen-may-i-contact-support-team]</link>.\nFinally, a new window will appear asking for your login and\npassword:\n\nGenerating SSH keys with PuTTY [#generating-ssh-keys-with-putty]\n\nFirst of all, open PuTTY Key Generator. You should select Type RSA and 2048 or 4096 bits, then hit the \"Generate\" button. \n\nAfter that, you will have to move the mouse pointer inside the blue rectangle, as in picture:\n\nYou will find and output similar to the following picture when completed\n\nThis is your public key, you can copy the text in the upper text box to the notepad and save the file. On the other hand, click on \"Save private key\" as in the previous picture, then export this file to your desired path. \nYou can close PuTTY Key Generator and open PuTTY by this time, \nTo use your recently saved private key go to Connection -> SSH -> Auth, click on Browse... and select the file."
+}

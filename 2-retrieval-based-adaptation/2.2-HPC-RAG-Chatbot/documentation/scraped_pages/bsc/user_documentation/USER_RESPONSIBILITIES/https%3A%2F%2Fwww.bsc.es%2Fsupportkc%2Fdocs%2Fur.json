@@ -1,0 +1,112 @@
+{
+  "User Responsibilities": [
+    [
+      {
+        "navstr": "Before getting access to your account, "
+      },
+      {
+        "em": "both you and your responsible"
+      },
+      {
+        "navstr": " have to sign the User Responsibilities document, otherwise, your account won't be processed. To do this you should carry out the following steps:"
+      }
+    ],
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "navstr": "You should log in at the portal with your email and password associated with your account (HPC Portal, HPC Accounts, User Portal): "
+            },
+            {
+              "link": "https://hpcportal.bsc.es/[https://hpcportal.bsc.es/]"
+            },
+            {
+              "navstr": ". Bear in mind that this account is separated from your LDAP account (BSC email, etc) and HPC account (Machine access)."
+            }
+          ]
+        }
+      ]
+    },
+    [
+      {
+        "div": [
+          {
+            "span": ""
+          },
+          {
+            "navstr": "info"
+          }
+        ]
+      },
+      {
+        "div": [
+          {
+            "p": [
+              {
+                "navstr": "In case of a first access or forgotten password, you can reset it from the following link: "
+              },
+              {
+                "em": "https://hpcportal.bsc.es/recover-password"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    {
+      "p": [
+        ""
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "navstr": "Access the following link within the email that support has sent you and read/accept the terms and conditions."
+            }
+          ]
+        }
+      ]
+    },
+    [
+      {
+        "div": [
+          {
+            "span": ""
+          },
+          {
+            "navstr": "caution"
+          }
+        ]
+      },
+      {
+        "div": [
+          {
+            "p": [
+              {
+                "navstr": "If you are a RES user, to perform the above steps follow the links in the RES Intranet Area: "
+              },
+              {
+                "link": "Log in[https://www.bsc.es/res-intranet/]"
+              },
+              {
+                "navstr": " and "
+              },
+              {
+                "link": "Recover Password[https://www.bsc.es/res-intranet/recover-password]"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    {
+      "p": [
+        ""
+      ]
+    }
+  ],
+  "page_text": "User Responsibilities\n\nBefore getting access to your account,  both you and your responsible  have to sign the User Responsibilities document, otherwise, your account won't be processed. To do this you should carry out the following steps:\n\n\t*  You should log in at the portal with your email and password associated with your account (HPC Portal, HPC Accounts, User Portal): <link>https://hpcportal.bsc.es/[https://hpcportal.bsc.es/]</link>. Bear in mind that this account is separated from your LDAP account (BSC email, etc) and HPC account (Machine access).\ninfo In case of a first access or forgotten password, you can reset it from the following link: https://hpcportal.bsc.es/recover-password\n\n\t*  Access the following link within the email that support has sent you and read/accept the terms and conditions.\ncaution If you are a RES user, to perform the above steps follow the links in the RES Intranet Area: <link>Log in[https://www.bsc.es/res-intranet/]</link> and <link>Recover Password[https://www.bsc.es/res-intranet/recover-password]</link>"
+}

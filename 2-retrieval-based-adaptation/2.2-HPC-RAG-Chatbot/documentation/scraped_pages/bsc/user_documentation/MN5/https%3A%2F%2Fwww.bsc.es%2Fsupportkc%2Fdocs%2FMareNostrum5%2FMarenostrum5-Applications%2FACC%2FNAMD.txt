@@ -1,0 +1,83 @@
+Accelerated Partition Applications
+
+NAMD [#namd]
+
+Overview [#overview]
+
+NAMD is a parallel molecular dynamics code designed for high-performance simulation of large biomolecular systems. Based on Charm++ parallel objects, NAMD scales to hundreds of cores for typical simulations and beyond 500,000 cores for the largest simulations.
+
+Test Datasets [#test-datasets]
+
+In our performance evaluation, we used the following input dataset:
+
+	*  20stmv2fs.namd
+Dataset characteristics:
+
+	*  522 replication of the original STMV dataset from the official NAMD site.
+	*  contains roughly 20 million atoms.
+
+Test Case: 20stmv2fs.namd [#test-case-20stmv2fsnamd]
+
+Sample Job Script [#sample-job-script]
+
+Below is a sample job script for running CP2K with the 20stmv2fs.namd input file:
+
+```
+ #!/bin/bash  
+  
+  #SBATCH --job-name=namd_run  
+  #SBATCH --nodes=1  
+  #SBATCH --ntasks-per-node=4  # Number of MPI ranks per node  
+  #SBATCH --cpus-per-task=20     # Number of OpenMP threads per MPI rank  
+  #SBATCH --time=04:00:00  
+  #SBATCH --output=namd_out.out  
+  #SBATCH --error=namd_out.err  
+  #SBATCH --gres=gpu:4          # Specify the number of GPUs to be used for each node  
+  #SBATCH --account=xxxx        # Specify the account  
+  #SBATCH --partition= acc       # Running on the ACC partition  
+  #SBATCH --qos=xxxxx           # Define the appropriate QoS  
+  
+  # Load required modules  
+ module purge 
+ module load openmpi/4.1.5-gcc-mt cuda fftw/3.3.10-gcc-ompi tcl ucx/1.15.0 namd/3.0b3-gcc-ompi 
+  
+  # Set environment variables  
+  export   SLURM_CPU_BIND = none 
+  
+  
+  # Run NAMD simulation  
+ mpirun namd3 +ppn  18  +setcpuaffinity +pemap  1 -18,21-38,41-58,61-78 +commap  0,20 ,40,60 +devices  0,1 ,2,3 20stmv2fs.namd 
+  
+
+```
+
+Single Node Performance Results [#single-node-performance-results]
+
+The table below shows performance results for different  MPI rank  OpenMP thread  configurations on a single ACC node (80 cores total and 4 GPUs). Lower values of WallTime(s) indicate better performance.
+
+<table>
+	Nodes | ntasks_per_node | cpus_per_task | WallTime_Result(s)
+	1 | 1 | 80 | 369.590637
+	ð1 | 4 | 20 | 332.574585
+</table>
+
+Optimal Configuration : 4 MPI ranks  20 OpenMP thread per rank.
+
+Multi-Node Scaling Results [#multi-node-scaling-results]
+
+Using the optimal configuration (4 MPI ranks  20 OpenMP thread), we tested strong scaling from 1 to 16 nodes:
+
+<table>
+	Nodes | ntasks | ntasks_per_node | cpus_per_task | WallTime_Result(s) | Speedup
+	1 | 4 | 4 | 20 | 332.574585 | 1.00
+	2 | 8 | 4 | 20 | 150.285614 | 2.21
+	4 | 16 | 4 | 20 | 88.438148 | 3.76
+	8 | 32 | 4 | 20 | 31.050617 | 10.71
+	16 | 64 | 4 | 20 | 19.972477 | 16.65
+</table>
+
+Multi-Node Performance Visualization [#multi-node-performance-visualization]
+
+The chart below shows the scaling performance across multiple nodes: 
+
+NAMD demonstrates excellent strong scaling, particularly from 4 to 16 nodes, with near-linear speedup (up to 16.65 on 16 nodes). This suggests that the workload is well-parallelized and communication-efficient across the tested range. Ideal for large-scale molecular dynamics simulations.

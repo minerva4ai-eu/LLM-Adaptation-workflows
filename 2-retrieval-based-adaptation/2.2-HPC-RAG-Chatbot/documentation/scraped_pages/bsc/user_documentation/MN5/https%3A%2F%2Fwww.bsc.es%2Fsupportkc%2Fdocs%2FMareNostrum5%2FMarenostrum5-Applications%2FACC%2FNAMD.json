@@ -1,0 +1,460 @@
+{
+  "Accelerated Partition Applications": [],
+  "NAMD [#namd]": [],
+  "Overview [#overview]": [
+    {
+      "p": [
+        "NAMD is a parallel molecular dynamics code designed for high-performance simulation of large biomolecular systems. Based on Charm++ parallel objects, NAMD scales to hundreds of cores for typical simulations and beyond 500,000 cores for the largest simulations."
+      ]
+    }
+  ],
+  "Test Datasets [#test-datasets]": [
+    {
+      "p": [
+        "In our performance evaluation, we used the following input dataset:"
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "em": "20stmv2fs.namd"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "p": [
+        "Dataset characteristics:"
+      ]
+    },
+    {
+      "list": [
+        {
+          "li": [
+            {
+              "navstr": "522 replication of the original STMV dataset from the official NAMD site."
+            }
+          ]
+        },
+        {
+          "li": [
+            {
+              "navstr": "contains roughly 20 million atoms."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "Test Case: 20stmv2fs.namd [#test-case-20stmv2fsnamd]": [],
+  "Sample Job Script [#sample-job-script]": [
+    {
+      "p": [
+        "Below is a sample job script for running CP2K with the 20stmv2fs.namd input file:"
+      ]
+    },
+    {
+      "code-block": [
+        {
+          "span": "#!/bin/bash"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "#SBATCH --job-name=namd_run"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "#SBATCH --nodes=1"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "#SBATCH --ntasks-per-node=4  # Number of MPI ranks per node"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "#SBATCH --cpus-per-task=20     # Number of OpenMP threads per MPI rank"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "#SBATCH --time=04:00:00"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "#SBATCH --output=namd_out.out"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "#SBATCH --error=namd_out.err"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "#SBATCH --gres=gpu:4          # Specify the number of GPUs to be used for each node"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "#SBATCH --account=xxxx        # Specify the account"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "#SBATCH --partition= acc       # Running on the ACC partition"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "#SBATCH --qos=xxxxx           # Define the appropriate QoS"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "# Load required modules"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "module purge"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "module load openmpi/4.1.5-gcc-mt cuda fftw/3.3.10-gcc-ompi tcl ucx/1.15.0 namd/3.0b3-gcc-ompi"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "# Set environment variables"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "export"
+        },
+        {
+          "span": " "
+        },
+        {
+          "span": "SLURM_CPU_BIND"
+        },
+        {
+          "span": "="
+        },
+        {
+          "span": "none"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "span": "# Run NAMD simulation"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": "mpirun namd3 +ppn "
+        },
+        {
+          "span": "18"
+        },
+        {
+          "span": " +setcpuaffinity +pemap "
+        },
+        {
+          "span": "1"
+        },
+        {
+          "span": "-18,21-38,41-58,61-78 +commap "
+        },
+        {
+          "span": "0,20"
+        },
+        {
+          "span": ",40,60 +devices "
+        },
+        {
+          "span": "0,1"
+        },
+        {
+          "span": ",2,3 20stmv2fs.namd"
+        },
+        {
+          "br": "\n"
+        },
+        {
+          "span": ""
+        },
+        {
+          "br": "\n"
+        }
+      ]
+    }
+  ],
+  "Single Node Performance Results [#single-node-performance-results]": [
+    [
+      {
+        "navstr": "The table below shows performance results for different "
+      },
+      {
+        "em": "MPI rank  OpenMP thread"
+      },
+      {
+        "navstr": " configurations on a single ACC node (80 cores total and 4 GPUs). Lower values of WallTime(s) indicate better performance."
+      }
+    ],
+    {
+      "table": [
+        [
+          "Nodes",
+          "ntasks_per_node",
+          "cpus_per_task",
+          "WallTime_Result(s)"
+        ],
+        [
+          "1",
+          "1",
+          "80",
+          "369.590637"
+        ],
+        [
+          "\u00f0\u009f\u008f\u00861",
+          "4",
+          "20",
+          "332.574585"
+        ]
+      ]
+    },
+    [
+      {
+        "em": "Optimal Configuration"
+      },
+      {
+        "navstr": ": 4 MPI ranks  20 OpenMP thread per rank."
+      }
+    ]
+  ],
+  "Multi-Node Scaling Results [#multi-node-scaling-results]": [
+    {
+      "p": [
+        "Using the optimal configuration (4 MPI ranks  20 OpenMP thread), we tested strong scaling from 1 to 16 nodes:"
+      ]
+    },
+    {
+      "table": [
+        [
+          "Nodes",
+          "ntasks",
+          "ntasks_per_node",
+          "cpus_per_task",
+          "WallTime_Result(s)",
+          "Speedup"
+        ],
+        [
+          "1",
+          "4",
+          "4",
+          "20",
+          "332.574585",
+          "1.00"
+        ],
+        [
+          "2",
+          "8",
+          "4",
+          "20",
+          "150.285614",
+          "2.21"
+        ],
+        [
+          "4",
+          "16",
+          "4",
+          "20",
+          "88.438148",
+          "3.76"
+        ],
+        [
+          "8",
+          "32",
+          "4",
+          "20",
+          "31.050617",
+          "10.71"
+        ],
+        [
+          "16",
+          "64",
+          "4",
+          "20",
+          "19.972477",
+          "16.65"
+        ]
+      ]
+    }
+  ],
+  "Multi-Node Performance Visualization [#multi-node-performance-visualization]": [
+    {
+      "p": [
+        "The chart below shows the scaling performance across multiple nodes: "
+      ]
+    },
+    {
+      "p": [
+        ""
+      ]
+    },
+    {
+      "p": [
+        "NAMD demonstrates excellent strong scaling, particularly from 4 to 16 nodes, with near-linear speedup (up to 16.65 on 16 nodes). This suggests that the workload is well-parallelized and communication-efficient across the tested range. Ideal for large-scale molecular dynamics simulations."
+      ]
+    }
+  ],
+  "page_text": "Accelerated Partition Applications\n\nNAMD [#namd]\n\nOverview [#overview]\n\nNAMD is a parallel molecular dynamics code designed for high-performance simulation of large biomolecular systems. Based on Charm++ parallel objects, NAMD scales to hundreds of cores for typical simulations and beyond 500,000 cores for the largest simulations.\n\nTest Datasets [#test-datasets]\n\nIn our performance evaluation, we used the following input dataset:\n\n\t*  20stmv2fs.namd\nDataset characteristics:\n\n\t*  522 replication of the original STMV dataset from the official NAMD site.\n\t*  contains roughly 20 million atoms.\n\nTest Case: 20stmv2fs.namd [#test-case-20stmv2fsnamd]\n\nSample Job Script [#sample-job-script]\n\nBelow is a sample job script for running CP2K with the 20stmv2fs.namd input file:\n\n```\n #!/bin/bash  \n  \n  #SBATCH --job-name=namd_run  \n  #SBATCH --nodes=1  \n  #SBATCH --ntasks-per-node=4  # Number of MPI ranks per node  \n  #SBATCH --cpus-per-task=20     # Number of OpenMP threads per MPI rank  \n  #SBATCH --time=04:00:00  \n  #SBATCH --output=namd_out.out  \n  #SBATCH --error=namd_out.err  \n  #SBATCH --gres=gpu:4          # Specify the number of GPUs to be used for each node  \n  #SBATCH --account=xxxx        # Specify the account  \n  #SBATCH --partition= acc       # Running on the ACC partition  \n  #SBATCH --qos=xxxxx           # Define the appropriate QoS  \n  \n  # Load required modules  \n module purge \n module load openmpi/4.1.5-gcc-mt cuda fftw/3.3.10-gcc-ompi tcl ucx/1.15.0 namd/3.0b3-gcc-ompi \n  \n  # Set environment variables  \n  export   SLURM_CPU_BIND = none \n  \n  \n  # Run NAMD simulation  \n mpirun namd3 +ppn  18  +setcpuaffinity +pemap  1 -18,21-38,41-58,61-78 +commap  0,20 ,40,60 +devices  0,1 ,2,3 20stmv2fs.namd \n  \n\n```\n\nSingle Node Performance Results [#single-node-performance-results]\n\nThe table below shows performance results for different  MPI rank  OpenMP thread  configurations on a single ACC node (80 cores total and 4 GPUs). Lower values of WallTime(s) indicate better performance.\n\n<table>\n\tNodes | ntasks_per_node | cpus_per_task | WallTime_Result(s)\n\t1 | 1 | 80 | 369.590637\n\t\u00f0\u009f\u008f\u00861 | 4 | 20 | 332.574585\n</table>\n\nOptimal Configuration : 4 MPI ranks  20 OpenMP thread per rank.\n\nMulti-Node Scaling Results [#multi-node-scaling-results]\n\nUsing the optimal configuration (4 MPI ranks  20 OpenMP thread), we tested strong scaling from 1 to 16 nodes:\n\n<table>\n\tNodes | ntasks | ntasks_per_node | cpus_per_task | WallTime_Result(s) | Speedup\n\t1 | 4 | 4 | 20 | 332.574585 | 1.00\n\t2 | 8 | 4 | 20 | 150.285614 | 2.21\n\t4 | 16 | 4 | 20 | 88.438148 | 3.76\n\t8 | 32 | 4 | 20 | 31.050617 | 10.71\n\t16 | 64 | 4 | 20 | 19.972477 | 16.65\n</table>\n\nMulti-Node Performance Visualization [#multi-node-performance-visualization]\n\nThe chart below shows the scaling performance across multiple nodes: \n\nNAMD demonstrates excellent strong scaling, particularly from 4 to 16 nodes, with near-linear speedup (up to 16.65 on 16 nodes). This suggests that the workload is well-parallelized and communication-efficient across the tested range. Ideal for large-scale molecular dynamics simulations."
+}
