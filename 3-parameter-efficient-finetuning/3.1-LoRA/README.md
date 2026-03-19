@@ -5,7 +5,7 @@ This notebook demonstrates how to fine-tune a language model using **Parameter-E
 
 Instead of updating all model weights, LoRA enables efficient adaptation by training a small number of additional parameters. This significantly reduces computational cost while still allowing the model to learn domain-specific behavior.
 
-TNotebook to focus on:
+Notebook to focus on:
 - Use professional, clinical language  
 - Provide structured and cautious medical responses  
 - Adapt to medical domain knowledge from the dataset  
