@@ -22,7 +22,7 @@ LLM-Adaptation-workflows/
 │
 ├── 3-parameter-efficient-finetuning/
 │   ├── 3.1-lora/
-│   └── 3.2-peft/
+│   └── 3.2-qlora/
 │
 ├── 4-domain-data-adaptation/
 │   ├── 4.1-dapt/
@@ -147,6 +147,12 @@ If you have any suggestions or would like to contribute improvements to this rep
 [2] How to serve LLMs using vLLM and create a simple RAG application in MareNostrum 5 [AI-Support serve-LLMs-vllm-and-RAG](https://gitlab.bsc.es/ai-support/serve-llms-vllm-and-rag)
 
 [3] Chatbot implemented in MareNostrum 5 (2.2-HPC-RAG-Chatbot) [AI-Support HPC-RAG](https://gitlab.bsc.es/ai-support/hpc-rag) 
+
+[4] ashworks1706. (2023). RLHF from scratch tutorial notebook [Google Colab Notebook](https://colab.research.google.com/github/ashworks1706/rlhf-from-scratch/blob/main/tutorial.ipynb) or [GitHub](https://github.com/ashworks1706/rlhf-from-scratch/)
+
+[5] Ha, V. Q. (2025, August 7). Building an RLHF pipeline for LLMs: A beginner-friendly tutorial. [Medium.](https://medium.com/@vi.ha.engr/building-an-rlhf-pipeline-for-llms-a-beginner-friendly-tutorial-21112bfcff9b)
+
+[6] [MINERVA Best Practices guide](https://github.com/minerva4ai-eu/best-practice-guides/tree/main)
 
 ---
 
