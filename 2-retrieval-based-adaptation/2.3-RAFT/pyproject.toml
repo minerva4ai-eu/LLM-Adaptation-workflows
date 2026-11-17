@@ -1,0 +1,77 @@
+[project]
+name = "raft"
+version = "0.1.0"
+description = "RAFT fine-tuning (Qwen3.5) for HPC documentation QA: scraping, dataset generation, training, evaluation"
+requires-python = ">=3.11,<3.13"   # ROCm 7.2 torch wheels exist for 3.11 and 3.12
+
+# Hardware-agnostic dependencies. Pick a backend with --extra rocm (or --extra cuda).
+dependencies = [
+    "lightning>=2.5",
+    "transformers>=5.0,<6",
+    "peft>=0.17",
+    "accelerate>=1.0",
+    "flash-linear-attention>=0.5",   
+    "hydra-core>=1.3",
+    "omegaconf>=2.3",
+    "numpy>=2",
+    "tqdm",
+    "requests",
+]
+
+[project.optional-dependencies]
+# ── GPU backends (mutually exclusive) ────────────────────────────────────────
+rocm = [
+    "torch>=2.11,<2.13",     # resolved from the ROCm 7.2 index (see [tool.uv.sources])
+    "triton-rocm; sys_platform == 'linux'",  # torch's ROCm wheels pin it; it only exists on that same index
+    "bitsandbytes>=0.48",    # only needed for load_in_4bit / load_in_8bit
+]
+cuda = [
+    # TODO: torch (CUDA index), bitsandbytes, ...
+]
+# Optional: DeepSpeed (needs torch at build time; see [tool.uv.extra-build-dependencies])
+deepspeed = ["deepspeed>=0.18"]
+
+# ── Pipeline stages ──────────────────────────────────────────────────────────
+data = [   # scrape_documentations.py + generate_raft_dataset.py
+    "beautifulsoup4",
+    "lxml",
+    "tiktoken",
+    "openai>=2",
+    "tenacity",
+]
+eval = [   # evaluate.py
+    "nltk",
+    "rouge-score",
+    "rank-bm25",
+]
+tracking = ["wandb"]   # optional; train.py falls back to CSV logging
+
+[tool.uv]
+package = false   
+environments = ["sys_platform == 'linux'"]  
+conflicts = [
+    [{ extra = "rocm" }, { extra = "cuda" }],
+]
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-rocm72", extra = "rocm", marker = "sys_platform == 'linux'" },
+    # { index = "pytorch-cu128", extra = "cuda", marker = "sys_platform == 'linux'" },
+]
+triton-rocm = [
+    { index = "pytorch-rocm72", extra = "rocm", marker = "sys_platform == 'linux'" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-rocm72"
+url = "https://download.pytorch.org/whl/rocm7.2"
+explicit = true
+
+# [[tool.uv.index]]
+# name = "pytorch-cu128"
+# url = "https://download.pytorch.org/whl/cu128"
+# explicit = true
+
+# deepspeed's setup imports torch, so build it against the torch already resolved
+[tool.uv.extra-build-dependencies]
+deepspeed = [{ requirement = "torch", match-runtime = true }]

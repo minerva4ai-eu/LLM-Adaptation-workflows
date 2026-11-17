@@ -1,0 +1,23 @@
+name: "qwen3.5_27b"
+model_id: "Qwen/Qwen3.5-27B"
+local_model_path: ${oc.env:HF_CACHE}/Qwen/Qwen3.5-27B
+max_length: 4096
+load_in_4bit: false
+load_in_8bit: false
+torch_dtype: "bfloat16"
+
+lora:
+  enabled: true
+  r: 32
+  lora_alpha: 64
+  lora_dropout: 0.05
+  target_modules:
+    - "q_proj"
+    - "k_proj"
+    - "v_proj"
+    - "o_proj"
+    - "gate_proj"
+    - "up_proj"
+    - "down_proj"
+  bias: "none"
+  task_type: "CAUSAL_LM"
