@@ -1,0 +1,11 @@
+defaults:
+  - model: qwen3_2b
+  - training: default
+  - data: raft
+  - _self_
+
+project:
+  name: "raft-finetune"
+  run_name: "${model.name}_raft_ft"
+  output_dir: "outputs/${project.run_name}"
+  seed: 42

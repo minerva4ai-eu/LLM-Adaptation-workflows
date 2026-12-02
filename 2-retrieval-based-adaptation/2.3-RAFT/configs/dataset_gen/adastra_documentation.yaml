@@ -1,0 +1,88 @@
+defaults:
+  - _self_
+  - override hydra/job_logging: none
+  - override hydra/hydra_logging: none
+
+hydra:
+  run:
+    dir: .
+  output_subdir: null
+  job:
+    chdir: false
+
+scrape:
+  urls_file: examples/adastra/hpc_doc_urls.txt
+  urls: []
+  sitemap: null
+  follow_links: true
+  max_depth: 2
+  max_pages: 200
+  include_regex: null
+  output: data/chunks.jsonl
+  chunk_size_tokens: 1000
+  min_chunk_tokens: 20
+  overlap_tokens: 0
+  tokenizer: ${oc.env:HF_CACHE}/Qwen/Qwen3.5-2B #approx
+  workers: 6
+  delay: 0.5
+  timeout: 20.0
+  user_agent: raft-doc-scraper/1.0
+  questions_per_chunk: ${raft.questions_per_chunk}
+
+
+raft:
+  input: ${scrape.output}
+  output: data/raft_dataset.jsonl
+  model: openai/gpt-oss-120b
+  endpoint_url: http://localhost:8000/v1
+  api_key: EMPTY
+  workers: 8
+  question_reasoning_effort: low
+  answer_reasoning_effort: medium
+  temperature: 0.5
+  max_tokens: 4096
+  seed: 42
+  max_chunks: null
+  keep_degenerate: false
+  resume: false
+  tokenizer: ${scrape.tokenizer}
+  max_sample_tokens: 4096
+  answer_reserve_tokens: 1024
+  template_overhead_tokens: 150
+  min_distractors: 2
+  distractors_include_degenerate: false
+  eval_fraction: 0.0
+  eval_output: null
+  eval_questions_per_chunk: 1
+  eval_seed: ${raft.seed}
+
+  questions_per_chunk: 5
+  num_distract_docs: 4
+  refusal_probability: 0.05
+
+  question_system_prompt: >
+    You are a synthetic question-answer pair generator. Given a chunk of context about
+    some topic(s), generate {num_questions} example questions a user could ask and would be answered
+    using information from the chunk. For example, if the given context was a Wikipedia
+    paragraph about the United States, an example question could be 'How many states are
+    in the United States?'
+    Your questions should be formulated in the same style as questions that users could ask in a search engine.
+    This means that your questions MUST NOT mention something like "according to the passage" or "context".
+    The questions should be able to be answered in 60 words or less. Include only the questions in your response.
+
+  question_user_prompt: >
+    Context: {context}
+
+  cot_system_prompt: >
+    You are a helpful chatbot who can provide an answer to every question from the user given a relevant context.
+
+  cot_user_prompt: >
+    Question: {question}
+    Context: {context}
+
+    Answer this question using the information given by multiple documents in the context above. Here are the things to pay attention to:
+    - The context contains many documents, each document starts with <DOCUMENT> and ends </DOCUMENT>.
+    - First provide step-by-step reasoning on how to answer the question.
+    - In the reasoning, if you need to copy paste some sentences from the context, include them in ##begin_quote## and ##end_quote##. This would mean that things outside of ##begin_quote## and ##end_quote## are not directly copy paste from the context.
+    - End your response with final answer in the form <ANSWER>: $answer, the answer should be less than 60 words.
+    You MUST begin your final answer with the tag "<ANSWER>:".
