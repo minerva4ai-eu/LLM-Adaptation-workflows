@@ -1,4 +1,9 @@
-import os, requests, torch
+import json
+import os
+
+import requests
+import torch
+
 
 # Check GPU Memory
 def get_gpu_memory():
