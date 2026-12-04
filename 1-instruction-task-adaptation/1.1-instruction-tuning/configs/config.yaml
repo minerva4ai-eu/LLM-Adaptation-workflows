@@ -1,0 +1,26 @@
+defaults:
+  - model: gemma-2-2b
+  - training: default
+  - data: chatdoctor
+  - _self_
+
+project:
+  name: "instruction-tuning-full-ft"
+  run_name: "${model.name}_chatdoctor_full_ft"
+  # Where checkpoints + the final model are written. Uses the FULL_FT_MODEL_PATH
+  # from .env when set (legacy behavior), else falls back to outputs/<run_name>.
+  output_dir: "${oc.env:FULL_FT_MODEL_PATH,outputs/${project.run_name}}"
+  seed: 42
+
+inference:
+  max_new_tokens: 512
+  temperature: 0.2
+  top_p: 0.85
+  top_k: 50
+  no_repeat_ngram_size: 3
+
+# Hydra's config snapshot (.hydra/) lands next to the trained model, mirroring
+# the pre-Hydra layout where checkpoints and the final model shared FULL_FT_MODEL_PATH.
+hydra:
+  run:
+    dir: "${project.output_dir}"

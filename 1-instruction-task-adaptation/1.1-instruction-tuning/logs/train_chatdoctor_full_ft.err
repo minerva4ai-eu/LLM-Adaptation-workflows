@@ -1,0 +1,12 @@
+Error executing job with overrides: []
+Traceback (most recent call last):
+  File "/gpfs/scratch/bsc99/ai_operations/MINERVA/LLM-Adaptation-workflows/1-instruction-task-adaptation/1.1-instruction-tuning/src/demo-python-script-AddKnowledgeToLLMs-Medical-Data-FullFT.py", line 81, in main
+    base = Path(cfg.hydra.runtime.cwd)
+                ^^^^^^^^^
+omegaconf.errors.ConfigAttributeError: Key 'hydra' is not in struct
+    full_key: hydra
+    object_type=dict
+
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
+srun: error: as01r1b05: task 0: Exited with exit code 1
+srun: Terminating StepId=49670179.0

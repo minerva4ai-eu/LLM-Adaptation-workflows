@@ -1,0 +1,61 @@
+[project]
+name = "instruction-tuning-full-ft"
+version = "0.1.0"
+description = "Instruction tuning on medical ChatDoctor data: full fine-tuning of Gemma with trl SFTTrainer (Jupyter demo on HPC)"
+requires-python = ">=3.11,<3.13"   # fine-tune-dev-jup-env.yaml locks python 3.11.10
+
+# Deps of the demo notebook (notebooks/demo-...-FullFT.ipynb + notebooks/utils/utils.py)
+# and the Hydra training entry point (src/demo-...-FullFT.py + configs/).
+#
+# Locked stack in the current uv.lock: torch 2.15, transformers 5.24, datasets 5.2,
+# trl 1.18, peft 0.22, bitsandbytes 0.50, scikit-learn 1.9.
+#
+# Hardware-agnostic dependencies. Pick a GPU backend with --extra rocm (or --extra cuda).
+dependencies = [
+    # Jupyter environment (submit_initialize_jupyter_notebook.sh)
+    "ipykernel",
+    "jupyterlab",
+    # Fine-tuning stack
+    "transformers",        # AutoModelForCausalLM / Trainer / TrainingArguments
+    "datasets",            # ChatDoctor-HealthCareMagic-100k (local dir)
+    "accelerate",          # required at runtime by the HF Trainer
+    "trl>=1.18",           # SFTTrainer + SFTConfig (dataset_kwargs={"skip_prepare_dataset": True})
+    "hydra-core>=1.3",     # configs/ (config.yaml + model/ training/ data/ groups)
+    "omegaconf>=2.3",
+    "peft>=0.14",          # imported in the setup cell (LoraConfig / PeftModel)
+    "bitsandbytes>=0.49",  # imported in the setup cell (used by 3.2-QLoRA sections)
+    "scikit-learn>=1.4",   # train_test_split
+    # Inference helpers (notebooks/utils/utils.py)
+    "requests",
+    "dotenv>=0.9.9",
+]
+
+[project.optional-dependencies]
+# ── GPU backends (mutually exclusive) ────────────────────────────────────────
+rocm = [
+    "torch>=2.9",             # resolved from the ROCm 7.2 index (see [tool.uv.sources])
+    "triton-rocm; sys_platform == 'linux'",
+]
+cuda = [
+    "torch>=2.9",             # default PyPI wheels are CUDA builds
+]
+
+[tool.uv]
+package = false
+environments = ["sys_platform == 'linux'"]
+conflicts = [
+    [{ extra = "rocm" }, { extra = "cuda" }],
+]
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-rocm72", extra = "rocm", marker = "sys_platform == 'linux'" },
+]
+triton-rocm = [
+    { index = "pytorch-rocm72", extra = "rocm", marker = "sys_platform == 'linux'" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-rocm72"
+url = "https://download.pytorch.org/whl/rocm7.2"
+explicit = true

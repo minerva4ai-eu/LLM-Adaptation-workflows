@@ -1,0 +1,2 @@
+# SLURM job logs (train_chatdoctor_full_ft.out/err) land here; the directory must
+# exist before sbatch starts (SLURM opens the log file at job start).
