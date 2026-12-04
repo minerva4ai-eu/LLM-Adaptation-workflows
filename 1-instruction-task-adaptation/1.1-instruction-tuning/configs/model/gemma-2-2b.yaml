@@ -1,0 +1,7 @@
+name: "gemma-2-2b-it"
+model_id: "google/gemma-2-2b-it"
+# Local copy wins when set (from .env); empty default falls back to model_id (HF hub).
+local_model_path: '${oc.env:MODEL_PATH,""}'
+max_length: 2048
+torch_dtype: "bfloat16"
+device_map: "auto"

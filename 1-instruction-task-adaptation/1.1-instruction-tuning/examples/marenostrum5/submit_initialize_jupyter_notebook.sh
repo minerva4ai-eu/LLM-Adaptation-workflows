@@ -6,11 +6,11 @@
 #SBATCH --nodes=1
 #SBATCH --gres=gpu:1
 #SBATCH --tasks-per-node=1
-#SBATCH --cpus-per-task=20
+#SBATCH --cpus-per-task=XX
 #SBATCH --time=02:00:00
 ##SBATCH --exclusive
-#SBATCH --account=XXXXXXXXXXX
-#SBATCH --qos=XXXXXXXXXXX
+#SBATCH --account=XXXXXX
+#SBATCH --qos=XXXXXX
 
 # Load all required modules for you application here:
 module load miniforge

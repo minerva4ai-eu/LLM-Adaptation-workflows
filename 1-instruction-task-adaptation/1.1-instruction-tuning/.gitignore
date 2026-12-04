@@ -1,0 +1,9 @@
+models/
+data/
+
+*.pyc
+*.ipynb_checkpoints
+*.log
+*.err
+*.out
+.env
