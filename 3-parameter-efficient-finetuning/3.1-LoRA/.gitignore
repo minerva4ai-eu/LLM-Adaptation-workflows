@@ -1,0 +1,84 @@
+# ==========================================
+# Python & Packaging
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+build/
+dist/
+*.egg-info/
+.eggs/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# ==========================================
+# Environments & Secrets
+# ==========================================
+.venv/
+venv/
+env/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ==========================================
+# Jupyter & IDEs
+# ==========================================
+.ipynb_checkpoints/
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# ==========================================
+# Model Weights, Adapters & Checkpoints
+# ==========================================
+# Note: *.json is intentionally NOT ignored so config.json,
+# tokenizer.json, and adapter_config.json remain tracked.
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.gguf
+*.ggml
+*.onnx
+*.h5
+*.msgpack
+*optimizer.pt
+*scheduler.pt
+*rng_state*.pth
+checkpoint-*/
+checkpoints/
+outputs/
+results/
+
+# ==========================================
+# Datasets & Local Caches
+# ==========================================
+data/
+datasets/
+*.arrow
+*.parquet
+*.tar
+*.tar.gz
+*.zip
+.cache/
+huggingface/
+.huggingface/
+
+# ==========================================
+# Experiment Tracking & Logs
+# ==========================================
+wandb/
+mlruns/
+runs/
+tensorboard/
+logs/
+*.log
+*.tfevents*
