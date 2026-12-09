@@ -1,8 +1,7 @@
 #!/bin/bash
 #SBATCH --job-name=chatdoctor_full_ft
-#SBATCH -D .
-#SBATCH --output=./logs/train_chatdoctor_full_ft.out
-#SBATCH --error=./logs/train_chatdoctor_full_ft.err
+#SBATCH --output=examples/marenostrum5/logs/train_chatdoctor_full_ft_%j.out
+#SBATCH --error=examples/marenostrum5/logs/train_chatdoctor_full_ft_%j.err
 #SBATCH --nodes=1
 #SBATCH --tasks-per-node=1
 #SBATCH --cpus-per-task=20
@@ -14,8 +13,20 @@
 # Submit from the 1.1-instruction-tuning/ root:
 #   sbatch examples/marenostrum5/launch_train.sbatch
 
+
+VEVN_RELATIVE=".venv"
+if [ -z "$VEVN_RELATIVE" ]; then
+    echo "Error: Virtual environment not found. Please create the virtual environment before running this script."
+    echo "Make sure to run the the script from the '1.1-instruction-tuning/' root directory and that the virtual environment is created in the correct location."
+    echo " - source .venv/bin/activate"
+    exit 1
+fi
+
 source .env                     # DATA_PATH / MODEL_PATH / FULL_FT_MODEL_PATH
-source .venv/bin/activate
+source $VEVN_RELATIVE/bin/activate
+echo "Activating virtual environment: $VEVN_RELATIVE"
+which python
+python --version
 
 # Full workshop run: 3 epochs on a 3000/300-row subsample of ChatDoctor.
 # Tune via Hydra overrides, e.g.

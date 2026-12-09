@@ -1,23 +1,31 @@
 #!/bin/bash
 #SBATCH --job-name=JupyterNotebook
-#SBATCH -D .
-#SBATCH --output=logs/jupyter_server_%j.out
-#SBATCH --error=logs/jupyter_server_%j.err
+#SBATCH --output=examples/marenostrum5/logs/jupyter_server_%j.out
+#SBATCH --error=examples/marenostrum5/logs/jupyter_server_%j.err
 #SBATCH --nodes=1
 #SBATCH --gres=gpu:1
 #SBATCH --tasks-per-node=1
-#SBATCH --cpus-per-task=XX
+#SBATCH --cpus-per-task=20
 #SBATCH --time=02:00:00
 ##SBATCH --exclusive
-#SBATCH --account=XXXXXX
-#SBATCH --qos=XXXXXX
+#SBATCH --account=bsc99
+#SBATCH --qos=acc_bench
 
-# Load all required modules for you application here:
-module load miniforge
+# Submit from the 1.1-instruction-tuning/ root:
+#   sbatch examples/marenostrum5/submit_initialize_jupyter_notebook.sh
 
-source activate workshop-adding-knowledge-to-llms-jupyter
-export PATH=/gpfs/apps/MN5/ACC/MINIFORGE/24.3.0-0/envs/workshop-adding-knowledge-to-llms-jupyter/bin:$PATH
+VEVN_RELATIVE=".venv"
+if [ -z "$VEVN_RELATIVE" ]; then
+    echo "Error: Virtual environment not found. Please create the virtual environment before running this script."
+    echo "Make sure to run the the script from the '1.1-instruction-tuning/' root directory and that the virtual environment is created in the correct location."
+    echo " - source .venv/bin/activate"
+    exit 1
+fi
+
+source $VEVN_RELATIVE/bin/activate
+echo "Activating virtual environment: $VEVN_RELATIVE"
 which python
+python --version
 
 export CUDA_VISIBLE_DEVICES="0"
 

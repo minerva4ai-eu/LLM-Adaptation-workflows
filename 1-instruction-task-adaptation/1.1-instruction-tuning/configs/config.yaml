@@ -14,7 +14,7 @@ project:
 
 inference:
   max_new_tokens: 512
-  temperature: 0.2
+  temperature: 0
   top_p: 0.85
   top_k: 50
   no_repeat_ngram_size: 3

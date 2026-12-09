@@ -15,6 +15,7 @@ dependencies = [
     # Jupyter environment (submit_initialize_jupyter_notebook.sh)
     "ipykernel",
     "jupyterlab",
+    "notebook",
     # Fine-tuning stack
     "transformers",        # AutoModelForCausalLM / Trainer / TrainingArguments
     "datasets",            # ChatDoctor-HealthCareMagic-100k (local dir)
@@ -22,9 +23,6 @@ dependencies = [
     "trl>=1.18",           # SFTTrainer + SFTConfig (dataset_kwargs={"skip_prepare_dataset": True})
     "hydra-core>=1.3",     # configs/ (config.yaml + model/ training/ data/ groups)
     "omegaconf>=2.3",
-    "peft>=0.14",          # imported in the setup cell (LoraConfig / PeftModel)
-    "bitsandbytes>=0.49",  # imported in the setup cell (used by 3.2-QLoRA sections)
-    "scikit-learn>=1.4",   # train_test_split
     # Inference helpers (notebooks/utils/utils.py)
     "requests",
     "dotenv>=0.9.9",
