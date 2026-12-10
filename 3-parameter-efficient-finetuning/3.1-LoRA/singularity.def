@@ -1,0 +1,105 @@
+Bootstrap: docker
+From: {{ BASE_IMAGE }}
+
+%arguments
+    BASE_IMAGE=ubuntu:24.04
+    BACKEND=cuda
+    PYTHON_VERSION=3.11
+    EXTRAS=
+
+%files
+    pyproject.toml /opt/project/pyproject.toml
+    # Comment out uv.lock below if building without a lockfile
+    uv.lock /opt/project/uv.lock
+
+%post
+    export DEBIAN_FRONTEND=noninteractive
+
+    # C/C++ toolchain is required at runtime by Triton / torch.compile JIT
+    apt-get update && apt-get install -y --no-install-recommends \
+        build-essential \
+        ca-certificates \
+        curl \
+        git \
+        && rm -rf /var/lib/apt/lists/*
+
+    # Install uv and Python into system-wide paths that remain usable when the SIF is read-only
+    export UV_INSTALL_DIR="/opt/uv/bin"
+    export UV_PYTHON_INSTALL_DIR="/opt/uv/python"
+    export UV_PROJECT_ENVIRONMENT="/opt/venv"
+    export UV_CACHE_DIR="/tmp/uv-cache"
+    export UV_LINK_MODE="copy"
+    export PATH="/opt/uv/bin:${PATH}"
+
+    curl -LsSf https://astral.sh/uv/install.sh | sh
+
+    cd /opt/project
+
+    PYTHON_FLAG=""
+    PYTHON_VERSION="{{ PYTHON_VERSION }}"
+    if [ -n "${PYTHON_VERSION}" ]; then
+        uv python install "${PYTHON_VERSION}"
+        PYTHON_FLAG="--python ${PYTHON_VERSION}"
+    else
+        uv python install
+    fi
+
+    # Build --extra flags dynamically (mirrors install.sh while staying agnostic to extra names)
+    EXTRA_FLAGS=""
+    BACKEND="{{ BACKEND }}"
+    EXTRAS="{{ EXTRAS }}"
+
+    if [ -n "${BACKEND}" ] && [ "${BACKEND}" != "none" ]; then
+        EXTRA_FLAGS="${EXTRA_FLAGS} --extra ${BACKEND}"
+    fi
+
+    for extra in $(printf '%s' "${EXTRAS}" | tr ',' ' '); do
+        if [ -n "${extra}" ]; then
+            EXTRA_FLAGS="${EXTRA_FLAGS} --extra ${extra}"
+        fi
+    done
+
+    # Enforce exact lockfile versions when uv.lock is present
+    LOCK_FLAG=""
+    if [ -f /opt/project/uv.lock ]; then
+        LOCK_FLAG="--frozen"
+    fi
+
+    uv sync ${LOCK_FLAG} ${PYTHON_FLAG} --no-dev --no-install-project ${EXTRA_FLAGS}
+
+    # Remove build caches to keep the final .sif compact
+    uv cache clean
+    rm -rf /tmp/uv-cache
+
+%environment
+    export VIRTUAL_ENV="/opt/venv"
+    export UV_PROJECT_ENVIRONMENT="/opt/venv"
+    export UV_PYTHON_INSTALL_DIR="/opt/uv/python"
+    export UV_LINK_MODE="copy"
+    export PATH="/opt/venv/bin:/opt/uv/bin:${PATH}"
+
+    # Prevent `uv run` from trying to write to /opt/venv or reach PyPI inside a read-only SIF
+    export UV_NO_SYNC=1
+    export UV_OFFLINE=1
+
+    # Route runtime JIT caches (Triton, PyTorch) to node-local /tmp
+    export TRITON_CACHE_DIR="${TRITON_CACHE_DIR:-/tmp/triton_cache_${USER}}"
+    export TORCH_EXTENSIONS_DIR="${TORCH_EXTENSIONS_DIR:-/tmp/torch_extensions_${USER}}"
+    export PYTHONUNBUFFERED=1
+
+%runscript
+    exec "$@"
+
+%test
+    /opt/venv/bin/python - <<'PY'
+import torch, transformers, peft, trl, datasets
+from importlib.metadata import version as v
+
+print("torch", torch.__version__, "| hip", torch.version.hip, "| cuda", torch.version.cuda,
+      "| gpu available:", torch.cuda.is_available())
+print("transformers", v("transformers"), "| datasets", v("datasets"),
+      "| trl", v("trl"), "| peft", v("peft"))
+PY
+
+%labels
+    Description Agnostic uv-managed LoRA environment for HPC (SingularityCE / Apptainer)

@@ -29,7 +29,7 @@ Both the dataset and the base model must be downloaded before training (on HPC, 
 - **Dataset**: [lavita/ChatDoctor-HealthCareMagic-100k](https://huggingface.co/datasets/lavita/ChatDoctor-HealthCareMagic-100k)
 
 ```sh
-huggingface-cli download lavita/ChatDoctor-HealthCareMagic-100k \
+hf download lavita/ChatDoctor-HealthCareMagic-100k \
    --repo-type dataset \
    --local-dir data/ChatDoctor-HealthCareMagic-100k
 ```
@@ -39,7 +39,7 @@ The script loads the parquet files from the download's `data/` subdirectory, mak
 - **Base model**: `google/gemma-4-12B-it`, `google/gemma-4-E4B-it` have configuration files and are supported.
 
 ```sh
-HF_TOKEN=<your-hf-token> huggingface-cli download <repo/your-base-model> \
+HF_TOKEN=<your-hf-token> hf download <repo/your-base-model> \
    --local-dir models/<your-base-model
 ```
 
