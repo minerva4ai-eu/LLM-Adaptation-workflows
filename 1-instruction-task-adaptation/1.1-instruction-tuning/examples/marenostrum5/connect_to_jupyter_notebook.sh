@@ -1,17 +1,23 @@
 #!/bin/bash
+########## IMPORTANT ############################################
+# Script is meant to be ran on local pc, not on HPC.            #
+# It will create a double SSH tunnel to access Jupyter Notebook #
+# running on HPC compute node.                                  #
+#################################################################
+
 
 # ============================
 # USER CONFIGURATION
 # ============================
 SERVER_PORT=8888
-PRIVATE_DIR="/home/bsc/bscUSER/sockets"
-HPC_USERNAME="bscUSER"
+HPC_USERNAME="XXXXXX"
+PRIVATE_DIR="/home/bsc/$HPC_USERNAME/sockets"
 HPC_LOGIN_NODE="alogin1.bsc.es"
-COMPUTE_NODE="as01r2b22"
+COMPUTE_NODE="XXXXXX"
 
 # Log files for each tunnel
-LOG_COMPUTE="compute_to_login.log"
-LOG_LOCAL="login_to_local.log"
+LOG_COMPUTE="logs/compute_to_login.log"
+LOG_LOCAL="logs/login_to_local.log"
 
 
 # ============================
