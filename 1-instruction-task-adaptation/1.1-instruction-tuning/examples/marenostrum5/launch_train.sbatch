@@ -14,8 +14,8 @@
 #   sbatch examples/marenostrum5/launch_train.sbatch
 
 
-VEVN_RELATIVE=".venv"
-if [ -z "$VEVN_RELATIVE" ]; then
+VENV_RELATIVE=".venv"
+if [ -z "$VENV_RELATIVE" ]; then
     echo "Error: Virtual environment not found. Please create the virtual environment before running this script."
     echo "Make sure to run the the script from the '1.1-instruction-tuning/' root directory and that the virtual environment is created in the correct location."
     echo " - source .venv/bin/activate"
@@ -23,8 +23,8 @@ if [ -z "$VEVN_RELATIVE" ]; then
 fi
 
 source .env                     # DATA_PATH / MODEL_PATH / FULL_FT_MODEL_PATH
-source $VEVN_RELATIVE/bin/activate
-echo "Activating virtual environment: $VEVN_RELATIVE"
+source $VENV_RELATIVE/bin/activate
+echo "Activating virtual environment: $VENV_RELATIVE"
 which python
 python --version
 

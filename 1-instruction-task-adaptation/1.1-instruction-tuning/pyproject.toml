@@ -7,8 +7,7 @@ requires-python = ">=3.11,<3.13"   # fine-tune-dev-jup-env.yaml locks python 3.1
 # Deps of the demo notebook (notebooks/demo-...-FullFT.ipynb + notebooks/utils/utils.py)
 # and the Hydra training entry point (src/demo-...-FullFT.py + configs/).
 #
-# Locked stack in the current uv.lock: torch 2.15, transformers 5.24, datasets 5.2,
-# trl 1.18, peft 0.22, bitsandbytes 0.50, scikit-learn 1.9.
+# Locked stack in the current uv.lock: torch 2.15, transformers 5.24, datasets 5.2, trl 1.18
 #
 # Hardware-agnostic dependencies. Pick a GPU backend with --extra rocm (or --extra cuda).
 dependencies = [

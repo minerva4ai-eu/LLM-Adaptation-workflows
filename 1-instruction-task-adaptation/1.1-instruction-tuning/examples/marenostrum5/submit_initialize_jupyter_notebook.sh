@@ -14,16 +14,16 @@
 # Submit from the 1.1-instruction-tuning/ root:
 #   sbatch examples/marenostrum5/submit_initialize_jupyter_notebook.sh
 
-VEVN_RELATIVE=".venv"
-if [ -z "$VEVN_RELATIVE" ]; then
+VENV_RELATIVE=".venv"
+if [ -z "$VENV_RELATIVE" ]; then
     echo "Error: Virtual environment not found. Please create the virtual environment before running this script."
     echo "Make sure to run the the script from the '1.1-instruction-tuning/' root directory and that the virtual environment is created in the correct location."
     echo " - source .venv/bin/activate"
     exit 1
 fi
 
-source $VEVN_RELATIVE/bin/activate
-echo "Activating virtual environment: $VEVN_RELATIVE"
+source $VENV_RELATIVE/bin/activate
+echo "Activating virtual environment: $VENV_RELATIVE"
 which python
 python --version
 

@@ -8,7 +8,7 @@
 # HuggingFace: https://huggingface.co/google/gemma-2-2b-it
 #
 # Python script equivalent of:
-#   notebooks/demo-jupyter-notebook-AddKnowledgeToLLMs-Medical-Data-FullFT.ipynb
+#   demo-jupyter-notebook-AddKnowledgeToLLMs-Medical-Data-FullFT.ipynb
 #
 # Hydra entry point — every hyper-parameter comes from configs/ (see configs/config.yaml).
 #
@@ -31,8 +31,8 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
-# The utils/ package lives in notebooks/ (shared with the Jupyter demo).
-sys.path.insert(0, str(REPO_ROOT / "notebooks"))
+# The utils/ package lives in src/ (shared with the Jupyter demo).
+sys.path.insert(0, str(REPO_ROOT / "src"))
 
 import dotenv
 
@@ -40,14 +40,13 @@ import dotenv
 # composes the config, so ${oc.env:...} interpolations can resolve it.
 dotenv.load_dotenv(REPO_ROOT / ".env")
 
-import torch
 import hydra
+import torch
+from datasets import load_dataset
 from hydra.utils import get_original_cwd
 from omegaconf import DictConfig, OmegaConf
-from datasets import load_dataset
-from transformers import AutoTokenizer, AutoModelForCausalLM, set_seed
+from transformers import AutoModelForCausalLM, AutoTokenizer, set_seed
 from trl import SFTConfig, SFTTrainer
-
 from utils.utils import generate_chat_response, get_gpu_memory
 
 
@@ -122,7 +121,10 @@ def main(cfg: DictConfig) -> None:
     # =====================================================
     def format_chat_template(row):
         row_json = [
-            {"role": "user", "content": f"INSTRUCTION:\n{row['instruction']}\n\nPATIENT MESSAGE:\n{row['input']}"},
+            {
+                "role": "user",
+                "content": f"INSTRUCTION:\n{row['instruction']}\n\nPATIENT MESSAGE:\n{row['input']}",
+            },
             {"role": "assistant", "content": row["output"]},
         ]
         row["text"] = tokenizer.apply_chat_template(row_json, tokenize=False)
@@ -210,8 +212,12 @@ def main(cfg: DictConfig) -> None:
     # After training, get peak memory usage
     full_trainer.train()
 
-    print("Peak Allocated during training:", torch.cuda.max_memory_allocated() / 1e9, "GB")
-    print("Peak Reserved during training:", torch.cuda.max_memory_reserved() / 1e9, "GB")
+    print(
+        "Peak Allocated during training:", torch.cuda.max_memory_allocated() / 1e9, "GB"
+    )
+    print(
+        "Peak Reserved during training:", torch.cuda.max_memory_reserved() / 1e9, "GB"
+    )
 
     # =====================================================
     #    4.1. Save Full Fine-Tuning Model
@@ -246,7 +252,7 @@ def main(cfg: DictConfig) -> None:
     # Read Base Model and Base Tokenizer
     base_model = AutoModelForCausalLM.from_pretrained(
         model_path,
-        torch_dtype=torch_dtype,    # Reduce GPU memory
+        torch_dtype=torch_dtype,  # Reduce GPU memory
         device_map=cfg.model.device_map,  # Automatically put layers on GPU
     )
     base_tokenizer = AutoTokenizer.from_pretrained(model_path)
@@ -254,7 +260,7 @@ def main(cfg: DictConfig) -> None:
     # Read Full FT Model and Full FT Tokenizer
     full_model = AutoModelForCausalLM.from_pretrained(
         save_path_full_ft_model,
-        torch_dtype=torch_dtype,    # Reduce GPU memory
+        torch_dtype=torch_dtype,  # Reduce GPU memory
         device_map=cfg.model.device_map,  # Automatically put layers on GPU
     )
     full_tokenizer = AutoTokenizer.from_pretrained(save_path_full_ft_model)
@@ -264,7 +270,10 @@ def main(cfg: DictConfig) -> None:
     user_message = "I woke up this morning feeling the whole room is spinning when i was sitting down. I went to the bathroom walking unsteadily, as i tried to focus i feel nauseous. I try to vomit but it wont come out.. After taking panadol and sleep for few hours, i still feel the same.. By the way, if i lay down or sit down, my head do not spin, only when i want to move around then i feel the whole world is spinning.. And it is normal stomach discomfort at the same time? Earlier after i relieved myself, the spinning lessen so i am not sure whether its connected or coincidences.. Thank you doc!"
 
     messages = [
-        {"role": "user", "content": f"INSTRUCTION:\n{instruction}\n\nPATIENT MESSAGE:\n{user_message}"}
+        {
+            "role": "user",
+            "content": f"INSTRUCTION:\n{instruction}\n\nPATIENT MESSAGE:\n{user_message}",
+        }
     ]
 
     def _generate(model_, tokenizer_):

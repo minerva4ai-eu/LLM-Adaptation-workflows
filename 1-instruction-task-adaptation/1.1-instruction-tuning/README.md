@@ -20,14 +20,13 @@ data/ChatDoctor-HealthCareMagic-100k/          (local parquet copy)
 ```
 .
 ├── src/demo-python-script-AddKnowledgeToLLMs-Medical-Data-FullFT.py   # Hydra entry point (SFTTrainer, full FT)
+├── src/utils/utils.py                            # get_gpu_memory(), generate_chat_response() (shared with the demo)
+├── demo-jupyter-notebook-AddKnowledgeToLLMs-Medical-Data-FullFT.ipynb # interactive demo (reads .env)
 ├── configs/                                        # Hydra configs
 │   ├── config.yaml                                # defaults + project + inference + hydra.run.dir
 │   ├── model/gemma-2-2b.yaml                      # base model (HF id or local path via .env)
 │   ├── training/default.yaml                      # full-FT hyper-parameters (HF Trainer keys)
 │   └── data/chatdoctor.yaml                       # dataset path, split, workshop subsample
-├── notebooks/
-│   ├── demo-jupyter-notebook-AddKnowledgeToLLMs-Medical-Data-FullFT.ipynb   # interactive demo (reads .env)
-│   └── utils/utils.py                             # get_gpu_memory(), generate_chat_response(), ...
 ├── examples/marenostrum5/                         # MareNostrum 5-specific launchers
 │   ├── launch_train.sbatch                        # SLURM training launch (1 node x 1 GPU)
 │   ├── submit_initialize_jupyter_notebook.sh      # SLURM job: start Jupyter server on a GPU node
@@ -53,7 +52,7 @@ reach the hub).
 - **Dataset**: [`lavita/ChatDoctor-HealthCareMagic-100k`](https://huggingface.co/datasets/lavita/ChatDoctor-HealthCareMagic-100k)
 
   ```bash
-  huggingface-cli download lavita/ChatDoctor-HealthCareMagic-100k --repo-type dataset \
+  hf download lavita/ChatDoctor-HealthCareMagic-100k --repo-type dataset \
       --local-dir data/ChatDoctor-HealthCareMagic-100k
   ```
 
@@ -66,7 +65,7 @@ reach the hub).
   HF token:
 
   ```bash
-  HF_TOKEN=<your-hf-token> huggingface-cli download google/gemma-2-2b-it \
+  HF_TOKEN=<your-hf-token> hf download google/gemma-2-2b-it \
       --local-dir models/gemma-2-2b-it
   ```
 

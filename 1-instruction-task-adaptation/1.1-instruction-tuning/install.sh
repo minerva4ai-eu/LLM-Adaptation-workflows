@@ -22,11 +22,11 @@ echo ">> Sanity check"
 import torch
 print("torch", torch.__version__, "| hip", torch.version.hip, "| cuda", torch.version.cuda,
       "| gpu available:", torch.cuda.is_available())
-import transformers, datasets, trl, peft, bitsandbytes, sklearn, accelerate
+import transformers, datasets, trl, accelerate
 import hydra, omegaconf
 from importlib.metadata import version as v
 print("transformers", v("transformers"), "| datasets", v("datasets"),
-      "| trl", v("trl"), "| peft", v("peft"), "| bitsandbytes", v("bitsandbytes"))
+      "| trl", v("trl"))
 print("hydra-core", v("hydra-core"), "| omegaconf", v("omegaconf"))
 PY
 echo ">> Done. source $UV_PROJECT_ENVIRONMENT/bin/activate   (or: uv run jupyter lab ...)"
