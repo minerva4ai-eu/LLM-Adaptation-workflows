@@ -1,0 +1,9 @@
+model:
+  name: gemma-4-12b-it
+  path: ${MODELS_DIR}/google/gemma-4-12B-it
+training:
+  per_device_batch_size: 4
+  learning_rate: 1.0e-4
+lora:
+  r: 16
+  alpha: 32

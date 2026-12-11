@@ -1,0 +1,26 @@
+seed: 42
+dataset:
+  path: ${DATA_DIR}/ChatDoctor-HealthCareMagic-100k/data
+  test_size: 0.1
+  shuffle: true
+  subsample: 3000   # null = full dataset; subsample for quick workshop runs
+  val_subsample: 300
+  max_length: 2048
+training:
+  epochs: 1
+  per_device_batch_size: 2
+  gradient_accumulation_steps: 8
+  learning_rate: 2.0e-4
+  warmup_steps: 30
+  logging_steps: 10
+  dataloader_num_workers: 2
+  output_dir: ${OUTPUT_DIR}/runs
+model:
+  name: null
+  path: null
+  torch_dtype: bfloat16
+lora:
+  r: 32
+  alpha: 64
+  dropout: 0.05
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
