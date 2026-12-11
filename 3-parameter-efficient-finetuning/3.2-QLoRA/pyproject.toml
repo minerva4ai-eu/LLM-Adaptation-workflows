@@ -1,0 +1,53 @@
+[project]
+name = "qlora"
+version = "0.1.0"
+description = "QLoRA fine-tuning tutorial on medical Q&A dataset."
+requires-python = ">=3.11,<3.13"
+
+# Hardware-agnostic dependencies. Pick a backend with --extra cuda or --extra rocm.
+dependencies = [
+    "transformers>=4.45,<6",
+    "peft>=0.13",
+    "trl>=0.11",
+    "datasets>=3.0",
+    "accelerate>=1.0",
+    "python-dotenv>=1.2.4",
+    "ipykernel>=7.2.0",
+    "bitsandbytes>=0.50.0",
+]
+
+[project.optional-dependencies]
+# ── GPU backends (mutually exclusive) ────────────────────────────────────────
+cuda = [
+    "torch>=2.5",
+]
+rocm = [
+    "torch>=2.5,<2.13",
+    "triton-rocm; sys_platform == 'linux'",
+]
+
+[tool.uv]
+package = false
+environments = ["sys_platform == 'linux'"]
+conflicts = [
+    [{ extra = "cuda" }, { extra = "rocm" }],
+]
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cu128", extra = "cuda", marker = "sys_platform == 'linux'" },
+    { index = "pytorch-rocm72", extra = "rocm", marker = "sys_platform == 'linux'" },
+]
+triton-rocm = [
+    { index = "pytorch-rocm72", extra = "rocm", marker = "sys_platform == 'linux'" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-rocm72"
+url = "https://download.pytorch.org/whl/rocm7.2"
+explicit = true
