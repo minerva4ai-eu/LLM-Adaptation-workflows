@@ -5,7 +5,7 @@ from __future__ import annotations
 import torch
 from datasets import Dataset
 from peft import PeftModel
-from transformers import PreTrainedModel
+from transformers import PreTrainedModel, PreTrainedTokenizerBase
 from utils.generation import generate_chat_response
 
 
