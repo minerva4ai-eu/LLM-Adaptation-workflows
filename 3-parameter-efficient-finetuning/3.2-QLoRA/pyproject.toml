@@ -25,6 +25,10 @@ rocm = [
     "torch>=2.5,<2.13",
     "triton-rocm; sys_platform == 'linux'",
 ]
+# ── Headless / HPC execution ─────────────────────────────────────────────────
+hpc = [
+    "nbconvert>=7.16",
+]
 
 [tool.uv]
 package = false

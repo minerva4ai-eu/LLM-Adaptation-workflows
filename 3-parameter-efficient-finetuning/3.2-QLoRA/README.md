@@ -1,4 +1,4 @@
-# QLORA: Quantized Low-Rank Adaptation Fine-Tuning on medical ChatDoctor data
+# QLoRA: Quantized Low-Rank Adaptation Fine-Tuning on medical ChatDoctor data
 
 Fine-tuning an LLM with QLoRA (Quantized Low-Rank Adaptation) on the medical Q&A dataset `lavita/ChatDoctor-HealthCareMagic-100k` using a step-by-step guided Jupyter Notebook.
 
@@ -15,11 +15,24 @@ Fine-tuning an LLM with QLoRA (Quantized Low-Rank Adaptation) on the medical Q&A
     ├── gpu.py                # Helper functions for hardware related content
 ```
 
-## 0. Initiliaze the uv environment
+## 0. Initialize the uv environment
 
 ```sh
-./install.sh cuda .venv  #[rocm|cuda] [env_dir]
+./install.sh cuda .venv  # Usage: ./install.sh [rocm|cuda] [env_dir] [--hpc] [--cache-dir <dir>]
 ```
+
+For headless HPC clusters without a Jupyter interface, add `--hpc` to install `nbconvert`:
+
+```sh
+./install.sh cuda .venv --hpc
+```
+
+**Options & Environment Variables:**
+- `[rocm|cuda]`: GPU backend to install (default: `cuda`).
+- `[env_dir]`: Target virtual environment path (default: `.venv`).
+- `--hpc` (or `HPC=1`): Installs the `hpc` extra (`nbconvert`) to run notebooks headlessly via CLI or `sbatch`.
+- `--cache-dir <dir>` (or `UV_CACHE_DIR`): Overrides the `uv` cache path. When `$SCRATCH` is set on a cluster, the cache automatically defaults to `$SCRATCH/.cache/uv` to avoid saturating small `$HOME` quotas.
+
 
 ## 1. Data & model prerequisites
 
