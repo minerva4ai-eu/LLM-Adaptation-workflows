@@ -36,7 +36,7 @@ For headless HPC clusters without a Jupyter interface, add `--hpc` to install `n
 
 ## 1. Data & model prerequisites
 
-Both the dataset and the base model must be downloaded before training (on HPC, to this on a node with internet access and keep the copies on personal or shared storage (prioritize $SCRATCH), since cimpute nodes may not reach the hub). Depending on the HPC system, the dataset and the base model may be available in a shared storage (please check with HPC system's support or consult its documentation).
+Both the dataset and the base model must be downloaded before training (on HPC, to this on a node with internet access and keep the copies on personal or shared storage (prioritize $SCRATCH), since compute nodes may not reach the hub). Depending on the HPC system, the dataset and the base model may be available in a shared storage (please check with HPC system's support or consult its documentation).
 
 - **Dataset**: [lavita/ChatDoctor-HealthCareMagic-100k](https://huggingface.co/datasets/lavita/ChatDoctor-HealthCareMagic-100k)
 
@@ -64,9 +64,9 @@ You must rename `.env.example` into `.env` and update it with your variables bef
 
 ## 2. Interactive notebook
 
-Depending on which HPC system you are using (Mare Nostrum 5, Jean-Zay, etc.), follow the specific instructions for running a Jupyter Notebook. Once everything is set up, you can follow the step-by-step notebook **`qlora-finetuning.ipynb`**, complete with explanations, to fine-tune an LLM using QLoRA, and explore the configuration files or utils files for more information and to conduct further experiments.
+Depending on which HPC system you are using (Mare Nostrum 5, Jean-Zay, etc.), follow the specific instructions for running a Jupyter Notebook or run it with nbconvert (--hpc venv extra). Once everything is set up, you can follow the step-by-step notebook **`qlora-finetuning.ipynb`**, complete with explanations, to fine-tune an LLM using QLoRA, and explore the configuration files or utils files for more information and to conduct further experiments.
 
-The Jupyter notebook `lora-finetuning.ipynb` contains:
+The Jupyter notebook `qlora-finetuning.ipynb` contains:
 - an overview of LoRA with technical details
 - data preparation
 - model fine-tuning, including explanations, ranging from model instantiation to saving the adapter

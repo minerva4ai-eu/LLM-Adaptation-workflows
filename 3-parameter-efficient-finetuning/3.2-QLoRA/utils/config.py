@@ -31,6 +31,7 @@ class TrainingConfig:
     per_device_batch_size: int
     gradient_accumulation_steps: int
     learning_rate: float
+    optim: str
     warmup_steps: int
     logging_steps: int
     dataloader_num_workers: int
