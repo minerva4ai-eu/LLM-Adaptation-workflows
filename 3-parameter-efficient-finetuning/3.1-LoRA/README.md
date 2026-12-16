@@ -1,4 +1,4 @@
-# LORA: Low-Rank Adaptation Fine-Tuning on medical ChatDoctor data
+# LoRA: Low-Rank Adaptation Fine-Tuning on medical ChatDoctor data
 
 Fine-tuning an LLM with LoRA (Low-Rank Adaptation) on the medical Q&A dataset `lavita/ChatDoctor-HealthCareMagic-100k` using a step-by-step guided Jupyter Notebook.
 
@@ -64,7 +64,7 @@ You must rename `.env.example` into `.env` and update it with your variables bef
 
 ## 2. Interactive notebook
 
-Depending on which HPC system you are using (Mare Nostrum 5, Jean-Zay, etc.), follow the specific instructions for running a Jupyter Notebook. Once everything is set up, you can follow the step-by-step notebook **`lora-finetuning.ipynb`**, complete with explanations, to fine-tune an LLM using LoRA, and explore the configuration files or utils files for more information and to conduct further experiments.
+Depending on which HPC system you are using (Mare Nostrum 5, Jean-Zay, etc.), follow the specific instructions for running a Jupyter Notebook or run it with `nbconvert` (`--hpc` venv extra). Once everything is set up, you can follow the step-by-step notebook **`lora-finetuning.ipynb`**, complete with explanations, to fine-tune an LLM using LoRA, and explore the configuration files or utils files for more information and to conduct further experiments.
 
 The Jupyter notebook `lora-finetuning.ipynb` contains:
 - an overview of LoRA with technical details
