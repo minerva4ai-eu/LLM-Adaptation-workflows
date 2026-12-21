@@ -1,0 +1,17 @@
+# debug setup (or tiny models)
+accelerator: auto               # auto | gpu | cpu  
+devices: 1                      
+num_nodes: 1
+strategy: single                
+precision: bf16-mixed           # bf16-mixed (fp32 master weights) | bf16-true | 32-true
+timeout_minutes: 60            
+fsdp:
+  sharding: full                
+  activation_checkpointing: true    
+  cpu_offload: false
+  state_dict: sharded           
+  wrap_classes: null            
+deepspeed:
+  stage: 3                      
+  offload_optimizer: false      
+  offload_params: false         # stage 3 only

@@ -1,0 +1,123 @@
+
+Loading weights:   0%|          | 0/443 [00:00<?, ?it/s]
+Loading weights:   7%|▋         | 30/443 [00:00<00:01, 243.62it/s]
+Loading weights:  12%|█▏        | 55/443 [00:00<00:03, 103.06it/s]
+Loading weights:  16%|█▌        | 70/443 [00:00<00:04, 80.89it/s] 
+Loading weights:  19%|█▉        | 86/443 [00:00<00:04, 86.50it/s]
+Loading weights:  22%|██▏       | 97/443 [00:01<00:04, 77.78it/s]
+Loading weights:  24%|██▍       | 106/443 [00:01<00:04, 78.59it/s]
+Loading weights:  26%|██▌       | 115/443 [00:01<00:04, 71.79it/s]
+Loading weights:  28%|██▊       | 123/443 [00:01<00:04, 71.29it/s]
+Loading weights:  30%|██▉       | 131/443 [00:01<00:04, 72.66it/s]
+Loading weights:  31%|███▏      | 139/443 [00:01<00:04, 73.33it/s]
+Loading weights:  33%|███▎      | 147/443 [00:01<00:04, 67.67it/s]
+Loading weights:  35%|███▍      | 154/443 [00:01<00:04, 62.07it/s]
+Loading weights:  37%|███▋      | 165/443 [00:02<00:04, 64.59it/s]
+Loading weights:  39%|███▉      | 172/443 [00:02<00:04, 65.65it/s]
+Loading weights:  40%|████      | 179/443 [00:02<00:04, 65.51it/s]
+Loading weights:  42%|████▏     | 188/443 [00:02<00:04, 61.49it/s]
+Loading weights:  44%|████▍     | 196/443 [00:02<00:04, 59.10it/s]
+Loading weights:  47%|████▋     | 209/443 [00:02<00:03, 75.27it/s]
+Loading weights:  49%|████▉     | 218/443 [00:02<00:02, 75.86it/s]
+Loading weights:  52%|█████▏    | 230/443 [00:03<00:02, 81.07it/s]
+Loading weights:  54%|█████▍    | 239/443 [00:03<00:02, 75.71it/s]
+Loading weights:  56%|█████▋    | 250/443 [00:03<00:02, 83.82it/s]
+Loading weights:  59%|█████▉    | 261/443 [00:03<00:02, 90.19it/s]
+Loading weights:  62%|██████▏   | 276/443 [00:03<00:01, 91.39it/s]
+Loading weights:  65%|██████▍   | 286/443 [00:03<00:01, 88.94it/s]
+Loading weights:  68%|██████▊   | 300/443 [00:03<00:01, 95.17it/s]
+Loading weights:  70%|██████▉   | 310/443 [00:03<00:01, 88.33it/s]
+Loading weights:  72%|███████▏  | 319/443 [00:04<00:01, 78.56it/s]
+Loading weights:  74%|███████▍  | 328/443 [00:04<00:01, 76.84it/s]
+Loading weights:  76%|███████▌  | 336/443 [00:04<00:01, 65.89it/s]
+Loading weights:  79%|███████▊  | 348/443 [00:04<00:01, 67.43it/s]
+Loading weights:  81%|████████  | 357/443 [00:04<00:01, 61.39it/s]
+Loading weights:  83%|████████▎ | 367/443 [00:04<00:01, 68.72it/s]
+Loading weights:  85%|████████▍ | 376/443 [00:04<00:00, 70.91it/s]
+Loading weights:  87%|████████▋ | 386/443 [00:05<00:00, 73.08it/s]
+Loading weights:  89%|████████▉ | 394/443 [00:05<00:00, 73.11it/s]
+Loading weights:  91%|█████████▏| 405/443 [00:05<00:00, 78.95it/s]
+Loading weights:  93%|█████████▎| 414/443 [00:05<00:00, 77.48it/s]
+Loading weights:  95%|█████████▌| 422/443 [00:05<00:00, 77.39it/s]
+Loading weights:  98%|█████████▊| 432/443 [00:05<00:00, 81.38it/s]
+Loading weights: 100%|██████████| 443/443 [00:05<00:00, 78.17it/s]
+{
+  "model": "HF_CACHE/Qwen/Qwen3-14B-Base/",
+  "domain": {
+    "val_loss": 1.0630634866932474,
+    "perplexity": 2.895226906451552,
+    "tokens": 2162160
+  },
+  "replay": {
+    "val_loss": 1.867439489204232,
+    "perplexity": 6.471704297503181,
+    "tokens": 507780
+  }
+}
+
+Loading weights:   0%|          | 0/443 [00:00<?, ?it/s]
+Loading weights:   2%|▏         | 9/443 [00:00<00:05, 82.06it/s]
+Loading weights:   8%|▊         | 37/443 [00:00<00:02, 180.27it/s]
+Loading weights:  12%|█▏        | 55/443 [00:00<00:03, 129.28it/s]
+Loading weights:  16%|█▌        | 70/443 [00:00<00:03, 109.85it/s]
+Loading weights:  19%|█▊        | 82/443 [00:00<00:03, 104.24it/s]
+Loading weights:  21%|██        | 93/443 [00:00<00:03, 103.42it/s]
+Loading weights:  23%|██▎       | 104/443 [00:01<00:04, 84.19it/s]
+Loading weights:  26%|██▌       | 114/443 [00:01<00:04, 80.06it/s]
+Loading weights:  28%|██▊       | 123/443 [00:01<00:04, 72.83it/s]
+Loading weights:  30%|██▉       | 131/443 [00:01<00:04, 71.35it/s]
+Loading weights:  31%|███▏      | 139/443 [00:01<00:04, 65.43it/s]
+Loading weights:  34%|███▍      | 150/443 [00:01<00:04, 70.66it/s]
+Loading weights:  36%|███▌      | 158/443 [00:01<00:04, 63.63it/s]
+Loading weights:  38%|███▊      | 167/443 [00:01<00:03, 69.20it/s]
+Loading weights:  41%|████      | 180/443 [00:02<00:03, 79.37it/s]
+Loading weights:  43%|████▎     | 190/443 [00:02<00:03, 78.17it/s]
+Loading weights:  46%|████▌     | 202/443 [00:02<00:02, 88.19it/s]
+Loading weights:  48%|████▊     | 214/443 [00:02<00:02, 89.62it/s]
+Loading weights:  51%|█████     | 224/443 [00:02<00:02, 83.42it/s]
+Loading weights:  53%|█████▎    | 233/443 [00:02<00:02, 73.59it/s]
+Loading weights:  55%|█████▍    | 243/443 [00:02<00:03, 64.33it/s]
+Loading weights:  56%|█████▋    | 250/443 [00:03<00:03, 61.65it/s]
+Loading weights:  59%|█████▉    | 262/443 [00:03<00:02, 69.60it/s]
+Loading weights:  61%|██████    | 270/443 [00:03<00:02, 65.93it/s]
+Loading weights:  63%|██████▎   | 277/443 [00:03<00:02, 61.79it/s]
+Loading weights:  64%|██████▍   | 284/443 [00:03<00:02, 59.96it/s]
+Loading weights:  67%|██████▋   | 297/443 [00:03<00:02, 71.93it/s]
+Loading weights:  69%|██████▉   | 305/443 [00:03<00:01, 69.66it/s]
+Loading weights:  71%|███████   | 315/443 [00:04<00:01, 71.95it/s]
+Loading weights:  74%|███████▎  | 326/443 [00:04<00:01, 77.33it/s]
+Loading weights:  76%|███████▌  | 335/443 [00:04<00:01, 71.78it/s]
+Loading weights:  79%|███████▉  | 349/443 [00:04<00:01, 78.95it/s]
+Loading weights:  81%|████████▏ | 360/443 [00:04<00:01, 81.05it/s]
+Loading weights:  83%|████████▎ | 369/443 [00:04<00:01, 71.07it/s]
+Loading weights:  86%|████████▌ | 380/443 [00:04<00:00, 67.24it/s]
+Loading weights:  89%|████████▉ | 394/443 [00:05<00:00, 82.65it/s]
+Loading weights:  92%|█████████▏| 409/443 [00:05<00:00, 86.45it/s]
+Loading weights:  95%|█████████▌| 421/443 [00:05<00:00, 88.54it/s]
+Loading weights:  97%|█████████▋| 431/443 [00:05<00:00, 86.94it/s]
+Loading weights: 100%|██████████| 443/443 [00:05<00:00, 80.82it/s]
+{
+  "model": "outputs/dapt/final",
+  "domain": {
+    "val_loss": 0.8698870980647408,
+    "perplexity": 2.386641381881844,
+    "tokens": 2162160
+  },
+  "replay": {
+    "val_loss": 1.8536989098071508,
+    "perplexity": 6.3833874824132675,
+    "tokens": 507780
+  }
+}
+ 
+
+-----------------------------------------------------------
+
+
+
+CINES Job Report:
+ 
+----------------- 
+
+  o  Estimated energy consumption: 1738940 Joules 
+  (representing ~ 52% of the maximum nodes utilization)

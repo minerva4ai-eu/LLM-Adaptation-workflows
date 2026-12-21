@@ -1,0 +1,5 @@
+# ZeRO-3 + optimizer offload to CPU RAM: when GPU memory is the limit. Slower; needs lots of CPU RAM.
+defaults: [single, _self_]
+strategy: deepspeed
+devices: 8
+deepspeed: {stage: 3, offload_optimizer: true}

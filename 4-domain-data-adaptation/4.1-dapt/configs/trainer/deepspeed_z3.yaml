@@ -1,0 +1,5 @@
+# ZeRO-3: shards params too (largest models). bf16-mixed keeps fp32 master weights inside DeepSpeed.
+defaults: [single, _self_]
+strategy: deepspeed
+devices: 8
+deepspeed: {stage: 3}

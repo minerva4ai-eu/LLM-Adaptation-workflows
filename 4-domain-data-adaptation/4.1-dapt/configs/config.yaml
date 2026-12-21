@@ -1,0 +1,24 @@
+defaults:
+  - model: qwen_3_14b
+  - data: default
+  - train: default
+  - eval: default
+  - trainer: fsdp_hybrid        # single | ddp | fsdp | fsdp_hybrid | deepspeed_z2 | deepspeed_z3 | deepspeed_z3_offload
+  - _self_
+  - experiment: null       #experiment=legal_compliance
+
+ckpt_path: null                             
+export_dir: null                            
+
+download_dir: data/raw                      
+download_min_interval: 1.0                  
+download_retries: 5
+download_backoff: 2.0                       
+download_timeout: 60
+download_user_agent: "dapt-research "   
+download: []                                
+
+hydra:
+  job: {chdir: false} 
+  run: {dir: "outputs/hydra/${now:%Y-%m-%d_%H-%M-%S}"}
+  sweep: {dir: "outputs/hydra/multirun/${now:%Y-%m-%d_%H-%M-%S}", subdir: "${hydra.job.num}"}

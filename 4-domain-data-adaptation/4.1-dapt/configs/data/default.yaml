@@ -1,0 +1,13 @@
+sources:
+  - {name: my_corpus, path: data/raw, format: auto, license: "check me"}
+output_dir: data/processed
+seq_len: 4096
+min_chars: 200
+exact_dedup: true
+near_dedup: false
+near_dedup_threshold: 0.85
+val_fraction: 0.005
+val_max_blocks: 1000
+replay_fraction: 0.0
+add_bos: false
+seed: 42

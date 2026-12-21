@@ -1,0 +1,10 @@
+# Multi-node FSDP: shard inside each node (fast links), replicate across nodes (slow links).
+# Set num_nodes / devices to your allocation (devices = GPUs per node).
+defaults: [single, _self_]
+strategy: fsdp
+devices: 4
+num_nodes: 4
+fsdp:
+  sharding: hybrid
+  activation_checkpointing: true
+  limit_all_gathers: true

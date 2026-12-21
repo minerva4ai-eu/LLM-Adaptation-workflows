@@ -1,0 +1,10 @@
+
+name_or_path: /lus/work/BCINES/dci/dejoua/HF_CACHE/Qwen/Qwen3-14B-Base/
+dtype: bfloat16
+trust_remote_code: false
+gradient_checkpointing: false
+lora: false
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.05
+lora_target_modules: all-linear
