@@ -1,0 +1,4 @@
+# Full replica on every GPU: only for models that fit on one GPU (small models, LoRA).
+defaults: [single, _self_]
+strategy: ddp
+devices: 8

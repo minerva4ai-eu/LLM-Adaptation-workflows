@@ -1,0 +1,184 @@
+# @package _global_
+# DAPT for AI legal compliance (EU AI Act + GDPR), English + French.
+# Target mix: ~450-500M domain tokens + ~15% general replay.  Check real numbers in <output_dir>/stats.json.
+#
+# Workflow (one sbatch each):  download -> inspect_sources -> prepare -> evaluate (baseline) -> train -> evaluate
+# Licences/ids/URL patterns marked "verify" were NOT testable offline: run scripts/inspect_sources.py first.
+
+download_dir: data/raw
+download:
+  # ---- official legal texts via the Cellar API (EUR-Lex itself sits behind a JavaScript bot challenge) ----
+  - name: eu_acts_en
+    type: celex
+    lang: eng
+    dest_dir: eurlex
+    license: "EUR-Lex reuse policy (free reuse with attribution)"
+    celex:
+      - 32024R1689      # AI Act
+      - 32016R0679      # GDPR
+      - 32016L0680      # Law Enforcement Directive
+      - 32002L0058      # ePrivacy Directive
+      - 32018R1725      # EU institutions data protection reg.
+      - 32022R2065      # Digital Services Act
+      - 32022R1925      # Digital Markets Act
+      - 32023R2854      # Data Act
+      - 32022R0868      # Data Governance Act
+      - 32022L2555      # NIS2
+      - 32024R2847      # Cyber Resilience Act
+      - 32024L2853      # Product Liability Directive (software/AI)
+      - 32023R0988      # General Product Safety Reg.
+      - 32023R1230      # Machinery Reg.
+      - 32024L2831      # Platform Work Directive (algorithmic management)
+      - 32011L0083      # Consumer Rights Directive
+      - 32005L0029      # Unfair Commercial Practices Directive
+      - 31993L0013      # Unfair Contract Terms Directive
+      - 12012P/TXT      # Charter of Fundamental Rights
+      # add: consolidated versions (CELEX 0YYYYRNNNN-YYYYMMDD) and the 2026 "Digital Omnibus" amending acts
+
+  - name: eu_acts_fr
+    type: celex
+    lang: fra
+    dest_dir: eurlex
+    license: "EUR-Lex reuse policy (free reuse with attribution)"
+    celex: [32024R1689, 32016R0679, 32016L0680, 32002L0058, 32022R2065, 32023R2854, 32024L2853]
+
+  - name: cjeu_key_cases
+    type: celex
+    lang: eng
+    dest_dir: eurlex
+    required: false
+    license: "EUR-Lex reuse policy"
+    celex:
+      - 62018CJ0311     # Schrems II
+      - 62012CJ0131     # Google Spain
+      - 62021CJ0634     # SCHUFA (automated scoring, GDPR Art. 22)
+      - 62022CJ0203     # Dun & Bradstreet Austria (explanation of automated decisions)
+      - 62021CJ0252     # Meta v Bundeskartellamt
+      - 62017CJ0673     # Planet49
+      - 62017CJ0040     # Fashion ID
+      - 62021CJ0300     # Österreichische Post (non-material damage)
+
+  # ---- Commission AI Act guidance ----
+  - name: ec_ai_definition_guidelines
+    type: url
+    required: false
+    kind: pdf
+    dest: ec_guidelines/ai_system_definition_2025.pdf
+    url: https://ai-act-service-desk.ec.europa.eu/sites/default/files/2025-08/commission_guidelines_on_the_definition_of_an_artificial_intelligence_system_established_by_regulation_eu_20241689_ai_actenglish_nf2skcqfrtjdfggjavcodopcwz4_112455.PDF
+    license: "European Commission reuse (Decision 2011/833/EU)"
+
+  # Prohibited-practices guidelines: the page's Download links are ec.europa.eu/newsroom/dae/redirection/document/<id>
+  # (one id per language; EN=112367, FR=118657). For another document copy the id from its page's Download link.
+  - {name: ec_ai_prohibited_en, type: url, required: false, kind: pdf, dest: ec_guidelines/prohibited_practices_en.pdf, url: "https://ec.europa.eu/newsroom/dae/redirection/document/112367", license: "European Commission reuse (Decision 2011/833/EU)"}
+  - {name: ec_ai_prohibited_fr, type: url, required: false, kind: pdf, dest: ec_guidelines/prohibited_practices_fr.pdf, url: "https://ec.europa.eu/newsroom/dae/redirection/document/118657", license: "European Commission reuse (Decision 2011/833/EU)"}
+
+  # ---- EDPB: 56 listing pages -> guidance/opinion pages -> English and French PDFs under /system/files ----
+  # BCR / certification / draft-decision opinions are excluded (hundreds of near-identical, off-topic documents).
+  - name: edpb
+    type: discover
+    start: ["https://www.edpb.europa.eu/documents_en?page={i}"]
+    start_count: 56
+    follow: '/documents/(guideline|other-guidance|recommendations|statement|task-force-report|legal-study|opinion-of-the-board-art-64)/'
+    exclude: 'draft-decision|certification|europrivacy|brand-compliance|binding-corporate'
+    take: '/system/files/.*_(en|fr)(_[0-9]+)?\.pdf$'
+    depth: 1
+    max_pages: 700
+    max_files: 400
+    dest_dir: edpb
+    license: "EDPB copyright notice (verify)"
+
+  # ---- CNIL web content: licence is CC BY-ND -> read the legal note before training on it ----
+  - name: cnil_web
+    type: sitemap           # verify: sitemap location and URL slugs
+    sitemap: https://www.cnil.fr/sitemap.xml
+    take: '^https://www\.cnil\.fr/(fr|en)/.*(intelligence|rgpd|gdpr|artificial|(^|[-/])ia([-/]|$))'
+    max_files: 400
+    dest_dir: cnil
+    license: "CC BY-ND 4.0 (cnil.fr/mentions-legales)"
+
+  # ---- French legal open data (DILA, Licence Ouverte 2.0): multi-GB archives, resumable ----
+  - {name: dila_cnil, type: index, url: "https://echanges.dila.gouv.fr/OPENDATA/CNIL/", pattern: 'Freemium_.*_global_.*\.tar\.gz$', pick: latest, dest_dir: dila/cnil, license: "Licence Ouverte 2.0"}
+  - {name: dila_cass, type: index, url: "https://echanges.dila.gouv.fr/OPENDATA/CASS/", pattern: 'Freemium_.*_global_.*\.tar\.gz$', pick: latest, dest_dir: dila/cass, license: "Licence Ouverte 2.0"}
+  - {name: dila_jade, type: index, url: "https://echanges.dila.gouv.fr/OPENDATA/JADE/", pattern: 'Freemium_.*_global_.*\.tar\.gz$', pick: latest, dest_dir: dila/jade, license: "Licence Ouverte 2.0"}
+
+  # ---- Pre-download HF datasets during the download phase ----
+  - name: hf_fineweb_edu_sample
+    type: hf_snapshot
+    repo_id: HuggingFaceFW/fineweb-edu
+    repo_type: dataset
+    allow_patterns: ["sample/sample-10BT/*.parquet"]
+    dest_dir: hf/fineweb_edu_sample
+    license: "ODC-By 1.0"
+
+  - name: hf_fineweb2_fr
+    type: hf_snapshot
+    repo_id: HuggingFaceFW/fineweb-2
+    repo_type: dataset
+    allow_patterns: ["data/fra_Latn/**/*.parquet"]
+    dest_dir: hf/fineweb2_fr
+    license: "ODC-By 1.0"
+
+  - name: hf_wiki_en
+    type: hf_snapshot
+    repo_id: wikimedia/wikipedia
+    repo_type: dataset
+    allow_patterns: ["20231101.en/*.parquet"]
+    dest_dir: hf/wiki_en
+    license: "CC BY-SA"
+
+  - name: hf_wiki_fr
+    type: hf_snapshot
+    repo_id: wikimedia/wikipedia
+    repo_type: dataset
+    allow_patterns: ["20231101.fr/*.parquet"]
+    dest_dir: hf/wiki_fr
+    license: "CC BY-SA"
+
+  # Snapshot raw data files from legal HF repos (avoids deprecated dataset scripts)
+  - name: hf_pile_of_law
+    type: hf_snapshot
+    required: true
+    repo_id: pile-of-law/pile-of-law
+    repo_type: dataset
+    allow_patterns: ["data/*.jsonl.xz"]
+    dest_dir: hf/pile_of_law
+    license: "CC BY-NC-SA 4.0"
+
+  - name: hf_multi_legal_pile
+    type: hf_snapshot
+    required: false
+    repo_id: joelniklaus/Multi_Legal_Pile
+    repo_type: dataset
+    allow_patterns: ["*fr_legislation*"]
+    dest_dir: hf/multi_legal_pile
+    license: "see dataset card"
+
+data:
+  output_dir: data/processed/legal
+  seq_len: 4096
+  min_chars: 300
+  val_fraction: 0.005
+  replay_fraction: 0.20            # 100M replay / (400M domain + 100M replay) = 0.20
+  sources:
+    # Curated high-signal sources (upsampled lightly; keep combined upsampled volume modest)
+    - {name: eu_core, role: domain, path: data/raw/eurlex, format: html, repeat: 2, min_chars: 1000, near_dedup: true, license: "EUR-Lex"}
+    - {name: ec_guidelines, role: domain, path: data/raw/ec_guidelines, format: auto, repeat: 2, license: "EC reuse"}
+    - {name: edpb, role: domain, path: data/raw/edpb, format: pdf, repeat: 2, license: "EDPB (verify)"}
+    - {name: cnil_web, role: domain, path: data/raw/cnil, format: html, repeat: 1, license: "CC BY-ND (see note)"}
+    - {name: cnil_deliberations, role: domain, path: data/raw/dila/cnil, format: tar.gz, xml_xpaths: [".//BLOC_TEXTUEL"], repeat: 1, license: "Licence Ouverte 2.0"}
+
+    # Bulk domain sources (tuned so total domain ~= 400M tokens)
+    - {name: eu_legislation_en, role: domain, format: hf, local_path: data/raw/hf/pile_of_law/data/train.eurlex.jsonl.xz, max_tokens: 220000000, license: "CC BY-NC-SA 4.0"}
+    - {name: cass_caselaw_fr, role: domain, path: data/raw/dila/cass, format: tar.gz, xml_xpaths: [".//BLOC_TEXTUEL"], max_tokens: 55000000, license: "Licence Ouverte 2.0"}
+    - {name: jade_caselaw_fr, role: domain, path: data/raw/dila/jade, format: tar.gz, xml_xpaths: [".//BLOC_TEXTUEL"], max_tokens: 55000000, license: "Licence Ouverte 2.0"}
+    - {name: echr_en, role: domain, format: hf, local_path: data/raw/hf/pile_of_law/data/train.echr.jsonl.xz, max_tokens: 25000000, license: "CC BY-NC-SA 4.0"}
+    - {name: euro_parl_en, role: domain, format: hf, local_path: data/raw/hf/pile_of_law/data/train.euro_parl.jsonl.xz, max_tokens: 20000000, license: "CC BY-NC-SA 4.0"}
+
+    # General replay (~100M tokens total via replay_fraction: 0.20)
+    - {name: fineweb_edu_en, role: replay, weight: 0.40, format: hf, hf_name: HuggingFaceFW/fineweb-edu, hf_config: sample-10BT, license: "ODC-By 1.0"}
+    - {name: fineweb2_fr, role: replay, weight: 0.30, format: hf, hf_name: HuggingFaceFW/fineweb-2, hf_config: fra_Latn, license: "ODC-By 1.0"}
+    - {name: wikipedia_en, role: replay, weight: 0.15, format: hf, hf_name: wikimedia/wikipedia, hf_config: "20231101.en", license: "CC BY-SA"}
+    - {name: wikipedia_fr, role: replay, weight: 0.15, format: hf, hf_name: wikimedia/wikipedia, hf_config: "20231101.fr", license: "CC BY-SA"}
+# Per-GPU values; global batch = micro x accum x world_size sequences of seq_len tokens
+# (e.g. 1 x 8 x 32 GPUs x 4096 = ~1M tokens/step). Re-warmed then re-decayed LR: peak 1e-5, 2% warm-up, cosine to 10%.
+# A starting point, not a tuned optimum. Choose the distribution on the command line: trainer=fsdp, trainer=deepspeed_z3...

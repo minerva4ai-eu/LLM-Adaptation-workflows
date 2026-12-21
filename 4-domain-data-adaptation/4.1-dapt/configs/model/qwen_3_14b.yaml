@@ -1,0 +1,14 @@
+# Full-parameter DAPT of a ~14B model. Set model.name_or_path to a *base* (non-instruct) checkpoint.
+# Pair with a sharded trainer preset, e.g.  trainer=fsdp  or  trainer=deepspeed_z3  (+ num_nodes for multi-node).
+# dtype: float32 is for FSDP + bf16-mixed (fp32 master weights, sharded). With deepspeed you may use bfloat16
+# (DeepSpeed keeps fp32 master weights itself) to halve CPU RAM during loading.
+name_or_path: /lus/work/BCINES/dci/dejoua/HF_CACHE/Qwen/Qwen3-14B-Base/
+dtype: bfloat16
+trust_remote_code: false
+gradient_checkpointing: false
+lora: false
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.05
+lora_target_modules: all-linear
+# attn_implementation: sdpa

@@ -1,0 +1,17 @@
+# 1 process, 1 device (dev, debugging, tiny models). All other trainer presets inherit these keys.
+accelerator: auto               # auto | gpu | cpu  (AMD ROCm GPUs are "gpu" too)
+devices: 1                      # GPUs per node (int) or auto (then inferred from SLURM / torchrun)
+num_nodes: 1
+strategy: single                # single | ddp | fsdp | deepspeed
+precision: bf16-mixed           # bf16-mixed (fp32 master weights) | bf16-true | 32-true
+timeout_minutes: 60             # process-group timeout: model loading on large models can be slow
+fsdp:
+  sharding: full                # full | grad_op | hybrid (shard in a node, replicate across nodes) | none
+  activation_checkpointing: true    # on transformer blocks; replaces HF gradient checkpointing
+  cpu_offload: false
+  state_dict: sharded           # format of the checkpoints written during training: sharded | full
+  wrap_classes: null            # null = auto from model._no_split_modules, or [pkg.module.DecoderLayer]
+deepspeed:
+  stage: 3                      # 2 | 3
+  offload_optimizer: false      # CPU offload of optimizer states (uses DeepSpeedCPUAdam)
+  offload_params: false         # stage 3 only

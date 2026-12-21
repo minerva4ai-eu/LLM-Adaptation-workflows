@@ -1,0 +1,10 @@
+# Small dev model: validate the whole pipeline cheaply.
+name_or_path: Qwen/Qwen2.5-0.5B
+dtype: float32              # float32 | bfloat16 | float16
+trust_remote_code: false
+gradient_checkpointing: false
+lora: false                 # true needs `pip install -e ".[lora]"`
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.05
+lora_target_modules: all-linear

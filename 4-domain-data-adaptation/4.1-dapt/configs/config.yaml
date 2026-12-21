@@ -1,0 +1,24 @@
+defaults:
+  - model: qwen_3_14b
+  - data: default
+  - train: default
+  - eval: default
+  - trainer: fsdp_hybrid        # single | ddp | fsdp | fsdp_hybrid | deepspeed_z2 | deepspeed_z3 | deepspeed_z3_offload
+  - _self_
+  - experiment: null       # e.g. experiment=legal_compliance
+
+ckpt_path: null                             # scripts/export_hf.py: Lightning checkpoint to export
+export_dir: null                            # scripts/export_hf.py: output directory
+
+download_dir: data/raw                      # where scripts/download.py writes
+download_min_interval: 1.0                  # seconds between requests to the same host
+download_retries: 5
+download_backoff: 2.0                       # seconds, doubled after each failed attempt
+download_timeout: 60
+download_user_agent: "dapt-research (contact: you@example.org)"   # put a real contact, be polite
+download: []                                # list of specs, see dapt/download.py
+
+hydra:
+  job: {chdir: false}      # keep paths relative to the DAPT/ folder
+  run: {dir: "outputs/hydra/${now:%Y-%m-%d_%H-%M-%S}"}
+  sweep: {dir: "outputs/hydra/multirun/${now:%Y-%m-%d_%H-%M-%S}", subdir: "${hydra.job.num}"}

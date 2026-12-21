@@ -1,0 +1,6 @@
+model_path: null            # null -> model.name_or_path
+dtype: bfloat16
+device_map: null            # auto = shard a too-large model over the visible GPUs (needs accelerate)
+batch_size: 2
+report_dir: reports
+

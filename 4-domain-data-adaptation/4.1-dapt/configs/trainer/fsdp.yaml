@@ -1,0 +1,5 @@
+# PyTorch FSDP, 1 node. Use model.dtype=float32 with bf16-mixed (fp32 master weights, sharded).
+defaults: [single, _self_]
+strategy: fsdp
+devices: 4
+num_nodes: 4

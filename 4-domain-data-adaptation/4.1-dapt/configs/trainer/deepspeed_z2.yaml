@@ -1,0 +1,5 @@
+# ZeRO-2: shards gradients + optimizer states, keeps full params on every GPU.
+defaults: [single, _self_]
+strategy: deepspeed
+devices: 8
+deepspeed: {stage: 2}
