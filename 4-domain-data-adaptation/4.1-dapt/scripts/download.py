@@ -15,7 +15,7 @@ def main(cfg):
                            user_agent=cfg.download_user_agent, retries=cfg.download_retries,
                            backoff=cfg.download_backoff, timeout=cfg.download_timeout)
     if not summarize(results):
-        sys.exit(1)            # non-zero exit -> the sbatch job is marked FAILED
+        sys.exit(1)            
 
 
 if __name__ == "__main__":

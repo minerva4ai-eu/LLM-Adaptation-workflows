@@ -1,7 +1,3 @@
-# Each source accepts: name, role (domain|replay), path, format (auto|txt|html|pdf|xml|tar.gz|jsonl|json|parquet|hf),
-# glob, text_field, where{field: value}, xml_xpaths[], license, max_docs, max_tokens (cap), repeat (upsample, domain),
-# weight (share of the replay budget), min_chars, include_regex, exclude_regex, near_dedup (per source),
-# for hf: hf_name, hf_config, hf_split, hf_data_files, hf_trust_remote_code.
 sources:
   - {name: my_corpus, path: data/raw, format: auto, license: "check me"}
 output_dir: data/processed

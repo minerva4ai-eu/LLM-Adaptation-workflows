@@ -1,11 +1,3 @@
-"""Turn a trained (possibly sharded) model into a plain Hugging Face checkpoint that TAFT / AutoModel can load.
-
-In-process (end of training) gathering by strategy:
-  single / ddp : state dict of rank 0 (LoRA is merged first)
-  fsdp         : full state dict gathered to rank 0 (checkpoints during training stay sharded)
-  deepspeed    : ZeRO checkpoint consolidated to fp32 by Lightning's own utility
-Anything that fails keeps the Lightning checkpoint and tells you how to export it later (scripts/export_hf.py).
-"""
 import json
 import shutil
 from pathlib import Path
@@ -51,16 +43,16 @@ def write_hf(sd: dict, cfg, out_dir, max_shard_bytes: int = 5_000_000_000) -> Pa
     AutoTokenizer.from_pretrained(name, trust_remote_code=cfg.model.trust_remote_code).save_pretrained(out)
     try:
         GenerationConfig.from_pretrained(name).save_pretrained(out)
-    except Exception:  # noqa: BLE001  (not every model ships one)
+    except Exception:
         pass
     return out
 
 
 def _load_ckpt_state(path: Path) -> dict:
     import torch
-    if path.is_file():                                 # single/ddp/fsdp-full .ckpt, or a *.consolidated file
+    if path.is_file():                                 
         return _strip(torch.load(path, map_location="cpu", weights_only=False)["state_dict"])
-    if (path / "checkpoint").exists():                 # DeepSpeed ZeRO checkpoint directory
+    if (path / "checkpoint").exists():                 
         from lightning.pytorch.utilities.deepspeed import convert_zero_checkpoint_to_fp32_state_dict
         tmp = path.parent / (path.name + ".fp32.ckpt")
         convert_zero_checkpoint_to_fp32_state_dict(path, tmp)
@@ -86,13 +78,13 @@ def export_hf(trainer, module, cfg, out_dir, final_ckpt: Path):
                 sd = m.state_dict()
         elif name == "fsdp":
             strat = trainer.strategy
-            previous = strat._state_dict_type             # checkpoints are sharded; export needs the full dict
+            previous = strat._state_dict_type            
             strat._state_dict_type = "full"
             try:
-                sd = _strip(strat.lightning_module_state_dict())    # collective; populated on rank 0
+                sd = _strip(strat.lightning_module_state_dict())    
             finally:
                 strat._state_dict_type = previous
-        else:                                             # deepspeed: consolidate the checkpoint we just saved
+        else:                                            
             if trainer.is_global_zero:
                 sd = _load_ckpt_state(final_ckpt)
         if trainer.is_global_zero:
@@ -100,7 +92,7 @@ def export_hf(trainer, module, cfg, out_dir, final_ckpt: Path):
             print(f"[dapt] HF checkpoint written to {out_dir}")
         trainer.strategy.barrier("dapt_export")
         return Path(out_dir)
-    except Exception as e:  # noqa: BLE001
+    except Exception as e: 
         if trainer.is_global_zero:
             print(f"[dapt] HF export FAILED ({type(e).__name__}: {e}).\n"
                   f"       Training state is safe in {final_ckpt}. Export it later with:\n"

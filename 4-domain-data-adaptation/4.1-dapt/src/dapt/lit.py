@@ -26,9 +26,8 @@ def lr_at(step: int, total: int, t) -> float:
 def load_hf_model(m, hf_gradient_checkpointing: bool, device=None):
     from transformers import AutoModelForCausalLM
     from liger_kernel.transformers import apply_liger_kernel_to_qwen3
-    # must run before the model is instantiated
     apply_liger_kernel_to_qwen3(rope=False, rms_norm=False, swiglu=False,
-                                cross_entropy=False, fused_linear_cross_entropy=True)
+                                cross_entropy=False, fused_linear_cross_entropy=True) #optim needed to reach optimal perf on MI300A, can be removed if necessary
     kw = dict(dtype=get_dtype(m.dtype), trust_remote_code=m.trust_remote_code, low_cpu_mem_usage=True)
     if device is not None:
         kw["device_map"] = {"": device}
@@ -47,7 +46,6 @@ def load_hf_model(m, hf_gradient_checkpointing: bool, device=None):
 
 
 def _no_decay(name: str) -> bool:
-    # by NAME, not ndim: under FSDP (use_orig_params) sharded matrices are 1-D views
     n = name.lower()
     return n.endswith(".bias") or "norm" in n
 
@@ -61,9 +59,9 @@ class DaptModule(pl.LightningModule):
 
     def on_train_start(self):
         import gc
-        self.model.train()                      # HF loads in eval mode -> gradient checkpointing would be disabled
+        self.model.train()                      
         gc.collect()
-        torch.cuda.empty_cache()                # release the pre-shard full copy left in the cache
+        torch.cuda.empty_cache()                
         print(f"[rank {self.trainer.global_rank}] after wrap: alloc={torch.cuda.memory_allocated()/2**30:.1f} GiB "
             f"reserved={torch.cuda.memory_reserved()/2**30:.1f} GiB", flush=True)
 
@@ -71,9 +69,8 @@ class DaptModule(pl.LightningModule):
         if self.model is None:
             import torch.distributed as dist
             from .train import mem
-            # dev = torch.device("cuda", self.trainer.local_rank) if torch.cuda.is_available() else None
             dev = self.trainer.strategy.root_device 
-            lr, waves = self.trainer.local_rank, 4                  # 8 GCDs/node -> 2 ranks per wave
+            lr, waves = self.trainer.local_rank, 4                  
             for wave in range(waves):
                 if lr % waves == wave:
                     mem(f"before load (wave {wave})")
@@ -102,11 +99,11 @@ class DaptModule(pl.LightningModule):
                  add_dataloader_idx=False, batch_size=batch["input_ids"].shape[0])
     
     def on_validation_start(self):
-        self.zero_grad(set_to_none=True)        # free grads before eval
+        self.zero_grad(set_to_none=True)  #added to avoid OOMs on MI300A, can be removed if necessary.
         torch.cuda.empty_cache()
 
     def on_validation_epoch_end(self):
-        for n in self.val_names:                      # val/replay_ppl must NOT rise: forgetting monitor
+        for n in self.val_names:                      
             loss = self.trainer.callback_metrics.get(f"val/{n}_loss")
             if loss is not None:
                 self.log(f"val/{n}_ppl", torch.exp(loss))
@@ -119,7 +116,7 @@ class DaptModule(pl.LightningModule):
                 (plain if _no_decay(n) else decay).append(p)
         groups = [{"params": decay, "weight_decay": t.weight_decay}, {"params": plain, "weight_decay": 0.0}]
         if self.plan["strategy"] == "deepspeed" and self.plan["kwargs"].get("offload_optimizer"):
-            from deepspeed.ops.adam import DeepSpeedCPUAdam      # ZeRO-offload needs the CPU Adam
+            from deepspeed.ops.adam import DeepSpeedCPUAdam      
             opt = DeepSpeedCPUAdam(groups, lr=t.lr, betas=(t.beta1, t.beta2), eps=t.eps, adamw_mode=True)
         else:
             opt = torch.optim.AdamW(groups, lr=t.lr, betas=(t.beta1, t.beta2), eps=t.eps, fused=bool(t.fused_adamw))
@@ -132,7 +129,6 @@ class DaptModule(pl.LightningModule):
         strat = self.trainer.strategy
         fsdp_model = getattr(strat, "model", None)
         if self.plan["strategy"] == "fsdp" and hasattr(fsdp_model, "clip_grad_norm_"):
-            # FSDP-aware: the norm is all-reduced across shards (a plain torch clip would use only the local shard)
             norm = fsdp_model.clip_grad_norm_(gradient_clip_val)
             self.log("train/grad_norm", norm, on_step=True, on_epoch=False)
         else:
@@ -150,11 +146,11 @@ class PackedDataModule(pl.LightningDataModule):
 
     def _loader(self, ds, train: bool):
         t = self.cfg.train
-        nw = int(t.num_workers) if train else 0   # no workers for validation
+        nw = int(t.num_workers) if train else 0   
         return DataLoader(ds, batch_size=t.micro_batch_size, shuffle=train, drop_last=train, num_workers=nw,
                           pin_memory=True, persistent_workers=nw > 0)
 
-    def train_dataloader(self):                       # Lightning adds the DistributedSampler itself
+    def train_dataloader(self):                       
         return self._loader(self.train_ds, True)
 
     def val_dataloader(self):
@@ -165,13 +161,12 @@ def build_trainer(cfg, plan: dict, strategy, total_steps: int, has_val: bool, ou
     from lightning.pytorch.callbacks import LearningRateMonitor, ModelCheckpoint
     t = cfg.train
     callbacks = [LearningRateMonitor(logging_interval="step"),
-                 # rolling checkpoint: full state (to resume) but only the latest one is kept
                  ModelCheckpoint(dirpath=out / "checkpoints", filename="step-{step}", auto_insert_metric_name=False,
                                  every_n_train_steps=int(t.save_every), save_top_k=1, save_on_train_epoch_end=False),
                  ThroughputMonitor(seq_len=int(cfg.data.seq_len), micro_bs=int(t.micro_batch_size),
                                accum=int(t.grad_accum_steps)),
                  DropCache(cfg)]
-    if int(t.milestone_every) > 0:                    # permanent, weights-only
+    if int(t.milestone_every) > 0:                    
         callbacks.append(ModelCheckpoint(dirpath=out / "milestones", filename="step-{step}", auto_insert_metric_name=False,
                                          every_n_train_steps=int(t.milestone_every), save_top_k=-1,
                                          save_weights_only=True, save_on_train_epoch_end=False))
@@ -196,16 +191,14 @@ from lightning.pytorch.callbacks import Callback
 
 class ThroughputMonitor(Callback):
     """tokens/s, TFLOPs/GPU and MFU per optimizer step."""
-    def __init__(self, seq_len, micro_bs, accum, peak_tflops=980.0, skip=2):
+    def __init__(self, seq_len, micro_bs, accum, peak_tflops=980.0, skip=2): #to modify for a correct estimate on another architecture. 
         self.seq_len, self.micro_bs, self.accum = seq_len, micro_bs, accum
         self.peak, self.skip = peak_tflops, skip     # MI300A bf16 dense ~980 TFLOPs: check your spec
         self.t0, self.n_params, self.attn_per_tok, self.ckpt_factor = None, None, None, 1.0
 
     def on_train_start(self, trainer, pl_module):
-        # count BEFORE sharding matters: under FSDP p.numel() is the local shard, so read the config instead
         c = pl_module.model.config
-        self.n_params = pl_module.n_params                       # set in configure_model, see below
-        # attention term (PaLM): 12 * L * (heads*head_dim) * T per token, fwd+bwd
+        self.n_params = pl_module.n_params                       
         hd = getattr(c, "head_dim", c.hidden_size // c.num_attention_heads)
         self.attn_per_tok = 12 * c.num_hidden_layers * c.num_attention_heads * hd * self.seq_len
         torch.cuda.synchronize(); self.t0 = time.perf_counter()
@@ -215,11 +208,11 @@ class ThroughputMonitor(Callback):
             return
         torch.cuda.synchronize()
         now = time.perf_counter(); dt = now - self.t0; self.t0 = now
-        if trainer.global_step < self.skip:                      # ignore warm-up/compile steps
+        if trainer.global_step < self.skip:                      
             return
         world = trainer.world_size
         tok_step = self.micro_bs * self.accum * world * self.seq_len
-        flops_tok = 6 * self.n_params + self.attn_per_tok        # model FLOPs (MFU convention)
+        flops_tok = 6 * self.n_params + self.attn_per_tok  
         tflops_gpu = flops_tok * tok_step / dt / world / 1e12
         pl_module.log_dict({
             "perf/step_time_s": dt,

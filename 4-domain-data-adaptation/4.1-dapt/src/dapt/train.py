@@ -1,8 +1,6 @@
 """Training entry: Lightning Trainer + a strategy chosen by `trainer.strategy` (single | ddp | fsdp | deepspeed)."""
 import os
 from pathlib import Path
-
-# expandable_segments is deliberately OFF: on this ROCm stack it hid ~20 GiB outside PyTorch's allocator and was slower.
 os.environ.pop("PYTORCH_HIP_ALLOC_CONF", None)
 os.environ.pop("PYTORCH_CUDA_ALLOC_CONF", None)
 os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
@@ -19,12 +17,12 @@ def mem(tag: str) -> None:
         import psutil
         me = psutil.Process()
         gib = 2 ** 30
-        procs = [me] + me.parent().children(recursive=True) if me.parent() else [me]   # siblings under srun are not always visible
+        procs = [me] + me.parent().children(recursive=True) if me.parent() else [me]   
         vm = psutil.virtual_memory()
         print(f"[mem] {tag}: this proc {me.memory_info().rss / gib:.1f} GiB | "
               f"node used {(vm.total - vm.available) / gib:.1f} / {vm.total / gib:.1f} GiB "
               f"(host={os.uname().nodename})", flush=True)
-    except Exception as e:                                  # debug must never kill the job
+    except Exception as e:                                  
         print(f"[mem] {tag}: unavailable ({e})", flush=True)
 
 def _cgroup_gib(name):
@@ -80,7 +78,7 @@ def train(cfg) -> str:
     for note in plan["notes"]:
         print(f"[dapt][warning] {note}")
     dm = PackedDataModule(cfg)
-    mem("after datamodule")                                 # large jump here => PackedDataset loads the array into RAM (use mmap_mode="r")
+    mem("after datamodule")                                 
     per_epoch, total = plan_steps(len(dm.train_ds), int(t.micro_batch_size), int(t.grad_accum_steps),
                                   plan["world_size"], float(t.epochs), int(t.max_steps))
     print(f"[dapt] {plan['strategy']} on world_size={plan['world_size']} ({plan['num_nodes']} node(s)); "
@@ -95,7 +93,7 @@ def train(cfg) -> str:
 
     final_ckpt = out / "checkpoints" / "final.ckpt"
     if t.save_final_checkpoint:
-        trainer.save_checkpoint(str(final_ckpt))          # collective (all ranks); a directory when sharded
+        trainer.save_checkpoint(str(final_ckpt))          
         mem("after final checkpoint")
     from .export import export_hf
     export_hf(trainer, module, cfg, out / "final", final_ckpt)

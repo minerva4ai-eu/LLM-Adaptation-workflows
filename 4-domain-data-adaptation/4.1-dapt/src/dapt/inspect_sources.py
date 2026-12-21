@@ -1,5 +1,5 @@
-"""Dry-run a few documents of every source BEFORE the big job: checks paths, field names, filters, licences
-and gives a tokens-per-document estimate, plus projected corpus token totals from your config."""
+"""Dry-run a few documents of every source: checks paths, field names, filters, licences
+and gives a tokens-per-document estimate, plus projected corpus token totals from the config."""
 import contextlib
 import gc
 from itertools import islice
@@ -32,7 +32,7 @@ def inspect(cfg, n: int = 2000) -> None:
             cfg.model.name_or_path,
             trust_remote_code=cfg.model.trust_remote_code,
         )
-    except Exception as e:  # noqa: BLE001
+    except Exception as e:
         print(f"(tokenizer unavailable, using chars/4: {type(e).__name__})")
 
     for raw_src in cfg.data.sources:
@@ -55,7 +55,7 @@ def inspect(cfg, n: int = 2000) -> None:
             docs = [clean_text(r["text"]) for r in raw_rows if r.get("text")]
             gc.collect()
 
-        except Exception as e:  # noqa: BLE001
+        except Exception as e:
             print(f"  ERROR: {type(e).__name__}: {e}")
             continue
 
@@ -84,7 +84,6 @@ def inspect(cfg, n: int = 2000) -> None:
             if src.get("max_tokens"):
                 projected_domain_tokens += int(src["max_tokens"])
             elif len(docs) < n:
-                # Exhausted entire local source within sample window
                 projected_domain_tokens += tokens * int(src.get("repeat", 1))
 
         print(

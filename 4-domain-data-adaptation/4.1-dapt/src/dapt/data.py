@@ -1,8 +1,5 @@
 """Corpus pipeline: stream -> filter -> clean -> dedup -> tokenize -> fixed-length blocks.
-
-Every step is domain-agnostic; domain knowledge lives only in the YAML `data.sources`.
-A source may be `role: domain` (the corpus you want to learn) or `role: replay` (general text mixed in
-to limit catastrophic forgetting).
+Probably needs to be speciamized for other data formats/ use cases.
 """
 import gzip
 import hashlib

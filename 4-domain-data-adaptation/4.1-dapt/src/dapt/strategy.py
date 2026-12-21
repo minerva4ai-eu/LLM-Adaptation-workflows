@@ -69,7 +69,7 @@ def plan_trainer(cfg) -> dict:
                   wrap_classes=list(f.wrap_classes) if f.wrap_classes else None)
         if f.sharding == "hybrid":
             if int(t.num_nodes) > 1:
-                kw["device_mesh"] = (int(t.num_nodes), devices_per_node(cfg))   # (replicate across nodes, shard within)
+                kw["device_mesh"] = (int(t.num_nodes), devices_per_node(cfg))   
             else:
                 notes.append("hybrid sharding on 1 node is plain full sharding")
         if t.precision == "bf16-mixed" and m.dtype != "float32":

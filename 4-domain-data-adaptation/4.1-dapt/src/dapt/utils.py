@@ -5,7 +5,7 @@ def get_dtype(name: str):
 
 def get_device():
     import torch
-    if torch.cuda.is_available():            # also true on AMD GPUs (ROCm exposes the CUDA API)
+    if torch.cuda.is_available():           
         return torch.device("cuda")
     if getattr(torch.backends, "mps", None) and torch.backends.mps.is_available():
         return torch.device("mps")
@@ -34,7 +34,7 @@ def run_then_exit(fn, *args):
         fn(*args)
     except SystemExit as e:
         code = e.code if isinstance(e.code, int) else (0 if e.code is None else 1)
-    except BaseException:  # noqa: BLE001
+    except BaseException:  
         traceback.print_exc()
         code = 1
     hard_exit(code)

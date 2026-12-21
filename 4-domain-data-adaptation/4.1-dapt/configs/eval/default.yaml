@@ -1,6 +1,6 @@
-model_path: null            # null -> model.name_or_path
+model_path: null  #To be defined when launching it:  python scripts/evaluate.py $E eval.model_path=path/to/model        
 dtype: bfloat16
-device_map: null            # auto = shard a too-large model over the visible GPUs (needs accelerate)
-batch_size: 2
+device_map: null 
+batch_size: 10
 report_dir: reports
 

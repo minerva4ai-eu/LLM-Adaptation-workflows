@@ -24,8 +24,6 @@ def perplexity(model, dataset, device, batch_size=4, amp=False) -> dict:
 
 
 def evaluate(cfg, model_path: Optional[str] = None) -> dict:
-    """Perplexity on every held-out set: val_domain (should drop) and val_replay (must NOT rise = no forgetting).
-    eval.device_map=auto shards a model that does not fit one GPU across the visible GPUs."""
     from transformers import AutoModelForCausalLM
     from .data import PackedDataset
     from .utils import get_device, get_dtype

@@ -1,15 +1,5 @@
-"""Robust, dependency-free downloader (stdlib urllib) driven by a list of specs from the Hydra config.
-
-Guarantees, per file:
-  * retries with exponential backoff + jitter (5xx, 429, 408, timeouts, resets), honours numeric & HTTP-date Retry-After
-  * streaming to <file>.part, atomic rename, resume with HTTP Range after an interrupted/truncated transfer
-  * truncation check (Content-Length / Content-Range) + content validation (HTML/XHTML/PDF/gzip/XML sanity)
-  * bot-challenge / WAF detection (HTTP 202, 403/503 challenge pages up to 250 KB): reported as failure, never saved
-  * ordered fallback URLs, per-host politeness delay, idempotent re-runs (valid files are skipped)
-  * early-stop crawling when max_files is reached and query-safe XML sitemap detection
-  * Hugging Face dataset snapshot pre-downloading (supports repo-level & config-level snapshots)
-  * a manifest (url, final url, status, bytes, sha256, licence, error) for every file, written at the end
-Spec types: url | celex | discover | sitemap | index | hf_snapshot
+"""
+Probably needs to be speciamized for other data formats/ use cases.
 """
 import datetime as dt
 from email.utils import parsedate_to_datetime

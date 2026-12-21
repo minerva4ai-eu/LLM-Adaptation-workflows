@@ -29,23 +29,23 @@ class DropCache(Callback):
 
     def _drop(self, trainer):
         gc.collect()
-        torch.cuda.empty_cache()                      # PyTorch allocator cache
+        torch.cuda.empty_cache()                      
         ds = getattr(trainer.datamodule, "train_ds", None)
         mm = getattr(getattr(ds, "blocks", None), "_mmap", None)
         if mm is not None:
-            mm.madvise(mmap.MADV_DONTNEED)            # mapped pages of train.npy
+            mm.madvise(mmap.MADV_DONTNEED)            
         if trainer.local_rank != 0:
             return
-        for d in self.dirs:                           # Linux page cache of data + checkpoints
+        for d in self.dirs:                           
             for f in Path(d).rglob("*"):
                 try:
                     if not f.is_file():
                         continue
                     fd = os.open(f, os.O_RDONLY)
                     try:
-                        os.fsync(fd)                  # unwritten pages can't be dropped
+                        os.fsync(fd)                  
                         os.posix_fadvise(fd, 0, 0, os.POSIX_FADV_DONTNEED)
                     finally:
                         os.close(fd)
                 except OSError:
-                    pass                              # e.g. old checkpoint just removed
+                    pass                              
